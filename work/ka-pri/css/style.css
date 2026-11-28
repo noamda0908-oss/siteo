@@ -387,12 +387,20 @@ html:not(.js) .loader{display:none}
 
 /* ---- Logo colours: navy and gold, taken from the client's logo. Add ?classic to the URL to see the original palette. ---- */
 html:not(.classic){
-  --coal:#0a1f4c;--coal-2:#0d2659;--coal-3:#17336f;
+  --coal:#081634;--coal-2:#0a1b3f;--coal-3:#142a5c;
   --bone:#f3efe6;--paper:#faf8f2;
   --flame:#e0b254;--flame-hot:#f1cd80;
   --ink:#0a1a3f;--smoke:#aeb8d0;--smoke-2:#5b6480;
   --copy:#414a66;--field:#6a7391;--ph:#d5d6dc;
-  --coal-rgb:8,24,60;--flame-rgb:224,178,84;--ink-rgb:10,26,63;
+  --coal-rgb:8,22,52;--flame-rgb:224,178,84;--ink-rgb:10,26,63;
 }
 html:not(.classic) .door__for,html:not(.classic) .row:hover .row__title{color:var(--flame)}
 html:not(.classic) .form__err{color:#a1201a}
+
+/* ---- Texture on the navy: fine grain over the page and soft light pools in the dark sections ---- */
+html:not(.classic) body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.11;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");background-size:240px 240px}
+html:not(.classic) .services{background:radial-gradient(90% 60% at 100% 0%,rgba(46,84,168,.42),transparent 62%),radial-gradient(70% 50% at 0% 100%,rgba(224,178,84,.07),transparent 60%),var(--coal-2)}
+html:not(.classic) .areas{background:radial-gradient(80% 70% at 0% 10%,rgba(46,84,168,.38),transparent 60%),var(--coal-2)}
+html:not(.classic) .close{background:radial-gradient(90% 80% at 50% 110%,rgba(46,84,168,.45),transparent 62%),var(--coal)}
+html:not(.classic) .foot{background:linear-gradient(180deg,var(--coal),#050e22)}
+html:not(.classic) .doors{background:linear-gradient(180deg,var(--coal),var(--coal-2))}

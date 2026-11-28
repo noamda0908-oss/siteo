@@ -19,40 +19,36 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Noto+Serif+Hebrew:wght@400;500&family=Heebo:wght@300;400;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/heart.webp">
-<link rel="stylesheet" href="assets/app.css?v=1795893122">
+<link rel="preload" as="image" href="img/proj.webp">
+<link rel="stylesheet" href="assets/app.css?v=1795894120">
 <style>
-/* ===== HERO: gift box that opens on scroll ===== */
-.hero{height:330vh;position:relative}
-.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(ellipse 80% 60% at 50% 62%,#21180F 0%,#0A0806 70%)}
-#sparks{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
-.rays{position:absolute;left:50%;top:var(--cy,60%);width:180vmax;height:180vmax;transform:translate(-50%,-50%);z-index:1;opacity:0;background:repeating-conic-gradient(from 0deg,rgba(244,224,168,.16) 0deg 4deg,transparent 4deg 18deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 55%);mask:radial-gradient(circle,#000 0,transparent 55%);animation:spin 40s linear infinite}
-@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
-.intro{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;text-align:center;padding:150px 24px 0}
-.intro h1{font-size:clamp(40px,6.2vw,86px)}
-.intro .lead{margin:16px 0 0;max-width:520px}
-.cue{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--gold);font-size:12px;letter-spacing:.24em}
-.cue i{width:1px;height:46px;background:linear-gradient(var(--gold),transparent);animation:drip 2s ease-in-out infinite;transform-origin:top}
-@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
-.gb{position:absolute;left:50%;bottom:16vh;width:min(300px,62vw);transform:translateX(-50%);z-index:2}
-.gb-body{display:block;width:100%;height:auto;filter:drop-shadow(0 40px 50px rgba(0,0,0,.8))}
-.gb-lid{position:absolute;width:110%;left:-5%;bottom:calc(100% - 5px);height:auto;transform-origin:20% 100%;filter:drop-shadow(0 20px 30px rgba(0,0,0,.7));z-index:2}
-.gb-glow{position:absolute;left:50%;top:0;width:160%;height:120%;transform:translate(-50%,-55%);background:radial-gradient(ellipse 50% 40% at 50% 60%,rgba(255,236,180,.95),rgba(214,178,110,.45) 40%,transparent 70%);opacity:0;z-index:1;pointer-events:none;mix-blend-mode:screen}
-.gb.idle .gb-lid{animation:jiggle 3.2s ease-in-out infinite}
-@keyframes jiggle{0%,80%,100%{transform:none}84%{transform:translateY(-6px) rotate(-2deg)}88%{transform:translateY(0) rotate(1deg)}92%{transform:translateY(-3px) rotate(-1deg)}}
-.reveal-img{position:absolute;inset:0;z-index:5;clip-path:circle(0 at 50% 60%);will-change:clip-path}
-.reveal-img img{width:100%;height:100%;object-fit:cover;object-position:30% 70%;transform:scale(1.3)}
-.reveal-img .dim{position:absolute;inset:0;z-index:1;background:rgba(6,5,4,.62);opacity:0}
-.reveal-img:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 70% at 55% 40%,rgba(6,5,4,.78),rgba(6,5,4,.35) 70%),linear-gradient(transparent 60%,rgba(10,8,6,.9))}
-.final{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 24px 0;opacity:0;pointer-events:none}
-.final.on{pointer-events:auto}
-.final h1{font-size:clamp(42px,6.6vw,92px)}
-.final .lead{max-width:560px;margin:22px auto 36px;color:#D9CDB9}
-.final .ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.final .line{display:block;overflow:hidden}
-.final .line>span{display:block;transform:translateY(105%);transition:transform 1.2s var(--ease)}
-.final.on .line>span{transform:none}
-.final.on .line:nth-child(2)>span{transition-delay:.12s}
+/* ===== HERO: cinematic slides + rotating word ===== */
+.hero4{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;display:flex;align-items:center;background:#0A0806}
+.hero4 .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.hero4 .sl.on{opacity:1}
+.hero4 .sl img{width:100%;height:100%;object-fit:cover;transform:scale(1.18)}
+.hero4 .sl.on img{animation:kb 7s linear forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hero4:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,8,6,.1),rgba(10,8,6,.88) 66%),linear-gradient(transparent 62%,rgba(10,8,6,.95))}
+#sparks{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.h4in{position:relative;z-index:3;width:100%;padding-top:110px}
+.hero4 h1{font-size:clamp(46px,6.8vw,100px);max-width:780px}
+.rot{display:inline-block;position:relative;min-width:2.6em;vertical-align:top}
+.rot span{position:absolute;right:0;top:0;white-space:nowrap;opacity:0;transform:translateY(45%);filter:blur(6px);transition:opacity .7s,transform .9s var(--ease),filter .7s}
+.rot span.on{position:relative;opacity:1;transform:none;filter:none}
+.rot span.out{opacity:0;transform:translateY(-45%);filter:blur(6px)}
+.hero4 .lead{margin:22px 0 34px;max-width:520px;color:#D9CDB9}
+.hero4 .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.dots{display:flex;gap:8px;margin-top:40px}
+.dots i{width:34px;height:3px;border-radius:3px;background:rgba(244,224,168,.22);overflow:hidden;cursor:pointer}
+.dots i.on:after{content:"";display:block;height:100%;background:var(--gold);animation:bar 5s linear}
+@keyframes bar{from{width:0}to{width:100%}}
+.h4a{opacity:0;transform:translateY(30px);animation:h4up 1.1s var(--ease) forwards}
+.h4a:nth-child(2){animation-delay:.12s}.h4a:nth-child(3){animation-delay:.26s}.h4a:nth-child(4){animation-delay:.4s}.h4a:nth-child(5){animation-delay:.55s}
+@keyframes h4up{to{opacity:1;transform:none}}
+.scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;width:26px;height:42px;border:1px solid rgba(244,224,168,.5);border-radius:14px}
+.scroll-cue i{position:absolute;top:8px;left:50%;width:3px;height:8px;margin-left:-1.5px;border-radius:3px;background:var(--gold);animation:wheel 1.8s ease-in-out infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
 
 /* marquee */
 .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:22px 0;background:#0D0A07}
@@ -238,9 +234,9 @@
 
   .try-head{grid-template-columns:1fr;gap:20px}.try-grid{grid-template-columns:1fr 1fr;gap:10px}.tg{border-radius:16px}.tg .tl{padding:10px}.tg .tl b{font-size:15px}.tg .tl span{font-size:12px}
 
-  .hero{height:300vh}
-  .intro{padding-top:130px}
-  .gb{bottom:18vh}
+  .hero4:after{background:linear-gradient(rgba(10,8,6,.15) 10%,rgba(10,8,6,.92) 62%)}
+  .h4in{align-self:flex-end;padding-bottom:84px;padding-top:0}
+  .hero4 .ctas .btn{flex:1;padding-inline:16px}
   .rec{grid-template-columns:1fr 1fr;gap:12px}.rc{border-radius:16px}.rc .t{padding:16px}.rc h3{font-size:28px;margin-bottom:4px}.rc p{font-size:13px;line-height:1.45}.rc .go{width:36px;height:36px;top:12px;left:12px}
   .story{grid-template-columns:1fr;gap:0}.story-media{display:none}.ss{min-height:0;opacity:1;padding:0 0 56px}.ss-media{position:relative;height:auto;aspect-ratio:1;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 30%,#241A10,#0B0907 75%);margin-bottom:22px}.ss-media .sm{position:absolute}.ss .big{font-size:80px}.tcard{bottom:14px;right:14px;left:14px}
   .moments{gap:12px}.mo{border-radius:18px}.mo:nth-child(even){transform:translateY(30px)}.mo p{font-size:17px;padding:14px}
@@ -253,49 +249,17 @@
 <body>
 
 <!-- HERO -->
-<section class="hero" id="hero" aria-label="פתיחת המתנה">
-  <div class="stick" id="stick">
-    <div class="rays" id="rays"></div>
-    <canvas id="sparks" aria-hidden="true"></canvas>
-    <div class="intro" id="intro">
-      <div class="eyebrow">יקירי · מתנות שנשארות</div>
-      <h1>יש מתנות <span class="gold">שפותחים.</span></h1>
-      <p class="lead">בתוך הקופסה הזאת מחכה רגע אחד קטן. גללו לאט, ותנו לו להיפתח.</p>
-    </div>
-    <div class="gb idle" id="gb">
-      <div class="gb-glow" id="glow"></div>
-      <svg class="gb-lid" id="lid" viewBox="0 0 330 150" aria-hidden="true">
-        <defs>
-          <linearGradient id="velv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A2018"/><stop offset="1" stop-color="#0C0907"/></linearGradient>
-          <linearGradient id="rib" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A6A30"/><stop offset=".35" stop-color="#F4E0A8"/><stop offset=".6" stop-color="#D6B26E"/><stop offset="1" stop-color="#7A5C26"/></linearGradient>
-          <linearGradient id="bow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1C4"/><stop offset=".5" stop-color="#D6B26E"/><stop offset="1" stop-color="#7A5C26"/></linearGradient>
-        </defs>
-        <path d="M160 84 140 128l10-3 6 11 8-50z" fill="url(#bow)"/><path d="M170 84l20 44-10-3-6 11-8-50z" fill="url(#bow)"/>
-        <path d="M165 80C138 38 88 36 100 70c8 22 45 20 65 10z" fill="url(#bow)"/><path d="M165 80c27-42 77-44 65-10-8 22-45 20-65 10z" fill="url(#bow)"/>
-        <path d="M165 80C145 54 113 50 115 68c2 12 30 14 50 12z" fill="#000" opacity=".22"/><path d="M165 80c20-26 52-30 50-12-2 12-30 14-50 12z" fill="#000" opacity=".22"/>
-        <rect x="2" y="92" width="326" height="54" rx="8" fill="url(#velv)" stroke="#B8955A" stroke-opacity=".6" stroke-width="1.4"/>
-        <rect x="147" y="92" width="36" height="54" fill="url(#rib)"/>
-        <ellipse cx="165" cy="81" rx="13" ry="11" fill="url(#bow)"/>
-        <g fill="#F4E0A8"><circle cx="40" cy="110" r=".9"/><circle cx="88" cy="128" r=".7"/><circle cx="250" cy="106" r="1"/><circle cx="296" cy="130" r=".8"/><circle cx="214" cy="134" r=".6"/></g>
-      </svg>
-      <svg class="gb-body" viewBox="0 0 300 210" aria-hidden="true">
-        <defs><linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".07"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-        <rect x="2" y="2" width="296" height="206" rx="8" fill="url(#velv)" stroke="#B8955A" stroke-opacity=".55" stroke-width="1.4"/>
-        <rect x="2" y="2" width="296" height="206" rx="8" fill="url(#sheen)"/>
-        <rect x="132" y="2" width="36" height="206" fill="url(#rib)"/>
-        <rect x="2" y="2" width="296" height="10" fill="#000" opacity=".35"/>
-        <g fill="#F4E0A8"><circle cx="30" cy="60" r=".9"/><circle cx="70" cy="150" r="1.1"/><circle cx="104" cy="96" r=".6"/><circle cx="210" cy="70" r=".8"/><circle cx="252" cy="160" r="1"/><circle cx="276" cy="40" r=".7"/><circle cx="190" cy="186" r=".7"/><circle cx="50" cy="190" r=".6"/></g>
-      </svg>
-    </div>
-    <div class="reveal-img" id="rimg"><i class="dim" id="dim"></i><img src="img/heart.webp" alt="שרשרת לב זהב עם תמונה זוגית, על קטיפה שחורה" width="900" height="900"></div>
-    <div class="final" id="final">
-      <div class="eyebrow">מתנות עם התמונה שלכם</div>
-      <h1><span class="line"><span>ויש כאלה</span></span><span class="line"><span class="gold">שנשארות על הלב.</span></span></h1>
-      <p class="lead">שרשראות, קריסטלים ומזכרות עם התמונה שלכם. כל אחת נוצרת במיוחד, בשביל מישהו אחד שאי אפשר להחליף.</p>
-      <div class="ctas"><a class="btn btn-primary" href="#shop">לבחירת מתנה <span class="arrow">←</span></a><a class="btn btn-ghost" href="#for">למי המתנה?</a></div>
-    </div>
-    <div class="cue" id="cue"><span>גללו לפתיחה</span><i></i></div>
+<section class="hero4" id="hero" aria-label="יקירי">
+  <div class="sl on"><img src="img/proj.webp" alt="" fetchpriority="high"></div><div class="sl"><img src="img/hoodie.webp" alt="" loading="lazy"></div><div class="sl"><img src="img/heart.webp" alt="" loading="lazy"></div><div class="sl"><img src="img/card.webp" alt="" loading="lazy"></div>
+  <canvas id="sparks" aria-hidden="true"></canvas>
+  <div class="wrap h4in">
+    <div class="eyebrow h4a">מתנות עם התמונה שלכם</div>
+    <h1 class="h4a"><span>מתנה </span><span class="rot" id="rot"><span class="on gold">לה.</span><span class="gold">לו.</span><span class="gold">לאמא.</span><span class="gold">לחייל.</span></span><br>שנשארת לתמיד.</h1>
+    <p class="lead h4a">כל מתנה נוצרת מהתמונה שלכם, במיוחד בשביל אדם אחד שאי אפשר להחליף. נארזת בקטיפה ומגיעה עד הבית.</p>
+    <div class="ctas h4a"><a class="btn btn-primary" href="#shop">לבחירת מתנה <span class="arrow">←</span></a><a class="btn btn-ghost" href="#try">לנסות עם התמונה שלי</a></div>
+    <div class="dots h4a" id="dots"><i class="on"></i><i></i><i></i><i></i></div>
   </div>
+  <a class="scroll-cue" href="#occasions" aria-label="גללו למטה"><i></i></a>
 </section>
 
 <div class="marquee" aria-hidden="true"><div class="track"><span>נוצר במיוחד בשבילכם</span><span>אריזת קטיפה מוכנה לנתינה</span><span>רואים לפני שמייצרים</span><span>משלוח עד הבית</span><span>נוצר במיוחד בשבילכם</span><span>אריזת קטיפה מוכנה לנתינה</span><span>רואים לפני שמייצרים</span><span>משלוח עד הבית</span></div></div>
@@ -431,13 +395,13 @@
   </div>
 </section>
 
-<script src="assets/app.js?v=1795893122"></script>
+<script src="assets/app.js?v=1795894120"></script>
 <script>
 const REC=[['mom','לאמא','על כל הלילות שהיא חיכתה ערה שתגיעו הביתה.','heart'],['dad','לאבא','הוא לא יגיד הרבה. אבל ישמור את זה לתמיד.','wallet'],['gf','לבת הזוג','הרגע שבו היא מבינה שזכרת כל פרט.','proj'],['bf','לבן הזוג','משהו קטן שהוא ייקח איתו לכל מקום.','hoodie'],['grandma','לסבתא','כל הנכדים, בתוך קריסטל, על המדף שלה.','cube'],['grandpa','לסבא','הסיפור של המשפחה, בידיים שבנו אותה.','card']];
 const arrow='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
 $('#rec').innerHTML=REC.map(([c,t,d,img],i)=>`<a class="rc reveal d${i%3}" href="?c=${c}#shop"><img src="img/${img}.webp" alt="" loading="lazy"><span class="go">${arrow}</span><div class="t"><h3>${t}</h3><p>${d}</p></div></a>`).join('');
 
-const OCI={hanukkah:['blanket','שמונה לילות של אור, ומתנה אחת שנשארת הרבה אחרי שהנרות כבו.','big'],army:['card','כרטיס עם התמונה שלכם בארנק שלו. שתמיד יידע שמחכים לו בבית.','wide'],birthday:['moon','עוד שנה, אותה אהבה.'],anniv:['plaque','השנים עוברות. התמונה נשארת.'],love:['proj','למי שמחזיק לכם את הלב.'],birth:['name','השם הראשון, לתמיד.'],mother:['heart','לאישה שהתחילה את הכול.']};
+const OCI={hanukkah:['occ_hanukkah','שמונה לילות של אור, ומתנה אחת שנשארת הרבה אחרי שהנרות כבו.','big'],army:['occ_army','כרטיס עם התמונה שלכם בארנק שלו. שתמיד יידע שמחכים לו בבית.','wide'],birthday:['occ_birthday','עוד שנה, אותה אהבה.'],anniv:['occ_anniv','השנים עוברות. התמונה נשארת.'],love:['occ_love','למי שמחזיק לכם את הלב.'],birth:['occ_birth','השם הראשון, לתמיד.'],mother:['occ_mother','לאישה שהתחילה את הכול.']};
 $('#occ').innerHTML=Object.entries(OCI).map(([k,[img,d,sz]],i)=>`<a class="oc ${sz||''} reveal d${i%3}" href="?o=${k}#shop"><img src="img/${img}.webp" alt="" loading="lazy">${k==='hanukkah'?'<span class="badge">עכשיו במבצע · 10% הנחה</span>':''}<span class="n">${P.filter(p=>p.o.includes(k)).length} מתנות</span><div class="t"><h3>${OCC[k]}</h3><p>${d}</p><span class="go2">לכל המתנות ←</span></div></a>`).join('')+`<a class="oc all reveal" href="#shop"><div class="t"><h3>כל המתנות</h3><p>12 מתנות שאפשר להתאים לכל אחד.</p><span class="go2">לקולקציה ←</span></div></a>`;
 
 /* reel */
@@ -497,42 +461,20 @@ onPromo(pr=>{$('#promo').hidden=false;$('#promoPct').textContent=pr.pct+'%';$('#
  const last={};const tick=()=>{const t=left(pr.ends);const v={d:t.d,h:pad(t.h),m:pad(t.m),s:pad(t.s)};document.querySelectorAll('#cd b').forEach(b=>{const k=b.dataset.k;if(last[k]!==v[k]){b.textContent=v[k];b.classList.remove('tick');void b.offsetWidth;b.classList.add('tick');last[k]=v[k];}});};
  tick();setInterval(tick,1000);});
 
-/* ===== HERO scroll engine ===== */
-(()=>{
- const hero=$('#hero'),stick=$('#stick'),lid=$('#lid'),gb=$('#gb'),glow=$('#glow'),rays=$('#rays'),intro=$('#intro'),rimg=$('#rimg'),fin=$('#final'),cue=$('#cue'),img=rimg.querySelector('img');
- const cv=$('#sparks'),cx2=cv.getContext('2d');const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
- let W,H,dpr,ox,oy,P0=0,burst=false;const parts=[];
- const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),seg=(p,a,b)=>clamp((p-a)/(b-a)),ease=t=>1-Math.pow(1-t,3);
- function size(){hero.style.marginTop=-($('#announce').offsetHeight+$('.hdr').offsetHeight)+'px';dpr=Math.min(2,devicePixelRatio||1);W=stick.clientWidth;H=stick.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx2.setTransform(dpr,0,0,dpr,0,0);
-  const r=gb.getBoundingClientRect(),s=stick.getBoundingClientRect();ox=r.left-s.left+r.width/2;oy=r.top-s.top;stick.style.setProperty('--cy',oy+'px');}
- function mk(b){const a=b?(-Math.PI/2+(Math.random()-.5)*2.2):0;const sp=b?2+Math.random()*7:0;
-  return{x:b?ox+(Math.random()-.5)*120:Math.random()*W,y:b?oy:Math.random()*H,vx:b?Math.cos(a)*sp:(Math.random()-.5)*.15,vy:b?Math.sin(a)*sp:-(.08+Math.random()*.3),r:b?.6+Math.random()*2.2:.4+Math.random()*1.4,ph:Math.random()*6.28,life:b?1:-1,b};}
- const N=innerWidth<700?55:110;for(let i=0;i<N;i++)parts.push(mk(false));
- function draw(t){cx2.clearRect(0,0,W,H);
-  for(let i=parts.length-1;i>=0;i--){const q=parts[i];q.x+=q.vx;q.y+=q.vy;
-   if(q.b){q.vy+=.06;q.vx*=.985;q.life-=.009;if(q.life<=0){parts.splice(i,1);continue;}}
-   else{if(q.y<-10){q.y=H+10;q.x=Math.random()*W;}}
-   const tw=.45+.55*Math.sin(t/420+q.ph);const al=(q.b?q.life:tw*(.35+P0*.4));
-   cx2.globalAlpha=al;cx2.fillStyle=q.r>1.5?'#FFF1C4':'#D6B26E';cx2.beginPath();cx2.arc(q.x,q.y,q.r,0,6.283);cx2.fill();
-   if(q.r>1.6){cx2.globalAlpha=al*.35;cx2.beginPath();cx2.arc(q.x,q.y,q.r*3.2,0,6.283);cx2.fill();}}
-  cx2.globalAlpha=1;if(!reduce)requestAnimationFrame(draw);}
- function frame(){
-  const r=hero.getBoundingClientRect();const p=clamp(-r.top/(r.height-innerHeight));P0=p;
-  const a=seg(p,.0,.18),l=ease(seg(p,.08,.4)),g=seg(p,.12,.38),rv=ease(seg(p,.34,.74)),f=seg(p,.68,.86);
-  gb.classList.toggle('idle',p<.02);
-  intro.style.opacity=1-a;intro.style.transform=`translateY(${-a*60}px)`;cue.style.opacity=1-seg(p,0,.06);
-  lid.style.transform=`translate(${-l*70}px,${-l*Math.min(320,H*.42)}px) rotate(${-l*24}deg)`;lid.style.opacity=1-seg(p,.32,.46);
-  glow.style.opacity=Math.min(1,g*1.3)*(1-seg(p,.6,.75));glow.style.transform=`translate(-50%,-55%) scale(${.6+g*1.1})`;
-  rays.style.opacity=g*.9*(1-seg(p,.65,.8));
-  gb.style.transform=`translateX(-50%) scale(${1+g*.1})`;gb.style.opacity=1-seg(p,.55,.72);
-  const R=rv*Math.hypot(W,H);rimg.style.clipPath=`circle(${R}px at ${ox}px ${oy}px)`;img.style.transform=`scale(${1.3-rv*.3})`;
-  fin.style.opacity=f;$('#dim').style.opacity=f;fin.classList.toggle('on',f>.4);
-  if(p>.24&&!burst){burst=true;for(let i=0;i<(innerWidth<700?70:140);i++)parts.push(mk(true));}
-  if(p<.1)burst=false;
- }
- size();addEventListener('resize',()=>{size();frame();});addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});frame();
- if(reduce){draw(0);}else requestAnimationFrame(draw);
- addEventListener('load',()=>{size();frame();});
+/* ===== HERO: slides, rotating word, gold sparks ===== */
+(()=>{const hero=$('#hero');
+ const fit=()=>{hero.style.marginTop=-($('#announce').offsetHeight+$('.hdr').offsetHeight)+'px';};fit();addEventListener('resize',fit);addEventListener('load',fit);
+ const sls=[...hero.querySelectorAll('.sl')],ws=[...document.querySelectorAll('#rot span')],ds=[...document.querySelectorAll('#dots i')];let i=0,timer;
+ const go=n=>{const o=i;i=n;if(o===i)return;sls[o].classList.remove('on');sls[i].classList.add('on');ws[o].classList.remove('on');ws[o].classList.add('out');setTimeout(()=>ws[o].classList.remove('out'),900);ws[i].classList.add('on');ds.forEach((d,k)=>{d.classList.remove('on');void d.offsetWidth;d.classList.toggle('on',k===i);});};
+ const auto=()=>{clearInterval(timer);timer=setInterval(()=>go((i+1)%sls.length),5000);};auto();
+ ds.forEach((d,k)=>d.addEventListener('click',()=>{go(k);auto();}));
+ const cv=$('#sparks'),cx=cv.getContext('2d');let W,H;const ps=[];
+ const size=()=>{const d=Math.min(2,devicePixelRatio||1);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);};size();addEventListener('resize',size);
+ for(let k=0;k<(innerWidth<700?40:80);k++)ps.push({x:Math.random(),y:Math.random(),r:.4+Math.random()*1.6,v:.0004+Math.random()*.0012,ph:Math.random()*6.3});
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ (function loop(t){cx.clearRect(0,0,W,H);for(const q of ps){if(!reduce){q.y-=q.v;if(q.y<-.02){q.y=1.02;q.x=Math.random();}}
+  cx.globalAlpha=.2+.6*Math.sin(t/500+q.ph)**2;cx.fillStyle=q.r>1.4?'#FFF1C4':'#D6B26E';cx.beginPath();cx.arc(q.x*W,q.y*H,q.r,0,6.283);cx.fill();}
+  if(!reduce)requestAnimationFrame(loop);})(0);
 })();
 
 /* jump straight to the shop when arriving with a filter */

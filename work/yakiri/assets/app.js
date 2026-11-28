@@ -61,6 +61,57 @@ function mock(m, text) {
   return `<div class="mk">${map[m]}</div>`;
 }
 
+/* ---------- live preview: customer photo on the real product photo ---------- */
+// q = 4 corners in % of the product image: TL, TR, BR, BL
+const PV = {
+  heart:  { q: [[48.5, 53], [66, 52], [66, 73.5], [48.5, 74.5]], shape: 'heart', fx: 'saturate(.95) contrast(1.05)' },
+  proj:   { q: [[61, 39], [94, 39], [94, 72], [61, 72]], shape: 'circle', fx: 'sepia(.45) saturate(1.2) brightness(1.08)', glow: 1 },
+  card:   { q: [[17.5, 31], [75.5, 25], [83.5, 63], [31, 71]], shape: 'rect', fx: 'grayscale(1) contrast(1.35) brightness(1.05)', blend: 'multiply', base: 'linear-gradient(135deg,#BFC3C8,#E6E8EA 45%,#9DA2A8)' },
+  wallet: { q: [[52.5, 38], [93, 41], [89.5, 69.5], [51, 66]], shape: 'rect', fx: 'sepia(1) contrast(1.25) brightness(.8)', blend: 'multiply', base: '#8A5A36' },
+  cube:   { q: [[31.5, 19.5], [69, 19.5], [69, 66], [31.5, 66]], shape: 'soft', fx: 'grayscale(1) brightness(1.35) contrast(1.15)', blend: 'screen', base: 'rgba(28,22,16,.88)', op: .9 },
+  moon:   { q: [[29, 22], [71, 22], [71, 64], [29, 64]], shape: 'circle', fx: 'sepia(1) contrast(1.15)', blend: 'multiply', base: 'radial-gradient(circle at 40% 38%,#FFF1CF,#F1D193 60%,#D7AE68)', op: .9 },
+  plaque: { q: [[28, 15], [73, 13.5], [73, 55], [28, 56]], shape: 'rect', fx: 'saturate(1.05)' },
+  hoodie: { q: [[38, 38], [72, 38], [72, 66], [38, 66]], shape: 'soft', fx: 'url(#ykline)', blend: 'screen', base: 'radial-gradient(closest-side,#1E1C1B 70%,transparent)' },
+  blanket:{ q: [[15, 13.5], [80.5, 21], [74, 76], [4.5, 62]], shape: 'rect', fx: 'saturate(1.05)' },
+  mug:    { q: [[27.5, 27.5], [71, 27.5], [70, 78], [28.5, 78]], shape: 'rect', fx: 'saturate(1.05)', mug: 1 },
+  puzzle: { q: [[3.5, 33], [61, 24], [80, 71], [13, 88]], shape: 'rect', fx: 'saturate(1.05)', grid: 1 },
+};
+function preview(p, text) {
+  if (p.id === 'name') {
+    return `<div class="pv"><img src="img/name.webp" alt="${esc(p.name)}" width="900" height="900"><i class="pv-patch"></i><span class="pv-name script">${esc(text || 'Noa')}</span></div>`;
+  }
+  const c = PV[p.id]; if (!c) return mock(p.m, text);
+  const mask = c.shape === 'heart' ? ''
+    : c.shape === 'circle' ? 'border-radius:50%;-webkit-mask:radial-gradient(closest-side,#000 82%,transparent);mask:radial-gradient(closest-side,#000 82%,transparent);'
+    : c.shape === 'soft' ? '-webkit-mask:radial-gradient(closest-side,#000 75%,transparent);mask:radial-gradient(closest-side,#000 75%,transparent);' : 'border-radius:3px;';
+  return `<div class="pv"><img src="img/${p.id}.webp" alt="${esc(p.name)}" width="900" height="900">
+    <div class="pv-q${c.shape === 'heart' ? ' heart' : ''}" data-q='${JSON.stringify(c.q)}' style="${mask}">
+      ${c.base ? `<i style="background:${c.base}"></i>` : ''}
+      <i class="pv-ph" style="filter:${c.fx};${c.blend ? `mix-blend-mode:${c.blend};` : ''}${c.op ? `opacity:${c.op};` : ''}"></i>
+      ${c.mug ? '<i class="pv-mug"></i>' : ''}${c.grid ? '<i class="pv-grid"></i>' : ''}${c.glow ? '<i class="pv-glow"></i>' : ''}
+    </div></div>`;
+}
+function sq2quad(p) {
+  const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = p;
+  const dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3, dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3;
+  let g = 0, h = 0;
+  if (dx3 || dy3) { const det = dx1 * dy2 - dx2 * dy1; g = (dx3 * dy2 - dx2 * dy3) / det; h = (dx1 * dy3 - dx3 * dy1) / det; }
+  return [x1 - x0 + g * x1, y1 - y0 + g * y1, x3 - x0 + h * x3, y3 - y0 + h * y3, x0, y0, g, h];
+}
+function fitPreview(root) {
+  const S = 100;
+  root.querySelectorAll('.pv').forEach((pv) => {
+    const W = pv.clientWidth, H = pv.clientHeight;
+    pv.querySelectorAll('.pv-q').forEach((el) => {
+      const q = JSON.parse(el.dataset.q).map(([x, y]) => [x / 100 * W, y / 100 * H]);
+      const [a, d, b, e, c, f, g, h] = sq2quad(q);
+      el.style.transform = `matrix3d(${a / S},${d / S},0,${g / S},${b / S},${e / S},0,${h / S},0,0,1,0,${c},${f},0,1)`;
+    });
+  });
+}
+let _pvro; function watchPreview(root) { fitPreview(root); _pvro = _pvro || new ResizeObserver(() => fitPreview(document)); root.querySelectorAll('.pv').forEach((x) => _pvro.observe(x)); }
+document.body.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ykline" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feGaussianBlur stdDeviation=".8"/><feConvolveMatrix order="3" kernelMatrix="-1 -1 -1 -1 8 -1 -1 -1 -1" preserveAlpha="true"/><feComponentTransfer><feFuncR type="linear" slope="7"/><feFuncG type="linear" slope="5.6"/><feFuncB type="linear" slope="3.3"/></feComponentTransfer></filter></svg>');
+
 function card(p) {
   return `<a class="pcard reveal" href="product.html?id=${p.id}">
     <div class="ph"><img src="img/${p.id}.webp" alt="${esc(p.name)}" loading="lazy" width="900" height="900">
@@ -76,15 +127,15 @@ function chrome() {
   <div class="announce" id="announce"><span>משלוח חינם מעל ₪199 · כל מתנה ארוזה בקופסת קטיפה</span></div>
   <header class="hdr"><div class="wrap hdr-in">
     <a href="./" class="logo" aria-label="יקירי, לדף הבית">${MARK}</a>
-    <nav class="nav" aria-label="ניווט ראשי"><a href="./?c=mom#shop">לאמא</a><a href="./?c=dad#shop">לאבא</a><a href="./?c=gf#shop">לבת הזוג</a><a href="./?c=bf#shop">לבן הזוג</a><a href="./?c=grandma#shop">לסבא ולסבתא</a><a href="./#occasions">לפי אירוע</a></nav>
+    <nav class="nav" aria-label="ניווט ראשי"><a href="./?c=mom#shop">לאמא</a><a href="./?c=dad#shop">לאבא</a><a href="./?c=gf#shop">לבת הזוג</a><a href="./?c=bf#shop">לבן הזוג</a><a href="./?c=grandma#shop">לסבא ולסבתא</a><a href="./#occasions">לפי אירוע</a><a href="story.html">הסיפור שלנו</a></nav>
     <button class="cartbtn" id="cartbtn" aria-label="סל קניות"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="count" id="count"></span></button>
   </div></header>`);
   document.body.insertAdjacentHTML('beforeend', `
   <footer class="ftr"><div class="ftr-big" aria-hidden="true">יקירי</div><div class="wrap ftr-in">
     <div><a href="./" class="logo" style="margin-bottom:16px">${MARK}</a><p style="color:var(--soft);line-height:1.8;max-width:330px;margin:0">מתנות שמחזיקות זיכרון. כל אחת נוצרת במיוחד, מהתמונה שלכם, בשביל מישהו אחד.</p></div>
     <div><h4>מתנות</h4><a href="./?c=mom#shop">לאמא</a><a href="./?c=dad#shop">לאבא</a><a href="./?c=gf#shop">לבת הזוג</a><a href="./?c=bf#shop">לבן הזוג</a><a href="./?c=grandma#shop">לסבא ולסבתא</a></div>
-    <div><h4>מידע</h4><a href="./#how">איך זה עובד</a><a href="./#faq">משלוחים</a><a href="./#faq">החזרות והחלפות</a><a href="./#faq">שאלות נפוצות</a></div>
-    <div><h4>דברו איתנו</h4><a href="${WA}" target="_blank" rel="noopener">וואטסאפ 054-486-2633</a><a href="#">תקנון</a><a href="#">מדיניות פרטיות</a><a href="#">הצהרת נגישות</a></div>
+    <div><h4>מידע</h4><a href="story.html">הסיפור שלנו</a><a href="./#how">איך זה עובד</a><a href="shipping.html">משלוחים והחזרות</a><a href="./#faq">שאלות נפוצות</a></div>
+    <div><h4>דברו איתנו</h4><a href="${WA}" target="_blank" rel="noopener">וואטסאפ 054-486-2633</a><a href="terms.html">תקנון</a><a href="privacy.html">מדיניות פרטיות</a><a href="accessibility.html">הצהרת נגישות</a></div>
   </div><div class="ftr-bottom">© יקירי · כל הזכויות שמורות</div></footer>
   <a class="wa" href="${WA}" target="_blank" rel="noopener" aria-label="שיחה בוואטסאפ"><span class="tip">יש שאלה? אנחנו כאן</span><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.1 1.3 15.1 0 12 0 5.4 0 .1 5.3.1 11.9c0 2.1.6 4.2 1.6 6L0 24l6.3-1.6c1.8 1 3.8 1.5 5.7 1.5 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4z"/></svg></a>
   <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="סל קניות"><div class="shade" id="shade"></div><div class="panel">
@@ -105,12 +156,29 @@ function chrome() {
   <div class="toast" id="toast" role="status" aria-live="polite"></div>`);
 
   loadPromo();
+  a11y();
   const hdr = $('.hdr'); addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 10), { passive: true });
   $('#cartbtn').addEventListener('click', openCart); $('#dx').addEventListener('click', closeCart); $('#shade').addEventListener('click', closeCart);
   addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCart(); });
   $('#citems').addEventListener('click', (e) => { const b = e.target.closest('[data-rm]'); if (b) { CART.splice(+b.dataset.rm, 1); saveCart(); renderCart(); } });
   $('#cform').addEventListener('submit', checkout);
   saveCart();
+}
+
+/* ---------- accessibility widget ---------- */
+function a11y() {
+  const OPTS = [['a-big', 'הגדלת טקסט'], ['a-contrast', 'ניגודיות גבוהה'], ['a-links', 'הדגשת קישורים'], ['a-font', 'גופן קריא'], ['a-still', 'עצירת אנימציות']];
+  let on = []; try { on = JSON.parse(localStorage.getItem('yk_a11y') || '[]'); } catch (e) {}
+  const apply = () => { OPTS.forEach(([k]) => document.documentElement.classList.toggle(k, on.includes(k))); try { localStorage.setItem('yk_a11y', JSON.stringify(on)); } catch (e) {} };
+  document.body.insertAdjacentHTML('beforeend', `<button class="a11y-btn" id="a11yBtn" aria-label="תפריט נגישות" aria-expanded="false" aria-controls="a11yPan"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="4" r="1.8"/><path d="M5 8l7 1.5L19 8M12 9.5V14m0 0l-3 7m3-7l3 7"/></svg></button>
+  <div class="a11y-pan" id="a11yPan" role="dialog" aria-label="תפריט נגישות"><b>נגישות</b><div class="g2">${OPTS.map(([k, t]) => `<button data-a="${k}" aria-pressed="${on.includes(k)}">${t}</button>`).join('')}<button data-a="reset">איפוס</button></div><a href="accessibility.html">להצהרת הנגישות</a></div>`);
+  const btn = $('#a11yBtn'), pan = $('#a11yPan');
+  btn.addEventListener('click', () => { const o = pan.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
+  pan.addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (!b) return; const k = b.dataset.a;
+    if (k === 'reset') on = []; else on = on.includes(k) ? on.filter((x) => x !== k) : [...on, k];
+    pan.querySelectorAll('[data-a]').forEach((x) => x.setAttribute('aria-pressed', on.includes(x.dataset.a))); apply(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') pan.classList.remove('open'); });
+  apply();
 }
 
 /* ---------- cart ---------- */

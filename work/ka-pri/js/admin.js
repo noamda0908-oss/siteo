@@ -173,7 +173,7 @@
   function openFile(l, preset) {
     var isNew = !l; l = l || preset; var biz = l.kind === 'biz', f = [];
     var kindName = biz ? (l.stage ? 'תיק לקוח' : 'תיק ליד') : 'תיק עובד';
-    var srcName = l.source === 'facebook' ? 'פייסבוק' : l.source === 'site' ? 'האתר' : 'הוזן ידנית';
+    var srcName = l.source === 'facebook' ? 'פייסבוק' : l.source === 'web' ? 'סריקת לוחות דרושים' : l.source === 'site' ? 'האתר' : 'הוזן ידנית';
     if (biz) f.push({ k: 'biz', label: 'שם העסק', value: l.biz, max: 120 });
     f.push({ k: 'name', label: biz ? 'איש קשר' : 'שם מלא', value: biz && l.name === l.biz ? '' : l.name, required: !biz, max: 80, half: true });
     f.push({ k: 'phone', label: 'טלפון', type: 'tel', value: l.phone, required: true, max: 20, half: true });
@@ -241,7 +241,7 @@
       { t: '+ מסעדה / לקוח חדש', cls: 'btn--navy', fn: function () { openFile(null, { kind: 'biz', temp: 'hot', status: 'progress', stage: 'first', needs: [], source: 'manual' }); } },
       { t: '+ עובד חדש', fn: function () { openFile(null, { kind: 'job', status: 'progress', needs: [], availability: [], source: 'manual' }); } },
       { t: '+ משמרת', fn: function () { openShift(); } },
-      { t: 'ליד מפוסט בפייסבוק', fn: function () { go('fb'); } }
+      { t: 'מציאת לידים', fn: function () { go('fb'); } }
     ]);
   }
   $('#fab').addEventListener('click', quickAdd);
@@ -354,7 +354,7 @@
     st.appendChild(btn('btn--gold btn--block', '+ ליד חדש', function () { openFile(null, { kind: 'biz', temp: 'hot', status: 'new', needs: [], source: 'manual' }); }));
     st.appendChild(btn('btn--navy btn--block', '+ מסעדה / לקוח חדש', function () { openFile(null, { kind: 'biz', temp: 'hot', status: 'progress', stage: 'first', needs: [], source: 'manual' }); }));
     st.appendChild(btn('btn--line btn--block', '+ עובד חדש', function () { openFile(null, { kind: 'job', status: 'progress', needs: [], availability: [], source: 'manual' }); }));
-    st.appendChild(btn('btn--line btn--block', 'לידים מפייסבוק', function () { go('fb'); }));
+    st.appendChild(btn('btn--line btn--block', 'מציאת לידים', function () { go('fb'); }));
     var ch = el('div', 'chips'); Object.keys(STAGE).forEach(function (s) { ch.appendChild(el('span', 'chip ' + STAGE_CHIP[s], STAGE[s] + ' · ' + cnt(function (l) { return l.stage === s; }))); }); st.appendChild(ch);
     c7.appendChild(st); V.appendChild(c7);
   }
@@ -498,9 +498,21 @@
     return out;
   }
   function viewFb(V) {
-    var h = el('div', 'head'), ht = el('div'); ht.appendChild(el('small', '', 'עסקים שמחפשים עובדים')); ht.appendChild(el('h1', '', 'לידים מפייסבוק')); h.appendChild(ht); V.appendChild(h);
+    var h = el('div', 'head'), ht = el('div'); ht.appendChild(el('small', '', 'עסקים שמחפשים עובדים')); ht.appendChild(el('h1', '', 'מציאת לידים')); h.appendChild(ht); V.appendChild(h);
     var kws = setting('fb_keywords', DEF_KEYWORDS), groups = setting('fb_groups', []);
-    var c0 = card('איך זה עובד', 'var(--blue)');
+    /* automatic scan of public job boards, run twice a day by a scheduled task */
+    var SLOTS = [8 * 60 + 37, 16 * 60 + 37], last = setting('last_scan', null), webLeads = D.leads.filter(function (l) { return l.source === 'web'; });
+    var hm = new Date().toLocaleString('en-GB', { timeZone: 'Asia/Jerusalem', hour: '2-digit', minute: '2-digit', hour12: false }).split(':'), nowM = (+hm[0]) * 60 + (+hm[1]);
+    var nextM = SLOTS.filter(function (m) { return m > nowM; })[0], wait = (nextM != null ? nextM : SLOTS[0] + 1440) - nowM, slot = nextM != null ? nextM : SLOTS[0];
+    var cs = card('סריקה אוטומטית', 'var(--green)', webLeads.length + ' לידים');
+    var big = el('div', 'profit'); big.appendChild(el('b', '', wait < 60 ? 'בעוד ' + wait + ' דקות' : 'בעוד ' + Math.floor(wait / 60) + ' שעות' + (wait % 60 ? ' ו-' + (wait % 60) + ' דקות' : '')));
+    big.appendChild(el('span', '', 'הסריקה הבאה: ' + (nextM != null ? 'היום' : 'מחר') + ' ב-' + pad(Math.floor(slot / 60)) + ':' + pad(slot % 60) + '. הסריקה רצה לבד פעמיים ביום, 08:37 ו-16:37.'));
+    big.appendChild(el('span', '', last ? 'הסריקה האחרונה: ' + dm(last.at) + ' ב-' + new Date(last.at).toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' }) + '. נמצאו ' + last.found + ' מודעות, נוספו ' + last.added + ' לידים חדשים.' : 'עדיין לא רצה סריקה.')); cs.appendChild(big);
+    cs.appendChild(el('p', 'note', 'הסריקה עוברת על לוחות דרושים פתוחים ברשת, מחפשת עסקים במרכז שמחפשים עובדי מטבח וניקיון ומפרסמים טלפון, ומכניסה אותם לכאן כלידים חמים. טלפון שכבר קיים במערכת לא נכנס פעמיים. קבוצות פייסבוק סגורות לא נסרקות, ולכן להן יש את ההדבקה למטה.'));
+    webLeads.slice(0, 6).forEach(function (l) { cs.appendChild(li(l, [l.area, l.place_type, dm(l.created_at)].filter(Boolean).join(' · '), { icons: true })); });
+    if (webLeads.length > 6) cs.appendChild(el('p', 'note', 'ועוד ' + (webLeads.length - 6) + ' בלשונית הלידים.'));
+    V.appendChild(cs);
+    var c0 = card('פייסבוק: איך זה עובד', 'var(--blue)');
     c0.appendChild(el('p', 'note', 'פייסבוק לא מאפשרת לתוכנה חיצונית לסרוק קבוצות, וחשבון שמנסה לעשות את זה עלול להיחסם. לכן הסריקה נעשית אצלכם בפייסבוק, והמערכת מקצרת את כל השאר:'));
     var ol = el('ol', 'steps'); ['לוחצים על חיפוש. פייסבוק נפתח עם הפוסטים האחרונים שמתאימים, בכל פייסבוק או בקבוצה שבחרתם.', 'מעתיקים פוסט של עסק שמחפש עובדים.', 'מדביקים כאן. המערכת מזהה לבד טלפון, עיר, סוג העסק ואילו עובדים צריך, ופותחת ליד חם מוכן לשמירה.'].forEach(function (s) { ol.appendChild(el('li', '', s)); }); c0.appendChild(ol); V.appendChild(c0);
 
@@ -560,7 +572,7 @@
   $$('.bar button').forEach(function (b) { b.addEventListener('click', function () { if (b.dataset.tab === 'leads' && tab !== 'leads') lf = 'hot'; if (b.dataset.tab === 'workers' && tab !== 'workers') wf = 'all'; go(b.dataset.tab); }); });
   $('#moreBtn').addEventListener('click', function () {
     sheet('עוד', [
-      { t: 'לידים מפייסבוק', cls: 'btn--gold', fn: function () { go('fb'); } },
+      { t: 'מציאת לידים', cls: 'btn--gold', fn: function () { go('fb'); } },
       { t: 'דוח חודשי', fn: function () { go('report'); } },
       { t: 'האתר: משרות, המלצות ומספרים', fn: function () { go('site'); } },
       { t: 'הגדרות', fn: function () { go('settings'); } },

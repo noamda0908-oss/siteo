@@ -15,7 +15,7 @@
   var DAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'], MONTHS = ['בינואר', 'בפברואר', 'במרץ', 'באפריל', 'במאי', 'ביוני', 'ביולי', 'באוגוסט', 'בספטמבר', 'באוקטובר', 'בנובמבר', 'בדצמבר'];
   var CITIES = ['תל אביב', 'רמת גן', 'גבעתיים', 'בני ברק', 'פתח תקווה', 'ראש העין', 'הרצליה', 'רעננה', 'כפר סבא', 'הוד השרון', 'רמת השרון', 'נתניה', 'חולון', 'בת ים', 'ראשון לציון', 'נס ציונה', 'רחובות', 'לוד', 'רמלה', 'קריית אונו', 'אור יהודה', 'יהוד', 'גבעת שמואל', 'מודיעין', 'יבנה', 'אשדוד', 'יפו'];
   var DEF_KEYWORDS = ['דרוש טבח', 'דרושים שוטפי כלים', 'דרוש עובד מטבח', 'דרושה מנקה', 'דרושים עובדי ניקיון', 'מחפשים עובדים למסעדה'];
-  var DEF_OFFER = 'שלום {שם}, מדברים מכ.א פרי, כוח אדם לניקיון ולמטבח. ראינו שאתם מחפשים עובדים, ויש לנו עובדים זמינים באזור שלכם. מתי נוח לדבר?';
+  var DEF_OFFER = 'שלום {שם}, מדברים מכ.א פרי, חברת כוח אדם שמספקת עובדי ניקיון, עובדי מטבח ועוזרות בית באזור המרכז. ראינו שאתם מחפשים עובדים, ויש לנו עובדים זמינים באזור שלכם. יש לך כמה דקות לשיחה קצרה? מתי נוח שנתקשר?';
   var REMIND = 'שלום {שם}, מזכירים מכ.א פרי לגבי העובדים שדיברנו עליהם. נשמח לעדכון.';
   var SVG = {
     tel: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',
@@ -49,7 +49,13 @@
   function title(l) { return l ? (l.kind === 'biz' ? (l.biz || l.name) : l.name) : 'נמחק'; }
   function hours(s) { var a = s.t_start.split(':'), b = s.t_end.split(':'); var h = (+b[0] + b[1] / 60) - (+a[0] + a[1] / 60); if (h <= 0) h += 24; return Math.round(h * 100) / 100; }
   function setting(k, def) { try { var v = JSON.parse(D.settings[k] || 'null'); return v == null ? def : v; } catch (e) { return def; } }
-  function waLink(l, text) { return 'https://wa.me/' + intl(l.phone) + '?text=' + encodeURIComponent(text.replace('{שם}', l.name || '')); }
+  function waLink(l, text) { var t = l.name ? text.replace('{שם}', l.name) : text.replace(' {שם}', '').replace('{שם}', ''); return 'https://wa.me/' + intl(l.phone) + '?text=' + encodeURIComponent(t); }
+  function opener(l) {
+    var who = 'מדברים מכ.א פרי, חברת כוח אדם שמספקת עובדי ניקיון, עובדי מטבח ועוזרות בית באזור המרכז. ';
+    if (l.kind === 'job') return 'שלום {שם}, מדברים מכ.א פרי, חברת כוח אדם לעבודות ניקיון ומטבח באזור המרכז. קיבלנו את הפרטים שהשארת לגבי עבודה. מתי נוח לך שנתקשר לשיחה קצרה?';
+    if (l.source === 'site') return 'שלום {שם}, ' + who + 'קיבלנו את הפרטים שהשארתם באתר ונשמח לעזור. יש לך כמה דקות לשיחה קצרה? מתי נוח שנתקשר?';
+    return 'שלום {שם}, ' + who + 'ראינו שאתם מחפשים עובדים, ויש לנו עובדים זמינים באזור שלכם. יש לך כמה דקות לשיחה קצרה? מתי נוח שנתקשר?';
+  }
   function csv(name, rows) {
     var text = '﻿' + rows.map(function (r) { return r.map(function (c) { c = c == null ? '' : String(c); if (/^[=+\-@]/.test(c)) c = "'" + c; return '"' + c.replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
     var a = el('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' })); a.download = name + '.csv'; document.body.appendChild(a); a.click(); a.remove();
@@ -148,7 +154,7 @@
     var box = el('div'); box.style.display = 'grid'; box.style.gap = '10px';
     var a1 = el('div', 'acts');
     var c = el('a', 'btn btn--call'); c.href = 'tel:' + digits(l.phone); c.innerHTML = SVG.tel; c.appendChild(el('span', '', 'להתקשר'));
-    var w = el('a', 'btn btn--wa'); w.href = waLink(l, 'שלום {שם}, מדברים מכ.א פרי.'); w.target = '_blank'; w.rel = 'noopener'; w.innerHTML = SVG.wa; w.appendChild(el('span', '', 'וואטסאפ'));
+    var w = el('a', 'btn btn--wa'); w.href = waLink(l, opener(l)); w.target = '_blank'; w.rel = 'noopener'; w.innerHTML = SVG.wa; w.appendChild(el('span', '', 'וואטסאפ'));
     a1.appendChild(c); a1.appendChild(w); box.appendChild(a1);
     if (l.kind === 'biz') {
       var a2 = el('div', 'acts');
@@ -250,7 +256,7 @@
   function icons(l) {
     var f = document.createDocumentFragment();
     var t = el('a', 'ic'); t.href = 'tel:' + digits(l.phone); t.innerHTML = SVG.tel; t.setAttribute('aria-label', 'להתקשר אל ' + title(l)); t.addEventListener('click', function (e) { e.stopPropagation(); });
-    var w = el('a', 'ic'); w.href = waLink(l, 'שלום {שם}, מדברים מכ.א פרי.'); w.target = '_blank'; w.rel = 'noopener'; w.innerHTML = SVG.wa; w.setAttribute('aria-label', 'וואטסאפ אל ' + title(l)); w.addEventListener('click', function (e) { e.stopPropagation(); });
+    var w = el('a', 'ic'); w.href = waLink(l, opener(l)); w.target = '_blank'; w.rel = 'noopener'; w.innerHTML = SVG.wa; w.setAttribute('aria-label', 'וואטסאפ אל ' + title(l)); w.addEventListener('click', function (e) { e.stopPropagation(); });
     f.appendChild(t); f.appendChild(w); return f;
   }
   function card(titleText, color, count) { var c = el('section', 'card'), h = el('div', 'card__h'), i = el('i'); if (color) i.style.setProperty('--c', color); h.appendChild(i); h.appendChild(el('h2', '', titleText)); if (count != null) h.appendChild(el('em', '', count)); c.appendChild(h); return c; }

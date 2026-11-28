@@ -397,10 +397,15 @@ html:not(.classic){
 html:not(.classic) .door__for,html:not(.classic) .row:hover .row__title{color:var(--flame)}
 html:not(.classic) .form__err{color:#a1201a}
 
-/* ---- Texture on the navy: fine grain over the page and soft light pools in the dark sections ---- */
-html:not(.classic) body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.11;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");background-size:240px 240px}
-html:not(.classic) .services{background:radial-gradient(90% 60% at 100% 0%,rgba(46,84,168,.42),transparent 62%),radial-gradient(70% 50% at 0% 100%,rgba(224,178,84,.07),transparent 60%),var(--coal-2)}
-html:not(.classic) .areas{background:radial-gradient(80% 70% at 0% 10%,rgba(46,84,168,.38),transparent 60%),var(--coal-2)}
-html:not(.classic) .close{background:radial-gradient(90% 80% at 50% 110%,rgba(46,84,168,.45),transparent 62%),var(--coal)}
-html:not(.classic) .foot{background:linear-gradient(180deg,var(--coal),#050e22)}
-html:not(.classic) .doors{background:linear-gradient(180deg,var(--coal),var(--coal-2))}
+/* ---- Texture: grain over the whole page (light and dark specks), pinstripe weave and light pools on the navy, warm paper on the light sections, gold hairlines at the seams ---- */
+html:not(.classic) body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.14;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");background-size:240px 240px,240px 240px;background-position:0 0,120px 80px}
+html:not(.classic) .services{background:repeating-linear-gradient(115deg,rgba(255,255,255,.022) 0 1px,transparent 1px 8px),radial-gradient(95% 55% at 100% 0%,rgba(52,92,180,.5),transparent 62%),radial-gradient(70% 45% at 0% 100%,rgba(224,178,84,.1),transparent 60%),var(--coal-2)}
+html:not(.classic) .areas{background:repeating-linear-gradient(115deg,rgba(255,255,255,.022) 0 1px,transparent 1px 8px),radial-gradient(85% 70% at 0% 8%,rgba(52,92,180,.46),transparent 60%),radial-gradient(60% 40% at 100% 100%,rgba(224,178,84,.08),transparent 60%),var(--coal-2)}
+html:not(.classic) .close{background:repeating-linear-gradient(115deg,rgba(255,255,255,.022) 0 1px,transparent 1px 8px),radial-gradient(95% 80% at 50% 112%,rgba(52,92,180,.52),transparent 62%),var(--coal)}
+html:not(.classic) .foot{background:repeating-linear-gradient(115deg,rgba(255,255,255,.022) 0 1px,transparent 1px 8px),linear-gradient(180deg,var(--coal),#040b1c);border-top:0}
+html:not(.classic) .doors{background:repeating-linear-gradient(115deg,rgba(255,255,255,.022) 0 1px,transparent 1px 8px),linear-gradient(180deg,var(--coal),var(--coal-2))}
+html:not(.classic) .services,html:not(.classic) .areas,html:not(.classic) .foot{position:relative}
+html:not(.classic) .services::before,html:not(.classic) .areas::before,html:not(.classic) .foot::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;z-index:1;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(224,178,84,.75) 30%,rgba(241,205,128,.95) 50%,rgba(224,178,84,.75) 70%,transparent)}
+html:not(.classic) .places,html:not(.classic) .process,html:not(.classic) .jobs{background:radial-gradient(80% 50% at 100% 0%,rgba(255,255,255,.75),transparent 65%),radial-gradient(70% 45% at 0% 100%,rgba(224,178,84,.1),transparent 62%),var(--bone)}
+html:not(.classic) .contact{background:radial-gradient(75% 40% at 0% 0%,rgba(224,178,84,.09),transparent 62%),var(--paper)}
+html:not(.classic) .door,html:not(.classic) .row__thumb{box-shadow:0 0 0 1px rgba(224,178,84,.16),0 24px 60px -30px rgba(0,0,0,.7)}

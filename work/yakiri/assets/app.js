@@ -98,16 +98,50 @@ function sq2quad(p) {
   if (dx3 || dy3) { const det = dx1 * dy2 - dx2 * dy1; g = (dx3 * dy2 - dx2 * dy3) / det; h = (dx1 * dy3 - dx3 * dy1) / det; }
   return [x1 - x0 + g * x1, y1 - y0 + g * y1, x3 - x0 + h * x3, y3 - y0 + h * y3, x0, y0, g, h];
 }
+// size of the printable area (in % units of the square product photo)
+function quadSize(q) {
+  const d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  return { w: (d(q[0], q[1]) + d(q[3], q[2])) / 2, h: (d(q[0], q[3]) + d(q[1], q[2])) / 2 };
+}
+const ADJ = { z: 1, tx: 0, ty: 0 };
+// cover-fit the photo into a w×h box with the user's zoom/pan; returns draw rect
+function coverRect(w, h) {
+  const im = PHOTO.img; if (!im) return null;
+  const k = Math.max(w / im.naturalWidth, h / im.naturalHeight) * ADJ.z;
+  const dw = im.naturalWidth * k, dh = im.naturalHeight * k;
+  const mx = (dw - w) / 2 / w, my = (dh - h) / 2 / h;
+  ADJ.tx = Math.max(-mx, Math.min(mx, ADJ.tx)); ADJ.ty = Math.max(-my, Math.min(my, ADJ.ty));
+  return { x: (w - dw) / 2 + ADJ.tx * w, y: (h - dh) / 2 + ADJ.ty * h, dw, dh };
+}
+function paintPh(el) {
+  const w = +el.dataset.w, h = +el.dataset.h, r = coverRect(w, h), ph = el.querySelector('.pv-ph');
+  if (!r || !ph) return;
+  ph.style.backgroundSize = `${r.dw}px ${r.dh}px`; ph.style.backgroundPosition = `${r.x}px ${r.y}px`;
+}
 function fitPreview(root) {
-  const S = 100;
   root.querySelectorAll('.pv').forEach((pv) => {
     const W = pv.clientWidth, H = pv.clientHeight;
     pv.querySelectorAll('.pv-q').forEach((el) => {
-      const q = JSON.parse(el.dataset.q).map(([x, y]) => [x / 100 * W, y / 100 * H]);
-      const [a, d, b, e, c, f, g, h] = sq2quad(q);
-      el.style.transform = `matrix3d(${a / S},${d / S},0,${g / S},${b / S},${e / S},0,${h / S},0,0,1,0,${c},${f},0,1)`;
+      const qp = JSON.parse(el.dataset.q), s = quadSize(qp);
+      const w = s.w / 100 * W, h = s.h / 100 * H;
+      el.style.width = w + 'px'; el.style.height = h + 'px'; el.dataset.w = w; el.dataset.h = h;
+      const q = qp.map(([x, y]) => [x / 100 * W, y / 100 * H]);
+      const [a, d, b, e, c, f, g, hh] = sq2quad(q);
+      el.style.transform = `matrix3d(${a / w},${d / w},0,${g / w},${b / h},${e / h},0,${hh / h},0,0,1,0,${c},${f},0,1)`;
+      paintPh(el);
     });
   });
+}
+function repaintPhotos() { document.querySelectorAll('.pv-q').forEach(paintPh); }
+// render the user's framing as the image that gets printed
+async function exportCrop(p) {
+  const c = PV[p.id]; if (!c || !PHOTO.img) return null;
+  const s = quadSize(c.q), L = 1800, W = s.w >= s.h ? L : Math.round(L * s.w / s.h), H = s.w >= s.h ? Math.round(L * s.h / s.w) : L;
+  const r = coverRect(W, H), cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const cx = cv.getContext('2d'); cx.imageSmoothingQuality = 'high'; cx.drawImage(PHOTO.img, r.x, r.y, r.dw, r.dh);
+  const t = document.createElement('canvas'), k = 120 / Math.max(W, H); t.width = W * k; t.height = H * k; t.getContext('2d').drawImage(cv, 0, 0, t.width, t.height);
+  const blob = await new Promise((res) => cv.toBlob(res, 'image/jpeg', .92));
+  return { file: new File([blob], 'photo.jpg', { type: 'image/jpeg' }), thumb: t.toDataURL('image/jpeg', .75) };
 }
 let _pvro; function watchPreview(root) { fitPreview(root); _pvro = _pvro || new ResizeObserver(() => fitPreview(document)); root.querySelectorAll('.pv').forEach((x) => _pvro.observe(x)); }
 document.body.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ykline" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feGaussianBlur stdDeviation=".8"/><feConvolveMatrix order="3" kernelMatrix="-1 -1 -1 -1 8 -1 -1 -1 -1" preserveAlpha="true"/><feComponentTransfer><feFuncR type="linear" slope="7"/><feFuncG type="linear" slope="5.6"/><feFuncB type="linear" slope="3.3"/></feComponentTransfer></filter></svg>');
@@ -247,7 +281,8 @@ function paintAnnounce() {
 }
 
 /* ---------- photo upload ---------- */
-const PHOTO = { file: null, path: null, thumb: null };
+const PHOTO = { file: null, path: null, thumb: null, img: null };
+function loadPhotoImg(src, cb) { const im = new Image(); im.onload = () => { PHOTO.img = im; cb && cb(); }; im.src = src; }
 function setPhoto(file, cb) {
   if (!file || !file.type.startsWith('image/')) return;
   const r = new FileReader();
@@ -255,7 +290,8 @@ function setPhoto(file, cb) {
     PHOTO.file = file; PHOTO.path = null;
     document.documentElement.style.setProperty('--photo', `url("${r.result}")`);
     const im = new Image(); im.onload = () => { const cv = document.createElement('canvas'); cv.width = cv.height = 120; const k = Math.max(120 / im.width, 120 / im.height); cv.getContext('2d').drawImage(im, (120 - im.width * k) / 2, (120 - im.height * k) / 2, im.width * k, im.height * k); PHOTO.thumb = cv.toDataURL('image/jpeg', .7); }; im.src = r.result;
-    cb && cb(r.result);
+    ADJ.z = 1; ADJ.tx = 0; ADJ.ty = 0;
+    loadPhotoImg(r.result, () => cb && cb(r.result));
     persistPhoto(r.result);
   };
   r.readAsDataURL(file);
@@ -272,6 +308,7 @@ function persistPhoto(src) {
   let d = null; try { d = sessionStorage.getItem('yk_photo'); } catch (e) {}
   if (!d) return;
   document.documentElement.style.setProperty('--photo', `url("${d}")`);
+  loadPhotoImg(d, () => { if (typeof repaintPhotos === 'function') repaintPhotos(); });
   fetch(d).then((r) => r.blob()).then((b) => { PHOTO.file = new File([b], 'photo.jpg', { type: 'image/jpeg' }); });
   try { PHOTO.thumb = sessionStorage.getItem('yk_thumb') || d; } catch (e) {}
 })();
@@ -282,14 +319,14 @@ async function shrink(file) {
   cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
   return await new Promise((res) => cv.toBlob((b) => res(new File([b], 'photo.jpg', { type: 'image/jpeg' })), 'image/jpeg', .9));
 }
-async function uploadPhoto() {
-  if (PHOTO.path) return PHOTO.path;
-  const f = await shrink(PHOTO.file); const ext = (f.type.split('/')[1] || 'jpg').replace('jpeg', 'jpg');
+async function uploadPhoto(file) {
+  if (!file && PHOTO.path) return PHOTO.path;
+  const f = file || await shrink(PHOTO.file); const ext = (f.type.split('/')[1] || 'jpg').replace('jpeg', 'jpg');
   const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'upload_url', ext }) }).then((r) => r.json());
   if (!r.url) throw new Error('upload');
   const up = await fetch(r.url, { method: 'PUT', headers: { 'content-type': f.type || 'image/jpeg' }, body: f });
   if (!up.ok) throw new Error('upload');
-  PHOTO.path = r.path; return PHOTO.path;
+  if (!file) PHOTO.path = r.path; return r.path;
 }
 
 let _tt; function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(_tt); _tt = setTimeout(() => el.classList.remove('show'), 2200); }

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>יקירי · כיוונים למסך הפתיחה</title>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Heebo:wght@300;400;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css?v=1795893122">
+<style>
+.hx{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.tag{position:absolute;top:96px;right:22px;z-index:20;background:var(--goldg);color:#1A1208;font-weight:700;font-size:15px;padding:8px 18px;border-radius:999px;box-shadow:0 10px 30px -8px rgba(214,178,110,.6)}
+.tag small{font-weight:400;margin-inline-start:6px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+/* ---- 1: photo becomes gift ---- */
+.h1x{background:radial-gradient(ellipse 70% 70% at 30% 50%,#22180E,#0A0806 70%)}
+.h1x .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;width:100%}
+.h1x h1{font-size:clamp(40px,5.6vw,80px)}
+.h1x .lead{margin:20px 0 32px;max-width:480px}
+.stage{position:relative;aspect-ratio:1;max-width:560px;width:100%;margin:0 auto}
+.stage .slot{position:absolute;inset:0;border-radius:28px;overflow:hidden;border:1px solid var(--line);opacity:0;transform:scale(1.06);transition:opacity 1s var(--ease),transform 1.4s var(--ease)}
+.stage .slot.on{opacity:1;transform:none}
+.polaroid{position:absolute;z-index:5;width:38%;left:-6%;bottom:-4%;background:#F4EFE6;padding:8px 8px 34px;border-radius:6px;box-shadow:0 30px 60px -15px rgba(0,0,0,.9);transform:rotate(-8deg);animation:pol 4.5s var(--ease) infinite}
+.polaroid div{aspect-ratio:1;background:url(img/life_dadson.webp) center/cover;border-radius:2px}
+.polaroid span{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-family:'Great Vibes',cursive;color:#3A2A18;font-size:20px}
+@keyframes pol{0%{transform:rotate(-8deg) translate(0,0) scale(1)}35%{transform:rotate(-8deg) translate(0,0) scale(1)}55%{transform:rotate(4deg) translate(60%,-60%) scale(.25);opacity:0}56%{opacity:0;transform:rotate(-8deg) translate(-30%,30%) scale(.9)}75%,100%{opacity:1;transform:rotate(-8deg) translate(0,0) scale(1)}}
+.flash{position:absolute;inset:0;z-index:4;border-radius:28px;background:radial-gradient(circle,rgba(255,240,200,.9),transparent 60%);opacity:0;pointer-events:none}
+.flash.go{animation:fl 1s var(--ease)}
+@keyframes fl{0%{opacity:0}30%{opacity:.85}100%{opacity:0}}
+.plabel{position:absolute;z-index:6;top:18px;left:18px;background:rgba(10,8,6,.7);backdrop-filter:blur(8px);border:1px solid var(--line);color:var(--gold2);border-radius:999px;padding:7px 16px;font-size:14px}
+/* ---- 2: 3D ring ---- */
+.h2x{background:radial-gradient(ellipse 60% 50% at 50% 60%,#2A1E10,#0A0806 70%);flex-direction:column;justify-content:center;text-align:center;padding:120px 0 60px}
+.h2x h1{font-size:clamp(42px,6.4vw,92px);position:relative;z-index:3}
+.h2x .lead{margin:16px auto 0;max-width:560px;position:relative;z-index:3}
+.ring-wrap{perspective:1400px;height:clamp(260px,34vw,420px);width:100%;margin-top:30px;cursor:grab;touch-action:pan-y;user-select:none}
+.ring{position:relative;width:clamp(150px,15vw,210px);height:100%;margin:0 auto;transform-style:preserve-3d}
+.ring a{position:absolute;inset:auto 0;top:50%;aspect-ratio:1;width:100%;margin-top:calc(clamp(150px,15vw,210px) / -2);border-radius:20px;overflow:hidden;border:1px solid rgba(244,224,168,.3);box-shadow:0 30px 60px -20px rgba(0,0,0,.9);backface-visibility:hidden}
+.ring img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.h2x .ctas{justify-content:center;margin-top:26px;position:relative;z-index:3}
+/* ---- 3: love letter ---- */
+.h3x{background:#070605}
+.h3x .bg{position:absolute;inset:0;background:url(img/heart.webp) 30% 70%/cover;opacity:0;transform:scale(1.15);transition:opacity 2.4s ease,transform 8s ease-out}
+.h3x.lit .bg{opacity:.55;transform:scale(1)}
+.h3x .bg:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 60% 45%,rgba(7,6,5,.3),rgba(7,6,5,.92) 70%)}
+.h3x .wrap{position:relative;z-index:2;text-align:center;width:100%}
+.letter{font-family:var(--serif);font-size:clamp(34px,5.2vw,74px);line-height:1.3;min-height:2.7em;color:var(--gold2)}
+.letter .car{display:inline-block;width:3px;height:.9em;background:var(--gold);vertical-align:-.1em;margin-inline-start:4px;animation:blink 1s infinite}
+.h3x .sub{opacity:0;transform:translateY(20px);transition:1.2s var(--ease)}
+.h3x.done .sub{opacity:1;transform:none}
+.h3x .lead{margin:18px auto 30px;max-width:540px}
+.h3x .ctas{justify-content:center}
+/* ---- 4: rotating word cinema ---- */
+.h4x .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.h4x .sl.on{opacity:1}
+.h4x .sl img{width:100%;height:100%;object-fit:cover;transform:scale(1.18)}
+.h4x .sl.on img{animation:kb 7s linear forwards}
+@keyframes kb{to{transform:scale(1)}}
+.h4x:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,8,6,.15),rgba(10,8,6,.85) 65%),linear-gradient(transparent 60%,rgba(10,8,6,.9))}
+.h4x .wrap{position:relative;z-index:2;width:100%}
+.h4x h1{font-size:clamp(44px,6.6vw,96px);max-width:760px}
+.rot{display:inline-block;position:relative;min-width:2.6em;vertical-align:top}
+.rot span{position:absolute;right:0;top:0;white-space:nowrap;opacity:0;transform:translateY(40%);transition:opacity .6s,transform .8s var(--ease)}
+.rot span.on{position:relative;opacity:1;transform:none}
+.rot span.out{opacity:0;transform:translateY(-40%)}
+.h4x .lead{margin:20px 0 32px;max-width:500px;color:#D9CDB9}
+.dots{display:flex;gap:8px;margin-top:34px}.dots i{width:28px;height:3px;border-radius:3px;background:rgba(244,224,168,.25);overflow:hidden}.dots i.on:after{content:"";display:block;height:100%;background:var(--gold);animation:bar 5s linear}
+@keyframes bar{from{width:0}to{width:100%}}
+.pick{text-align:center;padding:70px 20px 140px}
+.pick h2{margin-bottom:12px}
+@media (max-width:800px){
+ .tag{top:80px;right:14px;font-size:13px;padding:6px 14px}
+ .h1x .wrap{padding-top:130px!important}
+ .h1x .wrap{grid-template-columns:1fr;gap:34px;padding-top:90px;padding-bottom:60px}
+ .polaroid{width:42%;left:-2%}
+ .h4x:after{background:linear-gradient(transparent 20%,rgba(10,8,6,.92) 75%)}
+ .h4x .wrap{align-self:flex-end;padding-bottom:70px}
+}
+</style>
+</head>
+<body>
+<section class="pick" style="padding:60px 20px 30px"><div class="eyebrow">יקירי</div><h2>4 כיוונים <span class="gold">למסך הפתיחה</span></h2><p class="lead" style="max-width:520px;margin:10px auto 0">גללו, תסתכלו על כל אחד, ותגידו לי איזה מספר.</p></section>
+
+<!-- 1 -->
+<section class="hx h1x" id="d1"><span class="tag">כיוון 1<small>התמונה הופכת למתנה</small></span>
+  <div class="wrap">
+    <div><div class="eyebrow">מתנות עם התמונה שלכם</div><h1>התמונה הכי יפה שלכם<br><span class="gold">ראויה ליותר מגלריה.</span></h1>
+      <p class="lead">תליון, ספל, ירח או קריסטל. בוחרים תמונה מהטלפון, ורואים אותה הופכת למתנה, תוך שניות.</p>
+      <div class="ctas"><a class="btn btn-primary" href="./#try">לנסות עם התמונה שלי <span class="arrow">←</span></a><a class="btn btn-ghost" href="./#shop">לכל המתנות</a></div></div>
+    <div class="stage" id="stage1"><div class="flash" id="flash1"></div><span class="plabel" id="pl1"></span><div class="polaroid"><div></div><span>us ♥</span></div></div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="hx h2x" id="d2"><span class="tag">כיוון 2<small>טבעת מתנות תלת־ממד</small></span>
+  <div class="eyebrow">יקירי · מתנות שנשארות</div>
+  <h1>לא עוד מתנה.<br><span class="gold">הזיכרון שלכם, בזהב.</span></h1>
+  <p class="lead">12 מתנות שנוצרות מהתמונה שלכם. גררו את הטבעת ובחרו.</p>
+  <div class="ring-wrap" id="rw"><div class="ring" id="ring"></div></div>
+  <div class="ctas"><a class="btn btn-primary" href="./#shop">לבחירת מתנה <span class="arrow">←</span></a></div>
+</section>
+
+<!-- 3 -->
+<section class="hx h3x" id="d3"><span class="tag">כיוון 3<small>מכתב אהבה שנכתב מול העיניים</small></span>
+  <div class="bg"></div>
+  <div class="wrap">
+    <div class="letter" id="letter"><span class="car"></span></div>
+    <div class="sub"><p class="lead">כמה מילים, תמונה אחת שלכם, ותליון זהב שהיא תענוד כל יום. ככה אומרים את מה שקשה להגיד.</p>
+      <div class="ctas"><a class="btn btn-primary" href="product.html?id=heart">לכתוב לה משהו <span class="arrow">←</span></a><a class="btn btn-ghost" href="./#shop">לכל המתנות</a></div></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="hx h4x" id="d4"><span class="tag">כיוון 4<small>סרט מתחלף עם מילה משתנה</small></span>
+  <div class="sl on"><img src="img/proj.webp" alt=""></div><div class="sl"><img src="img/hoodie.webp" alt=""></div><div class="sl"><img src="img/heart.webp" alt=""></div><div class="sl"><img src="img/card.webp" alt=""></div>
+  <div class="wrap">
+    <div class="eyebrow">מתנות עם התמונה שלכם</div>
+    <h1>מתנה <span class="rot" id="rot"><span class="on gold">לה.</span><span class="gold">לו.</span><span class="gold">לאמא.</span><span class="gold">לחייל.</span></span><br>שנשארת לתמיד.</h1>
+    <p class="lead">כל מתנה נוצרת מהתמונה שלכם, במיוחד בשביל אדם אחד.</p>
+    <div class="ctas"><a class="btn btn-primary" href="./#shop">לבחירת מתנה <span class="arrow">←</span></a></div>
+    <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<section class="pick"><h2>איזה <span class="gold">כיוון</span>?</h2><p class="lead" style="max-width:520px;margin:10px auto 0">אפשר גם לשלב, למשל הכותרת מכיוון אחד והאנימציה מכיוון אחר.</p></section>
+
+<script src="assets/app.js?v=1795893122"></script>
+<script>
+/* 1: polaroid flies into products */
+(()=>{const ids=['heart','mug','moon','cube'],st=$('#stage1');
+ document.documentElement.style.setProperty('--photo',`url("${new URL('img/life_dadson.webp',location.href).href}")`);
+ loadPhotoImg('img/life_dadson.webp',()=>{
+  st.insertAdjacentHTML('afterbegin',ids.map(id=>`<div class="slot" data-id="${id}">${preview(P.find(p=>p.id===id))}</div>`).join(''));watchPreview(st);
+  const sl=[...st.querySelectorAll('.slot')];let i=0;
+  const show=()=>{sl.forEach((s,k)=>s.classList.toggle('on',k===i));$('#pl1').textContent=P.find(p=>p.id===ids[i]).name;const f=$('#flash1');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');};
+  show();setTimeout(()=>{show();setInterval(()=>{i=(i+1)%ids.length;show();},4500);},2480);
+ });})();
+/* 2: draggable 3D ring */
+(()=>{const r=$('#ring'),n=P.length;r.innerHTML=P.map((p,i)=>`<a href="product.html?id=${p.id}" draggable="false"><img src="img/${p.id}.webp" alt="${esc(p.name)}"></a>`).join('');
+ const items=[...r.children];let rot=0,vel=0,drag=false,lx=0,moved=false;
+ const R=()=>r.offsetWidth/2/Math.tan(Math.PI/n)+30;
+ const rw=$('#rw');rw.addEventListener('pointerdown',e=>{drag=true;moved=false;lx=e.clientX;vel=0;rw.style.cursor='grabbing';});
+ addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-lx;lx=e.clientX;if(Math.abs(d)>2)moved=true;rot+=d*.25;vel=d*.25;});
+ addEventListener('pointerup',()=>{drag=false;rw.style.cursor='';});
+ r.addEventListener('click',e=>{if(moved){e.preventDefault();moved=false;}},true);
+ (function t(){if(!drag){vel*=.95;rot+=vel-.12;}const rad=R();items.forEach((a,i)=>{a.style.transform=`rotateY(${i*360/n+rot}deg) translateZ(${rad}px)`;});r.style.transform=`translateZ(${-rad}px) rotateX(-6deg)`;requestAnimationFrame(t);})();})();
+/* 3: love letter typewriter (starts when visible) */
+(()=>{const lines=['לנועה,','מהלילה הראשון','ועד תמיד.'],el=$('#letter'),sec=$('#d3');let started=false;
+ new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;go();}},{threshold:.5}).observe(sec);
+ async function go(){const wait=ms=>new Promise(r=>setTimeout(r,ms));let out='';
+  for(let li=0;li<lines.length;li++){for(const ch of lines[li]){out+=ch;el.innerHTML=out.replace(/\n/g,'<br>')+'<span class="car"></span>';await wait(ch===' '?60:95);}if(li<lines.length-1){out+='\n';await wait(450);}if(li===0)sec.classList.add('lit');}
+  await wait(500);sec.classList.add('done');}})();
+/* 4: rotating word + slides */
+(()=>{const sls=[...document.querySelectorAll('.h4x .sl')],ws=[...document.querySelectorAll('#rot span')],ds=[...document.querySelectorAll('#dots i')];let i=0;
+ setInterval(()=>{const o=i;i=(i+1)%sls.length;sls[o].classList.remove('on');sls[i].classList.add('on');ws[o].classList.remove('on');ws[o].classList.add('out');setTimeout(()=>ws[o].classList.remove('out'),800);ws[i].classList.add('on');ds.forEach((d,k)=>d.classList.toggle('on',k===i));},5000);})();
+</script>
+</body>
+</html>

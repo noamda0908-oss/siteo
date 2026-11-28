@@ -161,7 +161,7 @@ function chrome() {
   <div class="announce" id="announce"><span>משלוח חינם מעל ₪199 · כל מתנה ארוזה בקופסת קטיפה</span></div>
   <header class="hdr"><div class="wrap hdr-in">
     <a href="./" class="logo" aria-label="יקירי, לדף הבית">${MARK}</a>
-    <nav class="nav" aria-label="ניווט ראשי"><a href="./?c=mom#shop">לאמא</a><a href="./?c=dad#shop">לאבא</a><a href="./?c=gf#shop">לבת הזוג</a><a href="./?c=bf#shop">לבן הזוג</a><a href="./?c=grandma#shop">לסבא ולסבתא</a><a href="./#occasions">לפי אירוע</a><a href="story.html">הסיפור שלנו</a></nav>
+    <nav class="nav" aria-label="ניווט ראשי"><a href="./?o=hanukkah#shop" class="hot">מתנות לחנוכה</a><a href="./?c=mom#shop">לאמא</a><a href="./?c=dad#shop">לאבא</a><a href="./?c=gf#shop">לבת הזוג</a><a href="./?c=bf#shop">לבן הזוג</a><a href="./?c=grandma#shop">לסבא ולסבתא</a><a href="./#occasions">לפי אירוע</a></nav>
     <button class="cartbtn" id="cartbtn" aria-label="סל קניות"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="count" id="count"></span></button>
   </div></header>`);
   document.body.insertAdjacentHTML('beforeend', `

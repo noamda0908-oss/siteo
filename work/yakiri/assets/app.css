@@ -61,6 +61,8 @@ h3{font-size:clamp(22px,2vw,28px);line-height:1.2}
 .nav{display:flex;gap:30px;font-size:15px;font-weight:400;color:var(--text)}
 .nav a{position:relative;padding:6px 0;opacity:.85;transition:opacity .3s}
 .nav a:hover{opacity:1}
+.nav a.hot{color:var(--gold2);opacity:1}
+.nav a.hot:before{content:"✦ ";color:var(--gold)}
 .nav a:after{content:"";position:absolute;bottom:0;right:0;width:0;height:1px;background:var(--gold);transition:width .4s var(--ease)}
 .nav a:hover:after{width:100%}
 .cartbtn{position:relative;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.02);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--gold2);transition:.3s}

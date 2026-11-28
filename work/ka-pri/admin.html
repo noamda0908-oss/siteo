@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>כ.א פרי | ניהול</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0f0f10">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230f0f10'/%3E%3Cpath d='M11 10h18v20H11' fill='none' stroke='%23efece6' stroke-width='4.5'/%3E%3Crect x='7' y='26' width='8' height='8' fill='%23ff5b2e'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0a1f4c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230a1f4c'/%3E%3Cpath d='M11 10h18v20H11' fill='none' stroke='%23e0b254' stroke-width='4.5'/%3E%3Crect x='7' y='26' width='8' height='8' fill='%23f3efe6'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:"Noto Sans Hebrew";src:url(fonts/noto-sans-hebrew-hebrew-standard-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62.5% 100%;font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
 @font-face{font-family:"Noto Sans Hebrew";src:url(fonts/noto-sans-hebrew-latin-standard-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62.5% 100%;font-display:swap;unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2026}
-:root{--coal:#0f0f10;--coal-2:#17171a;--coal-3:#222226;--line:rgba(239,236,230,.14);--bone:#efece6;--flame:#ff5b2e;--flame-hot:#ff7a52;--ink:#141416;--smoke:#a9a59c;--ok:#5fd08a;--f:"Noto Sans Hebrew",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+:root{--coal:#0a1f4c;--coal-2:#0d2659;--coal-3:#17336f;--line:rgba(243,239,230,.16);--bone:#f3efe6;--flame:#e0b254;--flame-hot:#f1cd80;--ink:#0a1a3f;--smoke:#aeb8d0;--ok:#5fd08a;--f:"Noto Sans Hebrew",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
@@ -37,11 +37,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 .login label{display:grid;gap:6px;font-weight:600;font-size:.92rem;color:var(--smoke)}
 .login input{min-height:52px;padding:0 14px;border-radius:12px;border:1.5px solid rgba(239,236,230,.3);background:var(--coal);font-size:1.05rem;direction:ltr;text-align:right}
 .login input:focus{outline:none;border-color:var(--flame)}
-.login__err{color:#ff9d85;font-weight:600;font-size:.92rem}
+.login__err{color:#ffb4a3;font-weight:600;font-size:.92rem}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
 
 /* app */
-.top{position:sticky;top:0;z-index:20;background:rgba(15,15,16,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:20;background:rgba(8,24,60,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .top__row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
 .top__brand{font-size:1.6rem;display:flex;align-items:baseline;gap:8px}.top__brand small{font:500 .8rem var(--f);font-stretch:100%;color:var(--smoke)}
 .top__act{display:flex;gap:8px}
@@ -61,14 +61,14 @@ button,input,select,textarea{font:inherit;color:inherit}
 .filt button[aria-pressed=true]{background:var(--bone);color:var(--ink);border-color:var(--bone)}
 .list{display:grid;gap:12px;padding-bottom:80px}
 .lead{background:var(--coal-2);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:12px;animation:rise .45s cubic-bezier(.2,.7,.1,1) both}
-.lead.is-new{border-color:rgba(255,91,46,.55)}
+.lead.is-new{border-color:rgba(224,178,84,.55)}
 .lead__head{display:flex;justify-content:space-between;gap:12px;align-items:start}
 .lead__name{font-stretch:74%;font-weight:800;font-size:1.45rem;line-height:1.1;overflow-wrap:anywhere}
 .lead__sub{color:var(--smoke);font-size:.92rem;overflow-wrap:anywhere}
 .lead__time{flex:none;font-size:.82rem;color:var(--smoke);white-space:nowrap}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tag{font-size:.82rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--coal-3);overflow-wrap:anywhere}
-.tag--need{background:rgba(255,91,46,.16);color:#ffb39e}
+.tag--need{background:rgba(224,178,84,.18);color:#f1cd80}
 .tag--ok{background:rgba(95,208,138,.15);color:var(--ok)}
 .lead__note{font-size:.95rem;color:rgba(239,236,230,.88);overflow-wrap:anywhere;white-space:pre-wrap}
 .lead__act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -94,7 +94,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .dlg p{color:var(--smoke);font-size:.92rem;margin-bottom:14px;overflow-wrap:anywhere}
 .pick{display:grid;gap:6px;max-height:44svh;overflow:auto;margin-bottom:14px}
 .pick label{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;padding:10px 12px;border:1.5px solid rgba(239,236,230,.2);border-radius:12px;cursor:pointer}
-.pick label:has(input:checked){border-color:var(--flame);background:rgba(255,91,46,.1)}
+.pick label:has(input:checked){border-color:var(--flame);background:rgba(224,178,84,.1)}
 .pick input{accent-color:var(--flame);width:18px;height:18px;min-height:0}
 .pick small{display:block;color:var(--smoke);overflow-wrap:anywhere}
 .dlg__row{display:grid;gap:6px;margin-bottom:14px;font-size:.9rem;font-weight:600;color:var(--smoke)}

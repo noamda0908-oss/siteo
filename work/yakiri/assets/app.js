@@ -64,7 +64,7 @@ function mock(m, text) {
 /* ---------- live preview: customer photo on the real product photo ---------- */
 // q = 4 corners in % of the product image: TL, TR, BR, BL
 const PV = {
-  heart:  { q: [[48.5, 53], [66, 52], [66, 73.5], [48.5, 74.5]], shape: 'heart', fx: 'saturate(.95) contrast(1.05)' },
+  heart:  { q: [[43.4, 52.8], [65.4, 52.8], [65.4, 74.8], [43.4, 74.8]], shape: 'heart', fx: 'saturate(.95) contrast(1.05)' },
   proj:   { q: [[61, 39], [94, 39], [94, 72], [61, 72]], shape: 'circle', fx: 'sepia(.45) saturate(1.2) brightness(1.08)', glow: 1 },
   card:   { q: [[17.5, 31], [75.5, 25], [83.5, 63], [31, 71]], shape: 'rect', fx: 'grayscale(1) contrast(1.35) brightness(1.05)', blend: 'multiply', base: 'linear-gradient(135deg,#BFC3C8,#E6E8EA 45%,#9DA2A8)' },
   wallet: { q: [[52.5, 38], [93, 41], [89.5, 69.5], [51, 66]], shape: 'rect', fx: 'sepia(1) contrast(1.25) brightness(.8)', blend: 'multiply', base: '#8A5A36' },

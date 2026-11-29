@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:"Noto Sans Hebrew";src:url(fonts/noto-sans-hebrew-hebrew-standard-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62.5% 100%;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Noto Sans Hebrew";src:url(fonts/noto-sans-hebrew-latin-standard-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62.5% 100%;unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2026}
+:root{--navy:#0a1f4c;--night:#081634;--gold:#e0b254;--gold-hi:#f1cd80;--bronze:#bb8b37;--bone:#f3efe6;--ink:#0a1a3f;--copy:#414a66;--mist:#aeb8d0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans Hebrew",sans-serif;background:#777;display:flex;flex-wrap:wrap;gap:40px;padding:40px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.art{position:relative;overflow:hidden;width:1080px;flex:none;display:flex;flex-direction:column;color:var(--bone)}
+.post{height:1350px;padding:96px 88px 88px}
+.story{height:1920px;padding:270px 88px 300px}
+.art>*{position:relative;z-index:2}
+.art::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background-image:url(grain.png);background-size:300px 300px;opacity:.6}
+.navy{background:var(--navy)}
+.navy::before{content:"";position:absolute;inset:0;z-index:1;background:repeating-linear-gradient(115deg,rgba(255,255,255,.03) 0 2px,transparent 2px 15px),radial-gradient(95% 60% at 100% 0%,rgba(52,92,180,.6),transparent 62%),radial-gradient(75% 50% at 0% 100%,rgba(224,178,84,.13),transparent 60%)}
+.night{background:var(--night)}
+.night::before{content:"";position:absolute;inset:0;z-index:1;background:repeating-linear-gradient(115deg,rgba(255,255,255,.03) 0 2px,transparent 2px 15px),radial-gradient(90% 60% at 0% 0%,rgba(52,92,180,.55),transparent 62%),radial-gradient(70% 45% at 100% 100%,rgba(224,178,84,.12),transparent 60%)}
+.bone{background:radial-gradient(85% 55% at 100% 0%,rgba(255,255,255,.85),transparent 65%),radial-gradient(75% 50% at 0% 100%,rgba(224,178,84,.16),transparent 62%),var(--bone);color:var(--ink)}
+.photo>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.photo::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,22,52,.5) 0%,rgba(8,22,52,.08) 26%,rgba(8,22,52,.55) 52%,rgba(8,22,52,.96) 76%)}
+h1{font-weight:900;line-height:.98;letter-spacing:-.01em;font-size:128px}
+.story h1{font-size:136px}
+h1 .g,.g{color:var(--gold)}
+.bone .g{color:var(--bronze)}
+p.sub{font-size:44px;line-height:1.38;font-weight:400;color:#dfe5f2;margin-top:34px;max-width:860px}
+.bone p.sub{color:var(--copy)}
+.sp{flex:1}
+.line{height:3px;background:linear-gradient(90deg,transparent,var(--gold) 25%,var(--gold-hi) 50%,var(--gold) 75%,transparent);margin:46px 0}
+.bone .line{background:linear-gradient(90deg,transparent,var(--bronze) 25%,var(--bronze) 75%,transparent)}
+.bot{display:flex;justify-content:space-between;align-items:center;gap:30px}
+.btn,.ltr{white-space:nowrap}
+.btn{display:inline-flex;align-items:center;border-radius:999px;background:var(--gold);color:var(--ink);font-weight:800;font-size:42px;padding:26px 54px;line-height:1.1}
+.bone .btn{background:var(--navy);color:var(--bone)}
+.tel{font-size:38px;font-weight:700;margin-top:20px;color:var(--mist)}
+.bone .tel{color:var(--copy)}
+.av{width:150px;height:150px;border-radius:50%;overflow:hidden;background:var(--navy);flex:none;box-shadow:0 0 0 3px rgba(224,178,84,.5)}
+.av img{width:100%;height:100%;display:block}
+.brand{display:flex;align-items:center;gap:22px;font-weight:900;font-size:44px}
+.brand .av{width:96px;height:96px}
+.brand small{display:block;font-size:24px;font-weight:500;color:var(--mist);margin-top:2px}
+.bone .brand small{color:var(--copy)}
+.list{list-style:none;display:grid;gap:0;margin-top:30px}
+.list li{display:flex;align-items:center;gap:34px;padding:30px 0;border-bottom:2px solid rgba(243,239,230,.16);font-size:58px;font-weight:800;line-height:1.1}
+.bone .list li{border-bottom-color:rgba(10,26,63,.14)}
+.list li:last-child{border-bottom:0}
+.list li small{display:block;font-size:32px;font-weight:400;color:#cfd7ea;margin-top:8px;line-height:1.3}
+.bone .list li small{color:var(--copy)}
+.list svg{width:92px;height:92px;flex:none;fill:none;stroke:var(--gold);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.bone .list svg{stroke:var(--bronze)}
+.cities{display:flex;flex-wrap:wrap;gap:16px;margin-top:44px}
+.cities span{border:2px solid rgba(243,239,230,.32);border-radius:999px;padding:14px 32px;font-size:36px;font-weight:600}
+.sign3{font-weight:900;font-size:114px;line-height:1.02;letter-spacing:-.01em}
+.story .sign3{font-size:120px}
+.flow{display:grid;gap:26px;margin-top:50px}
+.flow div{border-radius:34px;padding:38px 44px;background:rgba(8,22,52,.6);border:2px solid rgba(224,178,84,.3)}
+.flow b{display:block;font-size:54px;font-weight:900;color:var(--gold);line-height:1.1}
+.flow span{display:block;font-size:34px;color:#dfe5f2;margin-top:8px;line-height:1.3}
+.tagline{font-size:34px;font-weight:600;color:var(--gold)}
+</style>
+</head>
+<body>
+
+<!-- POSTS -->
+<div class="art post photo" id="post-1-business"><img class="bg" src="img/s-kitchen.webp" alt="">
+  <div class="brand"><div class="av"><img src="avatar.jpg" alt=""></div><div>כ.א פרי<small>כוח אדם לניקיון ולמטבח</small></div></div>
+  <div class="sp"></div>
+  <h1 style="font-size:112px">חסר לכם עובד<br><span class="g">למשמרת הבאה?</span></h1>
+  <p class="sub">עובדי מטבח, שוטפי כלים ועובדי ניקיון למסעדות, לבתי קפה ולאולמות בכל אזור המרכז.</p>
+  <div class="bot" style="margin-top:50px"><span class="btn">שלחו הודעה</span><div class="tel" style="margin:0;color:#fff;font-size:46px"><span class="ltr">050-798-7446</span></div></div>
+</div>
+
+<div class="art post bone" id="post-2-services">
+  <h1 style="font-size:112px">את מי אנחנו<br><span class="g">מביאים</span></h1>
+  <ul class="list">
+    <li><svg viewBox="0 0 48 48"><rect x="16" y="22" width="16" height="20" rx="3"/><path d="M20 22v-6h8v6M18 16h13l-2-6h-9z"/><circle cx="37" cy="12" r=".9"/><circle cx="41" cy="8" r=".9"/><circle cx="41" cy="16" r=".9"/></svg><div>עובדי ניקיון<small>למשרדים, לעסקים ולמוסדות</small></div></li>
+    <li><svg viewBox="0 0 48 48"><path d="M14 31c-7-1-8-10-2-13 0-8 10-10 12-4 2-6 12-4 12 4 6 3 5 12-2 13v10H14z"/><path d="M14 36h20"/></svg><div>עובדי מטבח<small>שוטפי כלים, עוזרי מטבח והכנות</small></div></li>
+    <li><svg viewBox="0 0 48 48"><path d="M7 24 24 9l17 15"/><path d="M12 20v19h24V20"/><path d="M20 39V28h8v11"/></svg><div>עוזרות בית<small>ניקיון קבוע וסדר בבית</small></div></li>
+    <li><svg viewBox="0 0 48 48"><path d="M36 30A15 15 0 1 1 19 10a12 12 0 0 0 17 20z"/><path d="M34 8v5M31.5 10.5h5"/></svg><div>ניקיון סגירה<small>מקום מוכן לפתיחה בבוקר</small></div></li>
+  </ul>
+  <div class="sp"></div>
+  <div class="bot"><div class="brand"><div class="av"><img src="avatar.jpg" alt=""></div><div>כ.א פרי<small>בכל אזור המרכז</small></div></div><span class="btn"><span class="ltr">050-798-7446</span></span></div>
+</div>
+
+<div class="art post navy" id="post-3-jobs">
+  <div class="brand"><div class="av"><img src="avatar.jpg" alt=""></div><div>כ.א פרי<small>כוח אדם לניקיון ולמטבח</small></div></div>
+  <div class="sp"></div>
+  <h1>מחפשים עבודה<br><span class="g">קרוב לבית?</span></h1>
+  <p class="sub">עבודה בניקיון, במטבח ובמשק בית, בשעות שמתאימות לכם. גם בלי ניסיון.</p>
+  <div class="line"></div>
+  <div class="bot"><div><span class="btn">שלחו הודעה ב-WhatsApp</span><div class="tel"><span class="ltr">050-798-7446</span> | המשרות פונות לנשים ולגברים כאחד</div></div></div>
+</div>
+
+<div class="art post night" id="post-4-areas">
+  <h1 style="font-size:132px">מנתניה<br><span class="g">ועד רחובות</span></h1>
+  <p class="sub">העסק או הבית שלכם במרכז? נתאים עובד שמגיע עד אליכם.</p>
+  <div class="cities"><span>תל אביב-יפו</span><span>רמת גן</span><span>פתח תקווה</span><span>הרצליה</span><span>רעננה</span><span>כפר סבא</span><span>נתניה</span><span>חולון</span><span>בת ים</span><span>ראשון לציון</span><span>רחובות</span><span>ועוד</span></div>
+  <div class="sp"></div>
+  <div class="bot"><div class="brand"><div class="av"><img src="avatar.jpg" alt=""></div><div>כ.א פרי<small>כוח אדם לניקיון, למטבח ולמשק בית</small></div></div><span class="btn"><span class="ltr">050-798-7446</span></span></div>
+</div>
+
+<div class="art post navy" id="post-5-promise">
+  <div class="sp"></div>
+  <div class="sign3">אנשים טובים.<br>שירות מעולה.<br><span class="g">תוצאה מושלמת.</span></div>
+  <div class="line"></div>
+  <div class="bot"><div class="brand"><div class="av"><img src="avatar.jpg" alt=""></div><div>כ.א פרי<small>כוח אדם למסעדות, למשרדים ולכל מקום שצריך</small></div></div></div>
+  <div class="sp" style="flex:.35"></div>
+</div>
+
+<div class="art post night" id="post-6-how">
+  <h1 style="font-size:112px">איך זה <span class="g">עובד</span></h1>
+  <div class="flow">
+    <div><b>משאירים פרטים</b><span>באתר, בטלפון או בהודעת WhatsApp.</span></div>
+    <div><b>חוזרים אליכם</b><span>מבינים מה המקום צריך: תפקיד, שעות ואזור.</span></div>
+    <div><b>העובד מגיע</b><span>קבוע, זמני או להחלפה, לפי מה שסיכמנו.</span></div>
+  </div>
+  <div class="sp"></div>
+  <div class="bot"><div class="brand"><div class="av"><img src="avatar.jpg" alt=""></div><div>כ.א פרי<small>בכל אזור המרכז</small></div></div><span class="btn"><span class="ltr">050-798-7446</span></span></div>
+</div>
+
+<!-- STORIES -->
+<div class="art story photo" id="story-1-business"><img class="bg" src="img/hero.webp" alt="">
+  <div class="brand"><div class="av"><img src="avatar.jpg" alt=""></div><div>כ.א פרי<small>כוח אדם לניקיון ולמטבח</small></div></div>
+  <div class="sp"></div>
+  <h1>חסר לכם<br>עובד<br><span class="g">למשמרת?</span></h1>
+  <p class="sub">עובדי מטבח וניקיון לעסקים בכל אזור המרכז.</p>
+  <div style="margin-top:56px"><span class="btn">שלחו הודעה</span><div class="tel" style="color:#fff"><span class="ltr">050-798-7446</span></div></div>
+</div>
+
+<div class="art story navy" id="story-2-jobs">
+  <div class="brand"><div class="av"><img src="avatar.jpg" alt=""></div><div>כ.א פרי<small>כוח אדם לניקיון ולמטבח</small></div></div>
+  <div class="sp"></div>
+  <h1>מחפשים<br>עבודה<br><span class="g">קרוב<br>לבית?</span></h1>
+  <p class="sub">ניקיון, מטבח ומשק בית. בשעות שמתאימות לכם, גם בלי ניסיון.</p>
+  <div class="line"></div>
+  <div><span class="btn">שלחו הודעה ב-WhatsApp</span><div class="tel"><span class="ltr">050-798-7446</span></div></div>
+  <div class="sp" style="flex:.3"></div>
+</div>
+
+<div class="art story bone" id="story-3-services">
+  <div class="brand"><div class="av"><img src="avatar.jpg" alt=""></div><div>כ.א פרי<small>בכל אזור המרכז</small></div></div>
+  <div class="sp" style="flex:.5"></div>
+  <h1 style="font-size:120px">את מי<br>אנחנו <span class="g">מביאים</span></h1>
+  <ul class="list" style="margin-top:44px">
+    <li><svg viewBox="0 0 48 48"><rect x="16" y="22" width="16" height="20" rx="3"/><path d="M20 22v-6h8v6M18 16h13l-2-6h-9z"/><circle cx="37" cy="12" r=".9"/><circle cx="41" cy="8" r=".9"/><circle cx="41" cy="16" r=".9"/></svg><div>עובדי ניקיון</div></li>
+    <li><svg viewBox="0 0 48 48"><path d="M14 31c-7-1-8-10-2-13 0-8 10-10 12-4 2-6 12-4 12 4 6 3 5 12-2 13v10H14z"/><path d="M14 36h20"/></svg><div>עובדי מטבח</div></li>
+    <li><svg viewBox="0 0 48 48"><circle cx="24" cy="25" r="15"/><circle cx="24" cy="25" r="8"/><path d="M40 6v6M37 9h6"/></svg><div>שוטפי כלים</div></li>
+    <li><svg viewBox="0 0 48 48"><path d="M7 24 24 9l17 15"/><path d="M12 20v19h24V20"/><path d="M20 39V28h8v11"/></svg><div>עוזרות בית</div></li>
+  </ul>
+  <div class="sp"></div>
+  <div><span class="btn">שלחו הודעה</span><div class="tel"><span class="ltr">050-798-7446</span></div></div>
+</div>
+
+<div class="art story photo" id="story-4-closing"><img class="bg" src="img/s-close.webp" alt="">
+  <div class="brand"><div class="av"><img src="avatar.jpg" alt=""></div><div>כ.א פרי<small>ניקיון סגירה</small></div></div>
+  <div class="sp"></div>
+  <h1 style="font-size:122px">אתם סוגרים.<br><span class="g">אנחנו מנקים.</span></h1>
+  <p class="sub">ניקיון אחרי סגירה למסעדות, לברים ולאולמות. בבוקר המקום מוכן לפתיחה.</p>
+  <div style="margin-top:56px"><span class="btn">שלחו הודעה</span><div class="tel" style="color:#fff"><span class="ltr">050-798-7446</span></div></div>
+</div>
+
+<div class="art story photo" id="story-5-home"><img class="bg" src="img/s-home.webp" alt="">
+  <div class="brand"><div class="av"><img src="avatar.jpg" alt=""></div><div>כ.א פרי<small>עוזרות בית</small></div></div>
+  <div class="sp"></div>
+  <h1 style="font-size:126px">בית מסודר,<br><span class="g">כל שבוע.</span></h1>
+  <p class="sub">עוזרת בית קבועה לניקיון ולסדר, לבתים פרטיים ולדירות במרכז.</p>
+  <div style="margin-top:56px"><span class="btn">שלחו הודעה</span><div class="tel" style="color:#fff"><span class="ltr">050-798-7446</span></div></div>
+</div>
+
+</body>
+</html>

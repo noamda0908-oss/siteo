@@ -204,6 +204,87 @@ h3{font-size:13pt;font-weight:800;line-height:1.25}
 .qs .dots i{width:10mm;height:10mm;border-radius:50%;border:.25mm solid rgba(243,239,230,.3)}
 .end{display:flex;justify-content:space-between;align-items:flex-end;margin-top:auto;padding-bottom:6mm}
 .end .num{font-size:26pt;font-weight:900;line-height:1}
+
+/* page numbers */
+body{counter-reset:pg}.page{counter-increment:pg}
+.foot b::after{content:counter(pg);font-weight:500;margin-inline-start:4mm;opacity:.8}
+/* toc */
+.toc{columns:2;column-gap:16mm;list-style:none;column-fill:balance;flex:none}
+.toc li{display:flex;align-items:baseline;gap:3mm;padding:1.55mm 0;border-bottom:.25mm solid rgba(10,26,63,.14);break-inside:avoid;font-size:11pt;font-weight:700;color:var(--ink)}
+.toc li span{margin-inline-start:auto;font-weight:500;color:var(--copy);font-size:10.5pt}
+.toc li.grp{border-bottom:0;padding:3.2mm 0 .5mm;font-size:8.5pt;font-weight:800;color:var(--bronze)}
+.toc li.grp:first-child{padding-top:0}
+/* audiences */
+.aud{border-radius:5mm;padding:8mm 9mm;display:grid;gap:5mm;align-content:start}
+.aud--biz{background:var(--night);color:var(--bone);position:relative;overflow:hidden}
+.aud--biz::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.03) 0 .25mm,transparent .25mm 2.1mm),radial-gradient(90% 70% at 100% 0%,rgba(46,84,168,.5),transparent 62%)}
+.aud--biz>*{position:relative}
+.aud--job{background:#fff;box-shadow:0 1.5mm 5mm rgba(10,26,63,.1)}
+.aud h3{font-size:22pt;font-weight:900;line-height:1.05}
+.aud dl{display:grid;grid-template-columns:27mm 1fr;gap:2.6mm 5mm;font-size:9.8pt;line-height:1.45}
+.aud dt{font-weight:800}
+.aud--biz dt{color:var(--gold)}.aud--job dt{color:var(--bronze)}
+.aud--biz dd{color:#d9dfee}.aud--job dd{color:var(--copy)}
+/* icons */
+.icons{display:grid;grid-template-columns:repeat(5,1fr);gap:6mm}
+.icon{border:.25mm solid rgba(224,178,84,.28);border-radius:4mm;padding:6mm 3mm 4mm;display:grid;justify-items:center;gap:3mm;background:rgba(8,22,52,.55)}
+.icon svg{width:17mm;height:17mm;fill:none;stroke:var(--gold);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.icon span{font-size:9pt;font-weight:700;color:var(--bone)}
+/* job ad template */
+.ad{width:98mm;height:122mm;border-radius:4mm;background:var(--navy);color:var(--bone);position:relative;overflow:hidden;padding:9mm;display:flex;flex-direction:column;box-shadow:0 3mm 10mm rgba(10,26,63,.3)}
+.ad::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.03) 0 .25mm,transparent .25mm 2.1mm),radial-gradient(90% 60% at 100% 0%,rgba(46,84,168,.5),transparent 62%)}
+.ad>*{position:relative}
+.ad h4{font-size:30pt;font-weight:900;line-height:1}
+.ad ul{list-style:none;display:grid;gap:2.4mm;margin-top:6mm;font-size:10.5pt;color:#d9dfee}
+.ad li{padding-inline-start:5mm;position:relative}
+.ad li::before{content:"";position:absolute;inset-inline-start:0;top:2.4mm;width:2.4mm;height:.5mm;background:var(--gold)}
+.ad .bot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end}
+.ad .bot small{display:block;font-size:7pt;color:var(--mist);margin-top:2mm}
+.steps{display:grid;gap:3.2mm;counter-reset:st}
+.steps div{display:grid;grid-template-columns:30mm 1fr;gap:5mm;border-bottom:.25mm solid rgba(10,26,63,.14);padding-bottom:3.2mm;font-size:9.8pt;line-height:1.45;color:var(--copy)}
+.steps div b{color:var(--ink);font-weight:800}
+/* documents */
+.a4{width:86mm;height:121mm;background:#fff;box-shadow:0 3mm 10mm rgba(10,26,63,.22);position:relative;display:flex;flex-direction:column}
+.a4__h{background:var(--navy);height:21mm;display:flex;align-items:center;gap:3.5mm;padding:0 7mm;color:var(--bone);border-bottom:.6mm solid var(--gold)}
+.a4__h .tile{width:13mm;height:13mm;border-radius:50%}
+.a4__h b{font-size:12pt;font-weight:900;display:block;line-height:1.1}
+.a4__h span{font-size:6pt;color:var(--mist)}
+.a4__b{padding:7mm;display:grid;gap:2.2mm;align-content:start;flex:1}
+.a4__b h5{font-size:13pt;font-weight:900;color:var(--ink);margin-bottom:2mm}
+.a4__b i{display:block;height:1.5mm;border-radius:1mm;background:#e4e2dc}
+.a4__t{display:grid;grid-template-columns:1fr 14mm 14mm;gap:1.5mm 3mm;margin-top:4mm}
+.a4__t i.h{background:var(--navy);height:2.2mm}
+.a4__f{padding:0 7mm 6mm;font-size:6pt;color:var(--copy);display:flex;justify-content:space-between;border-top:.25mm solid var(--gold);margin:0 7mm;padding:2.5mm 0 6mm}
+.fbc{width:150mm;height:57mm;border-radius:3mm;background:var(--navy);position:relative;overflow:hidden;color:var(--bone);display:flex;align-items:center;justify-content:space-between;padding:0 11mm;box-shadow:0 3mm 10mm rgba(10,26,63,.25)}
+.fbc::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.03) 0 .25mm,transparent .25mm 2.1mm),radial-gradient(70% 120% at 0% 0%,rgba(46,84,168,.6),transparent 62%),radial-gradient(50% 90% at 100% 100%,rgba(224,178,84,.12),transparent 60%)}
+.fbc>*{position:relative}
+.fbc h4{font-size:21pt;font-weight:900;line-height:1.05}
+.fbc p{font-size:9pt;color:#d9dfee;margin-top:2mm}
+.fbc .tile{width:36mm;height:36mm;border-radius:50%}
+/* wear and signage */
+.mock{display:grid;justify-items:center;gap:3mm}
+.wear{position:relative;width:45mm;height:48mm}
+.wear svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2.5mm 5mm rgba(0,0,0,.4))}
+.wear .tile{position:absolute;border-radius:50%}
+.wear .back{position:absolute;top:31%;left:0;right:0;text-align:center;color:var(--gold);font-weight:900;font-size:12pt;line-height:1}
+.wear .back small{display:block;font-size:3.6pt;font-weight:600;color:var(--bone);margin-top:1.2mm}
+.sticker{width:92mm;height:26mm;border-radius:99mm;background:var(--navy);border:.6mm solid var(--gold);display:flex;align-items:center;gap:5mm;padding:0 5mm;color:var(--bone);box-shadow:0 2.5mm 6mm rgba(0,0,0,.4)}
+.sticker .tile{width:18mm;height:18mm;border-radius:50%;flex:none}
+.sticker b{font-size:14pt;font-weight:900;color:var(--gold);line-height:1}
+.sticker span{font-size:6.5pt;display:block;margin-top:1mm}
+.sticker .n{margin-inline-start:auto;font-size:12.5pt;font-weight:900;padding-inline-end:3mm}
+.wall{width:92mm;height:40mm;border-radius:3mm;background:linear-gradient(180deg,#cfc8ba,#b9b1a1);display:grid;place-items:center;position:relative;overflow:hidden}
+.wall::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 .2mm,transparent .2mm 5mm),repeating-linear-gradient(90deg,rgba(0,0,0,.04) 0 .2mm,transparent .2mm 11mm)}
+.sign{position:relative;width:74mm;height:23mm;background:var(--navy);border:.5mm solid var(--gold);border-radius:1.5mm;display:flex;align-items:center;justify-content:center;gap:5mm;box-shadow:0 2mm 4mm rgba(0,0,0,.35);color:var(--bone)}
+.sign .tile{width:17mm;height:17mm;border-radius:50%}
+.sign b{font-size:16pt;font-weight:900;color:var(--gold);line-height:1}
+.sign span{display:block;font-size:5.6pt;margin-top:1mm}
+/* accessibility */
+.acc{display:grid;grid-template-columns:repeat(3,1fr);gap:7mm}
+.acc div{background:#fff;border-radius:4mm;padding:6mm 6.5mm;box-shadow:0 1.5mm 5mm rgba(10,26,63,.1)}
+.acc strong{display:block;font-size:24pt;font-weight:900;color:var(--ink);line-height:1;margin-bottom:2.5mm}
+.acc h3{margin-bottom:1.5mm;color:var(--ink)}
+.acc p{font-size:9.3pt;line-height:1.45}
 </style>
 </head>
 <body>
@@ -217,6 +298,41 @@ h3{font-size:13pt;font-weight:800;line-height:1.25}
   </div>
   <div class="cover__logo"><img src="logo-f.jpg" alt="הלוגו של כ.א פרי"></div>
   <div class="cover__meta">מהדורה ראשונה, נובמבר 2026</div>
+</section>
+
+<!-- toc -->
+<section class="page bone">
+  <div class="head"><h2>מה יש בספר</h2></div>
+  <ol class="toc">
+    <li class="grp">המותג</li>
+    <li>המותג בקצרה<span>3</span></li>
+    <li>למי אנחנו מדברים<span>4</span></li>
+    <li class="grp">הלוגו</li>
+    <li>הלוגו הראשי<span>5</span></li>
+    <li>ממה הלוגו בנוי<span>6</span></li>
+    <li>מרווח וגודל<span>7</span></li>
+    <li>נכון ולא נכון<span>8</span></li>
+    <li class="grp">מראה</li>
+    <li>צבעים<span>9</span></li>
+    <li>כמה מכל צבע<span>10</span></li>
+    <li>טיפוגרפיה<span>11</span></li>
+    <li>סדר בטקסט<span>12</span></li>
+    <li>שפה גרפית<span>13</span></li>
+    <li>אייקונים<span>14</span></li>
+    <li>צילום<span>15</span></li>
+    <li class="grp">קול</li>
+    <li>איך אנחנו מדברים<span>16</span></li>
+    <li>מודעת דרושים<span>17</span></li>
+    <li class="grp">יישומים</li>
+    <li>כרטיס ביקור וחתימה<span>18</span></li>
+    <li>מסמכים ותמונת כיסוי<span>19</span></li>
+    <li>רשתות ו-WhatsApp<span>20</span></li>
+    <li>בגדי עבודה, רכב ושילוט<span>21</span></li>
+    <li>האתר<span>22</span></li>
+    <li>נגישות<span>23</span></li>
+    <li>הכול בעמוד אחד<span>24</span></li>
+  </ol>
+  <div class="hair"></div><div class="foot"><b>כ.א פרי</b><span>תוכן העניינים</span></div>
 </section>
 
 <!-- who we are -->
@@ -235,6 +351,26 @@ h3{font-size:13pt;font-weight:800;line-height:1.25}
     <div><p class="sect">את מי אנחנו מביאים</p><div class="tags"><span class="tag">עובדי ניקיון</span><span class="tag">שוטפי כלים</span><span class="tag">עובדי מטבח וטבחים</span><span class="tag">עוזרות בית</span><span class="tag">ניקיון סגירה</span></div></div>
   </div>
   <div class="hair"></div><div class="foot"><b>כ.א פרי</b><span>המותג בקצרה</span></div>
+</section>
+
+<!-- audiences -->
+<section class="page bone">
+  <div class="head" style="margin-bottom:7mm"><h2>למי אנחנו מדברים</h2><p class="lead">שני קהלים, אותו מותג. מה שמשתנה הוא מה שמטריד אותם ומה שאנחנו מבטיחים.</p></div>
+  <div class="cols c2 grow" style="gap:8mm;align-items:stretch">
+    <div class="aud aud--biz"><h3>בעלי עסקים ובתים</h3><dl>
+      <dt>מי הם</dt><dd>בעלים ומנהלים של מסעדות, בתי קפה, ברים, אולמות, משרדים ומוסדות, ומשפחות שמחפשות עוזרת בית.</dd>
+      <dt>מה מטריד</dt><dd>עובד שלא הגיע, משמרת בלי שוטף כלים, מקום שצריך להיות נקי עד הבוקר. אין להם זמן לראיין.</dd>
+      <dt>מה אומרים</dt><dd>חסר לכם עובד? משאירים פרטים וחוזרים אליכם עם מישהו שמתאים למקום, לשעות ולאזור.</dd>
+      <dt>הטון</dt><dd>ענייני ומהיר. בעל עסק לבעל עסק.</dd>
+      <dt>הכפתור</dt><dd><span class="btn btn--gold" style="font-size:9.5pt;padding:2mm 6mm">צריכים עובדים</span></dd></dl></div>
+    <div class="aud aud--job"><h3 style="color:var(--ink)">מחפשי עבודה</h3><dl>
+      <dt>מי הם</dt><dd>אנשים שמחפשים עבודה בניקיון, במטבח ובמשק בית, עם ניסיון או בלי, בהרבה שפות.</dd>
+      <dt>מה מטריד</dt><dd>עבודה רחוקה מהבית, שעות שלא מתאימות, חשש שלא יחזרו אליהם או שלא יבינו אותם.</dd>
+      <dt>מה אומרים</dt><dd>עבודה קרוב לבית, בשעות שמתאימות לכם. משאירים פרטים וחוזרים אליכם עם הצעה.</dd>
+      <dt>הטון</dt><dd>חם, פשוט ומכבד. משפטים קצרים, מילים שכל אחד מבין.</dd>
+      <dt>הכפתור</dt><dd><span class="btn" style="font-size:9.5pt;padding:2mm 6mm;border:.35mm solid var(--ink);color:var(--ink)">מחפשים עבודה</span></dd></dl></div>
+  </div>
+  <div class="hair"></div><div class="foot"><b>כ.א פרי</b><span>קהלי היעד</span></div>
 </section>
 
 <!-- logo -->
@@ -394,6 +530,20 @@ h3{font-size:13pt;font-weight:800;line-height:1.25}
   <div class="hair"></div><div class="foot"><b>כ.א פרי</b><span>טקסטורה וצורות</span></div>
 </section>
 
+<!-- icons -->
+<section class="page navy">
+  <div class="head" style="margin-bottom:7mm"><h2>אייקונים</h2><p class="lead">קו זהב אחד בעובי אחיד, קצוות עגולים, בלי מילוי. פשוטים מספיק כדי לעבוד גם בגודל של כפתור.</p></div>
+  <div class="icons grow" style="align-content:center">
+  <div class="icon"><svg viewBox="0 0 48 48"><rect x="16" y="22" width="16" height="20" rx="3"/><path d="M20 22v-6h8v6M18 16h13l-2-6h-9z"/><circle cx="37" cy="12" r=".9"/><circle cx="41" cy="8" r=".9"/><circle cx="41" cy="16" r=".9"/></svg><span>ניקיון</span></div><div class="icon"><svg viewBox="0 0 48 48"><path d="M14 31c-7-1-8-10-2-13 0-8 10-10 12-4 2-6 12-4 12 4 6 3 5 12-2 13v10H14z"/><path d="M14 36h20"/></svg><span>מטבח</span></div><div class="icon"><svg viewBox="0 0 48 48"><circle cx="24" cy="25" r="15"/><circle cx="24" cy="25" r="8"/><path d="M40 6v6M37 9h6"/></svg><span>שטיפת כלים</span></div><div class="icon"><svg viewBox="0 0 48 48"><path d="M7 24 24 9l17 15"/><path d="M12 20v19h24V20"/><path d="M20 39V28h8v11"/></svg><span>עוזרות בית</span></div><div class="icon"><svg viewBox="0 0 48 48"><rect x="12" y="7" width="24" height="34" rx="1.5"/><path d="M18 14h4M26 14h4M18 21h4M26 21h4M18 28h4M26 28h4M22 41v-6h4v6"/></svg><span>משרדים</span></div><div class="icon"><svg viewBox="0 0 48 48"><path d="M36 30A15 15 0 1 1 19 10a12 12 0 0 0 17 20z"/><path d="M34 8v5M31.5 10.5h5"/></svg><span>ניקיון סגירה</span></div><div class="icon"><svg viewBox="0 0 48 48"><rect x="15" y="5" width="18" height="38" rx="3.5"/><path d="M22 37h4"/></svg><span>טלפון</span></div><div class="icon"><svg viewBox="0 0 48 48"><path d="M7 11h34v21H23l-9 8v-8H7z"/><path d="M15 19h18M15 25h11"/></svg><span>הודעה</span></div><div class="icon"><svg viewBox="0 0 48 48"><path d="M24 43s13-12 13-22a13 13 0 0 0-26 0c0 10 13 22 13 22z"/><circle cx="24" cy="21" r="4.5"/></svg><span>אזור</span></div><div class="icon"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M24 13v11l7 4"/></svg><span>שעות</span></div>
+  </div>
+  <div class="cols c3" style="gap:7mm;margin-top:6mm">
+    <p class="small rule-t">זהב על כחול, או כחול על שמנת. לא מערבבים אייקונים ממקור אחר ולא משתמשים באימוג'י במקומם.</p>
+    <p class="small rule-t">אייקון תמיד מגיע עם מילה לידו. הוא עוזר לזהות, לא מחליף טקסט.</p>
+    <p class="small rule-t">האייקונים שבתוך הלוגו (כובע טבח, צלחת, בקבוק, בניין) נשארים בלוגו. הסט הזה הוא לשימוש שוטף.</p>
+  </div>
+  <div class="hair"></div><div class="foot"><b>כ.א פרי</b><span>סט האייקונים</span></div>
+</section>
+
 <!-- photography -->
 <section class="page bone">
   <div class="cols grow" style="grid-template-columns:92mm 1fr;gap:12mm">
@@ -443,6 +593,27 @@ h3{font-size:13pt;font-weight:800;line-height:1.25}
   <div class="hair"></div><div class="foot"><b>כ.א פרי</b><span>טון וניסוח</span></div>
 </section>
 
+<!-- job ad -->
+<section class="page bone">
+  <div class="cols grow" style="grid-template-columns:1fr auto;gap:14mm;align-items:center">
+    <div>
+      <h2>מודעת דרושים</h2>
+      <p class="lead" style="max-width:none;font-size:12pt;margin-bottom:6mm">זו המודעה שהכי הרבה אנשים יראו. מבנה קבוע חוסך זמן ונראה מקצועי בכל פעם.</p>
+      <div class="steps">
+        <div><b>התפקיד</b><span>בכותרת, גדול, במילה או שתיים. שם התפקיד בזהב.</span></div>
+        <div><b>איפה</b><span>עיר או אזור. לא כותבים את שם הלקוח אם הוא לא אישר.</span></div>
+        <div><b>מתי</b><span>ימים ושעות, או סוג המשמרת.</span></div>
+        <div><b>מה מקבלים</b><span>רק מה שנכון למשרה הזו: שכר אם מפרסמים, תשלום מסודר, התחלה מיידית.</span></div>
+        <div><b>מה צריך</b><span>שורה אחת. אם לא צריך ניסיון, כותבים את זה.</span></div>
+        <div><b>איך פונים</b><span>כפתור אחד: הודעה ב-WhatsApp או טלפון. הסמל בפינה.</span></div>
+      </div>
+      <p class="tiny" style="margin-top:4mm;color:var(--copy)">כל מודעה מנוסחת בלשון רבים ומציינת שהמשרה פונה לנשים ולגברים כאחד.</p>
+    </div>
+    <div class="ad"><h4>דרושים<br><span class="gold">עובדי ניקיון</span></h4><ul><li>למשרדים בפתח תקווה</li><li>ימים ראשון עד חמישי, בשעות הערב</li><li>תשלום מסודר, התחלה מיידית</li><li>גם בלי ניסיון</li></ul><div class="bot"><div><span class="btn btn--gold" style="font-size:10pt;padding:2.6mm 6.5mm">שלחו הודעה</span><small><span class="ltr">050-798-7446</span> | המשרה פונה לנשים ולגברים כאחד</small></div><div class="tile" style="width:19mm;height:19mm;border-radius:50%"><img src="avatar.jpg" alt=""></div></div></div>
+  </div>
+  <div class="hair"></div><div class="foot"><b>כ.א פרי</b><span>תבנית למודעת דרושים</span></div>
+</section>
+
 <!-- applications print -->
 <section class="page bone">
   <div class="head" style="margin-bottom:6mm"><h2>כרטיס ביקור וחתימה</h2></div>
@@ -461,6 +632,22 @@ h3{font-size:13pt;font-weight:800;line-height:1.25}
   <div class="hair"></div><div class="foot"><b>כ.א פרי</b><span>יישומים בדפוס</span></div>
 </section>
 
+<!-- documents -->
+<section class="page bone">
+  <div class="head" style="margin-bottom:5mm"><h2>מסמכים ותמונת כיסוי</h2></div>
+  <div class="grow" style="display:grid;grid-template-columns:auto 1fr;gap:14mm;align-items:center">
+    <div><div class="a4"><div class="a4__h"><div class="tile"><img src="avatar.jpg" alt=""></div><div><b>כ.א פרי</b><span>כוח אדם לניקיון, למטבח ולמשק בית</span></div></div><div class="a4__b"><h5>הצעת מחיר</h5><i style="width:55%"></i><i style="width:38%"></i><div class="a4__t"><i class="h"></i><i class="h"></i><i class="h"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><i style="width:80%;margin-top:5mm"></i><i style="width:72%"></i><i style="width:46%"></i></div><div class="a4__f"><span class="ltr">050-798-7446</span><span class="ltr">siteo.co.il/work/ka-pri</span></div></div><p class="cap">הצעת מחיר, חשבונית, הסכם</p></div>
+    <div style="display:grid;gap:7mm">
+      <div><div class="fbc"><div><h4>כוח אדם לניקיון,<br>למטבח ולמשק בית</h4><p>בכל אזור המרכז | <span class="ltr">050-798-7446</span></p></div><div class="tile"><img src="avatar.jpg" alt=""></div></div><p class="cap">תמונת כיסוי לפייסבוק ולעמוד העסק ב-WhatsApp</p></div>
+      <div class="cols c2" style="gap:7mm">
+        <p class="small"><b style="color:var(--ink)">מסמכים.</b> פס כחול עליון עם הסמל והשם, קו זהב מתחתיו, גוף המסמך על לבן, ופרטי קשר בתחתית מעל קו זהב דק. כותרות טבלה בכחול.</p>
+        <p class="small"><b style="color:var(--ink)">כיסוי.</b> משפט אחד מימין, הסמל משמאל. משאירים את האמצע התחתון נקי, כי שם תמונת הפרופיל מכסה בנייד.</p>
+      </div>
+    </div>
+  </div>
+  <div class="hair"></div><div class="foot"><b>כ.א פרי</b><span>יישומים במסמכים</span></div>
+</section>
+
 <!-- applications social -->
 <section class="page navy">
   <div class="head" style="margin-bottom:7mm"><h2>רשתות ו-WhatsApp</h2></div>
@@ -472,6 +659,26 @@ h3{font-size:13pt;font-weight:800;line-height:1.25}
   </div>
   <p class="small" style="margin-top:5mm">בכל פוסט: כותרת אחת גדולה, משפט אחד מתחתיה, כפתור זהב אחד והסמל בפינה. שם השירות או המילה החשובה בזהב, כל השאר בשמנת.</p>
   <div class="hair"></div><div class="foot"><b>כ.א פרי</b><span>יישומים דיגיטליים</span></div>
+</section>
+
+<!-- wear -->
+<section class="page navy">
+  <div class="head" style="margin-bottom:6mm"><h2>בגדי עבודה, רכב ושילוט</h2></div>
+  <div class="grow" style="display:grid;grid-template-columns:auto auto auto 1fr;gap:6mm;align-items:center">
+    <div class="mock"><div class="wear"><svg viewBox="0 0 200 200"><path d="M62 18 18 44l16 38 22-12v114h88V70l22 12 16-38-44-26c-10 16-66 16-76 0z" fill="#0a1f4c" stroke="#e0b254" stroke-width="1.2"/><path d="M62 18c10 16 66 16 76 0" fill="none" stroke="#e0b254" stroke-width="2.5"/></svg><div class="tile" style="width:17%;height:16%;top:28%;left:29%"><img src="avatar.jpg" alt=""></div></div><p class="cap">חולצה, חזית: הסמל על החזה</p></div>
+    <div class="mock"><div class="wear"><svg viewBox="0 0 200 200"><path d="M62 18 18 44l16 38 22-12v114h88V70l22 12 16-38-44-26c-10 16-66 16-76 0z" fill="#0a1f4c" stroke="#e0b254" stroke-width="1.2"/><path d="M62 18c10 16 66 16 76 0" fill="none" stroke="#e0b254" stroke-width="2.5"/></svg><div class="back">כ.א פרי<small>אנשים טובים. שירות מעולה. תוצאה מושלמת.</small></div></div><p class="cap">חולצה, גב: השם והחתימה</p></div>
+    <div class="mock"><div class="wear"><svg viewBox="0 0 200 200"><path d="M76 34c0-26 48-26 48 0" fill="none" stroke="#e0b254" stroke-width="2.5"/><path d="M74 30h52l8 44c22 4 28 18 28 34v78H38v-78c0-16 6-30 28-34z" fill="#0a1f4c" stroke="#e0b254" stroke-width="1.2"/><path d="M70 120h60v34H70z" fill="none" stroke="#e0b254" stroke-width="1" opacity=".6"/></svg><div class="tile" style="width:20%;height:18.7%;top:36%;left:40%"><img src="avatar.jpg" alt=""></div></div><p class="cap">סינר מטבח</p></div>
+    <div style="display:grid;gap:6mm;justify-items:start">
+      <div><div class="sticker"><div class="tile"><img src="avatar.jpg" alt=""></div><div><b>כ.א פרי</b><span>כוח אדם לניקיון ולמטבח</span></div><div class="n"><span class="ltr">050-798-7446</span></div></div><p class="cap">מדבקה לרכב</p></div>
+      <div><div class="wall"><div class="sign"><div class="tile"><img src="avatar.jpg" alt=""></div><div><b>כ.א פרי</b><span>כוח אדם לניקיון, למטבח ולמשק בית</span></div></div></div><p class="cap">שלט כניסה</p></div>
+    </div>
+  </div>
+  <div class="cols c3" style="gap:7mm;margin-top:4mm">
+    <p class="small rule-t">בגדים בכחול המותג בלבד. ההדפסה בזהב, או ברקמה בצבע זהב. הסמל בקוטר של 7 עד 9 ס"מ על החזה.</p>
+    <p class="small rule-t">על רכב ושלט: הסמל, השם, שורת תיאור אחת ומספר טלפון. כל דבר נוסף לא נקרא מרחוק.</p>
+    <p class="small rule-t">לכל אלה צריך קובץ לוגו באיכות דפוס. הקובץ הקיים מספיק למסך בלבד.</p>
+  </div>
+  <div class="hair"></div><div class="foot"><b>כ.א פרי</b><span>יישומים פיזיים</span></div>
 </section>
 
 <!-- website -->
@@ -486,6 +693,20 @@ h3{font-size:13pt;font-weight:800;line-height:1.25}
     <div class="phone"><img src="bbm2.jpg" alt=""></div>
   </div>
   <div class="hair"></div><div class="foot"><b>כ.א פרי</b><span class="ltr">siteo.co.il/work/ka-pri</span></div>
+</section>
+
+<!-- accessibility -->
+<section class="page bone">
+  <div class="head" style="margin-bottom:7mm"><h2>נגישות</h2><p class="lead">מותג של אנשים צריך להיות קריא לכל אדם: בכל גיל, בכל מסך, בכל שפה.</p></div>
+  <div class="acc grow" style="align-content:center">
+    <div><strong>4.5</strong><h3>ניגודיות לטקסט</h3><p>יחס של 4.5 ל-1 לפחות בין טקסט לרקע, ו-3 ל-1 לכותרות גדולות. השילובים המאושרים בעמוד 10 עומדים בזה.</p></div>
+    <div><strong>16</strong><h3>גודל טקסט</h3><p>לא פחות מ-16 פיקסלים לטקסט רץ באתר ו-14 לפרטים קטנים. בדפוס, לא פחות מ-8 נקודות.</p></div>
+    <div><strong>44</strong><h3>גודל כפתור</h3><p>כל כפתור וקישור בנייד בגובה 44 פיקסלים לפחות, עם רווח מהכפתור שלידו.</p></div>
+    <div><h3>לא רק צבע</h3><p>מצב או הדגשה לא מסומנים בצבע בלבד. מוסיפים מילה, אייקון או סימן.</p></div>
+    <div><h3>תמונות ותנועה</h3><p>לכל תמונה באתר יש תיאור. אנימציות נעצרות אצל מי שביקש פחות תנועה במכשיר.</p></div>
+    <div><h3>שפה פשוטה</h3><p>משפטים קצרים ומילים מוכרות. זה עוזר גם למי שעברית היא לא שפת האם שלו.</p></div>
+  </div>
+  <div class="hair"></div><div class="foot"><b>כ.א פרי</b><span>כללי נגישות</span></div>
 </section>
 
 <!-- quick sheet -->

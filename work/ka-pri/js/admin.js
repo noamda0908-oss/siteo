@@ -42,6 +42,7 @@
   function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
   function ym(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1); }
   function today() { return ymd(new Date()); }
+  function dmt(iso) { var d = new Date(iso), m = d.getMinutes(); return d.getDate() + '.' + (d.getMonth() + 1) + ' · ' + d.getHours() + ':' + (m < 10 ? '0' : '') + m; }
   function dm(iso) { var d = new Date(iso); return d.getDate() + '.' + (d.getMonth() + 1); }
   function daysSince(iso) { return Math.floor((Date.now() - new Date(iso)) / 864e5); }
   function money(n) { return '₪' + (Math.round(n * 100) / 100).toLocaleString('he-IL'); }
@@ -170,6 +171,7 @@
     if (l.kind === 'biz') a3.appendChild(btn('btn--line btn--sm', 'שיבוץ עובד', function () { closeForm(); openPlace(l); }));
     a3.appendChild(btn('btn--line btn--sm', 'משמרת', function () { closeForm(); openShift(l.kind === 'biz' ? l.id : null, l.kind === 'biz' ? null : l.id); }));
     a3.appendChild(btn('btn--line btn--sm', 'לחזור מחר', function () { var d = new Date(); d.setDate(d.getDate() + 1); closeForm(); act('lead_patch', { id: l.id, follow_up: ymd(d) }, 'נקבעה תזכורת למחר'); }));
+    a3.appendChild(btn('btn--line btn--sm', l.seen ? 'להחזיר ללא נבדק' : 'סימון שעברתי', function () { closeForm(); act('lead_patch', { id: l.id, seen: !l.seen }, l.seen ? 'הסימון הוסר' : 'סומן שעברת עליו'); }));
     var del = btn('btn--line btn--sm sp', 'מחיקה', function () { ask('למחוק?', title(l) + ' יימחק יחד עם השיבוצים והמשמרות שלו. אי אפשר לשחזר.').then(function (ok) { if (ok) { closeForm(); act('lead_delete', { id: l.id }, 'נמחק'); } }); }); del.style.color = 'var(--red)';
     a3.appendChild(del); box.appendChild(a3);
     var mine = D.placements.filter(function (p) { return (l.kind === 'biz' ? p.biz_id : p.worker_id) === l.id; });
@@ -267,7 +269,7 @@
     return r;
   }
   function leadCard(l) {
-    var c = el('article', 'lead' + (l.kind === 'biz' && l.temp === 'hot' && open_(l) ? ' is-hot' : '')), top = el('div', 'lead__top'), left = el('div');
+    var c = el('article', 'lead' + (l.kind === 'biz' && l.temp === 'hot' && open_(l) ? ' is-hot' : '') + (l.seen ? ' is-seen' : '')), top = el('div', 'lead__top'), left = el('div');
     left.appendChild(el('h3', 'lead__name', title(l)));
     var subl = el('p', 'lead__sub'); if (l.area) subl.appendChild(document.createTextNode(l.area + ' · ')); subl.appendChild(el('b', '', l.phone)); left.appendChild(subl);
     top.appendChild(left); top.appendChild(icons(l)); c.appendChild(top);
@@ -286,7 +288,11 @@
       if (l.docs_ok) foot.appendChild(el('span', 'chip chip--ok', 'מסמכים נבדקו'));
     }
     if (isDue(l)) foot.appendChild(el('span', 'chip chip--wait', 'לחזור היום'));
-    foot.appendChild(el('time', '', dm(l.created_at))); c.appendChild(foot);
+    var tm = el('time', '', 'התקבל ' + dmt(l.created_at)); tm.dateTime = l.created_at; foot.appendChild(tm); c.appendChild(foot);
+    var sb = el('button', 'seen' + (l.seen ? ' is-on' : ''), l.seen ? '✓ עברתי על זה' : 'לסמן שעברתי'); sb.type = 'button'; sb.setAttribute('aria-pressed', String(!!l.seen));
+    sb.addEventListener('click', function (e) { e.stopPropagation(); sb.disabled = true; act('lead_patch', { id: l.id, seen: !l.seen }, l.seen ? 'הסימון הוסר' : 'סומן שעברת עליו'); });
+    sb.addEventListener('keydown', function (e) { e.stopPropagation(); });
+    c.appendChild(sb);
     c.tabIndex = 0; c.setAttribute('role', 'button'); c.addEventListener('click', function () { openFile(l); }); c.addEventListener('keydown', function (e) { if (e.key === 'Enter') openFile(l); });
     return c;
   }

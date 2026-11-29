@@ -104,6 +104,11 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .filt button[aria-pressed=true] span{color:var(--gold-l)}
 .lead{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:grid;gap:8px;cursor:pointer;box-shadow:0 2px 6px rgba(20,29,56,.05);border-inline-start:5px solid transparent;animation:rise .4s cubic-bezier(.2,.7,.1,1) both}
 .lead.is-hot{border-inline-start-color:var(--orange)}
+.lead.is-seen{background:#eef6f0;border-color:#cfe6d6;border-inline-start-color:var(--green);box-shadow:none}
+.lead.is-seen .lead__name{font-weight:600;color:#56607a}
+.seen{justify-self:start;font:inherit;font-size:.9rem;font-weight:700;padding:8px 14px;min-height:40px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.seen.is-on{background:var(--green);border-color:var(--green);color:#fff}
+.seen:disabled{opacity:.6}
 .lead__top{display:flex;gap:10px;align-items:start}
 .lead__top>div{flex:1;min-width:0}
 .lead__name{font-size:1.2rem;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
@@ -223,6 +228,6 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 </form></dialog>
 
 <div class="toast" id="toast" aria-live="polite"></div>
-<script src="js/admin.js?v=11290011"></script>
+<script src="js/admin.js?v=11291520"></script>
 </body>
 </html>

@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ספר מותג כ.א פרי</title>
+<style>
+@font-face{font-family:"Noto Sans Hebrew";src:url(fonts/noto-sans-hebrew-hebrew-standard-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62.5% 100%;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Noto Sans Hebrew";src:url(fonts/noto-sans-hebrew-latin-standard-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62.5% 100%;unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2026}
+@page{size:297mm 210mm;margin:0}
+:root{
+  --navy:#0a1f4c;--night:#081634;--royal:#142a5c;--light-blue:#2e54a8;
+  --gold:#e0b254;--gold-hi:#f1cd80;--bronze:#bb8b37;
+  --bone:#f3efe6;--paper:#faf8f2;--ink:#0a1a3f;--copy:#414a66;--mist:#aeb8d0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"Noto Sans Hebrew",sans-serif;font-size:10.5pt;line-height:1.55;color:var(--ink);background:#d9d6cf}
+ltr,.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+.page{position:relative;width:297mm;height:210mm;overflow:hidden;page-break-after:always;break-after:page;padding:20mm 22mm 20mm;display:flex;flex-direction:column}
+@media screen{.page{margin:8mm auto;box-shadow:0 6mm 18mm rgba(0,0,0,.25)}}
+.page>*{position:relative;z-index:2}
+.page::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background-image:url(grain.png);background-size:42mm 42mm;opacity:.55}
+
+.navy{background:var(--navy);color:var(--bone)}
+.navy::after{background-image:url(grain.png),repeating-linear-gradient(115deg,rgba(255,255,255,.028) 0 .25mm,transparent .25mm 2.1mm),radial-gradient(90% 70% at 100% 0%,rgba(46,84,168,.42),transparent 62%),radial-gradient(70% 55% at 0% 100%,rgba(224,178,84,.09),transparent 60%);background-size:42mm 42mm,auto,auto,auto;opacity:1}
+.navy.flat::after{background-image:url(grain.png),repeating-linear-gradient(115deg,rgba(255,255,255,.028) 0 .25mm,transparent .25mm 2.1mm),radial-gradient(80% 60% at 0% 0%,rgba(46,84,168,.3),transparent 62%)}
+.navy.flat>*{z-index:0}
+.navy.flat>.foot,.navy.flat>.hair{z-index:2}
+.bone{background:radial-gradient(80% 55% at 100% 0%,rgba(255,255,255,.8),transparent 65%),radial-gradient(70% 50% at 0% 100%,rgba(224,178,84,.12),transparent 62%),var(--bone)}
+
+/* running foot */
+.foot{position:absolute;inset:auto 22mm 9mm 22mm;display:flex;justify-content:space-between;align-items:center;font-size:8pt;font-weight:500;letter-spacing:.01em;opacity:.7}
+.foot b{font-weight:800}
+.hair{position:absolute;inset:auto 22mm 16mm 22mm;height:.25mm;background:linear-gradient(90deg,transparent,rgba(224,178,84,.85) 25%,rgba(241,205,128,1) 50%,rgba(224,178,84,.85) 75%,transparent)}
+.bone .hair{background:linear-gradient(90deg,transparent,rgba(187,139,55,.8) 25%,rgba(187,139,55,1) 50%,rgba(187,139,55,.8) 75%,transparent)}
+
+h1{font-size:54pt;font-weight:900;line-height:1;letter-spacing:-.01em}
+h2{font-size:34pt;font-weight:900;line-height:1.05;letter-spacing:-.005em;max-width:190mm}
+h3{font-size:13pt;font-weight:800;line-height:1.25}
+.lead{font-size:13.5pt;line-height:1.5;max-width:150mm;margin-top:5mm;font-weight:400}
+.navy .lead,.navy p{color:#d9dfee}
+.bone .lead,.bone p{color:var(--copy)}
+.gold{color:var(--gold)}
+.bone .gold{color:var(--bronze)}
+.head{margin-bottom:9mm}
+.grow{flex:1;min-height:0}
+.cols{display:grid;gap:9mm}
+.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}.c5{grid-template-columns:repeat(5,1fr)}
+.small{font-size:9pt;line-height:1.5}
+.tiny{font-size:7.8pt;line-height:1.45}
+.rule-t{border-top:.3mm solid rgba(224,178,84,.55);padding-top:4mm}
+.bone .rule-t{border-top-color:rgba(187,139,55,.6)}
+
+/* cover */
+.cover{padding:0;flex-direction:row;align-items:stretch}
+.cover__logo{width:150mm;display:grid;place-items:center}
+.cover__logo img{width:138mm;height:138mm;display:block}
+.cover__txt{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 26mm 0 10mm;border-inline-end:0}
+.cover__txt h1{font-size:74pt}
+.cover__txt p{font-size:14pt;margin-top:7mm;max-width:95mm;color:#d9dfee}
+.cover__line{width:38mm;height:.6mm;background:var(--gold);margin:9mm 0 0}
+.cover__meta{position:absolute;z-index:2;inset:auto 26mm 14mm auto;font-size:9pt;color:var(--mist)}
+
+/* pillars */
+.pillar h3{font-size:22pt;font-weight:900;color:var(--ink);margin-bottom:2mm}
+.pillar p{font-size:11pt;line-height:1.6}
+.tags{display:flex;flex-wrap:wrap;gap:2.5mm;margin-top:3mm}
+.tag{border:.3mm solid rgba(10,26,63,.25);border-radius:99mm;padding:1.4mm 4.5mm;font-size:9.5pt;font-weight:600;color:var(--ink)}
+.navy .tag{border-color:rgba(243,239,230,.3);color:var(--bone)}
+
+/* logo pages */
+.logo-stage{display:grid;place-items:center}
+.logo-stage img{display:block}
+.anat{display:grid;grid-template-columns:118mm 1fr;gap:14mm;align-items:center}
+.anat__parts{display:grid;gap:4.2mm}
+.part{display:grid;grid-template-columns:62mm 1fr;gap:7mm;align-items:center;border-bottom:.25mm solid rgba(243,239,230,.16);padding-bottom:4.2mm}
+.part:last-child{border-bottom:0;padding-bottom:0}
+.part img{max-width:62mm;max-height:24mm;display:block;margin-inline:auto}
+.part h3{color:var(--gold)}
+.part p{font-size:9.3pt;line-height:1.45}
+
+.tile{background:var(--navy);display:grid;place-items:center;overflow:hidden}
+.tile img{display:block;width:100%;height:100%}
+.clear{position:relative;width:104mm;height:104mm;margin-inline:auto;background:repeating-linear-gradient(45deg,rgba(187,139,55,.16) 0 1mm,transparent 1mm 3mm);border:.3mm dashed var(--bronze)}
+.clear .tile{position:absolute;inset:13mm;}
+.clear i{position:absolute;font-style:normal;font-size:8pt;font-weight:800;color:var(--bronze)}
+.sizes{display:flex;align-items:flex-end;gap:10mm}
+.sizes figure{display:grid;gap:2mm;justify-items:center}
+.sizes figcaption{font-size:8pt;font-weight:600;color:var(--copy);text-align:center;line-height:1.35}
+
+.dos{display:grid;grid-template-columns:repeat(4,1fr);gap:7mm}
+.do{display:grid;gap:2.5mm;align-content:start}
+.do__box{height:44mm;border-radius:3mm;display:grid;place-items:center;overflow:hidden;position:relative;background:var(--navy)}
+.do__box img{width:38mm;height:38mm;display:block}
+.do p{font-size:9pt;line-height:1.4;color:var(--ink);font-weight:600}
+.do p span{display:block;font-weight:400;color:var(--copy)}
+.mark{display:inline-grid;place-items:center;width:5.4mm;height:5.4mm;border-radius:50%;font-size:9pt;font-weight:900;color:#fff;margin-inline-end:1.5mm;vertical-align:-1mm}
+.ok{background:#1f8a4c}.no{background:#b3261e}
+.sect{font-size:11pt;font-weight:800;margin:0 0 3.5mm;display:flex;align-items:center}
+
+/* colour */
+.sw{border-radius:3.5mm;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1.5mm 5mm rgba(10,26,63,.12);background:#fff}
+.sw__c{height:44mm;padding:4mm;display:flex;align-items:flex-end;font-weight:900;font-size:15pt;line-height:1.1}
+.sw__d{padding:3.5mm 4mm 4mm;font-size:8.2pt;line-height:1.6;color:var(--copy)}
+.sw__d b{color:var(--ink);font-weight:700;display:inline-block;min-width:11mm}
+.sw.sm .sw__c{height:25mm;font-size:11.5pt}
+.prop{display:flex;height:30mm;border-radius:3.5mm;overflow:hidden;margin-bottom:3mm}
+.prop div{display:flex;align-items:flex-end;padding:3mm 4mm;font-weight:800;font-size:10pt}
+.pair{border-radius:3.5mm;padding:5mm 5.5mm;display:flex;flex-direction:column;justify-content:space-between;height:36mm}
+.pair strong{font-size:17pt;font-weight:900;line-height:1.1}
+.pair span{font-size:8.3pt;font-weight:600;opacity:.9}
+
+/* type */
+.glyph{font-size:150pt;font-weight:900;line-height:.85;color:var(--ink);letter-spacing:-.02em}
+.abc{font-size:19pt;font-weight:600;line-height:1.45;color:var(--ink);letter-spacing:.02em}
+.wts{display:grid;gap:1.2mm}
+.wts div{display:flex;justify-content:space-between;align-items:baseline;border-bottom:.25mm solid rgba(10,26,63,.14);padding-bottom:1.2mm;font-size:17pt;color:var(--ink)}
+.wts div span{font-size:8.3pt;font-weight:600;color:var(--copy)}
+.spec{display:grid;grid-template-columns:44mm 1fr;gap:8mm;align-items:baseline;border-bottom:.25mm solid rgba(243,239,230,.16);padding:3.6mm 0}
+.spec:last-child{border-bottom:0}
+.spec small{font-size:8.3pt;line-height:1.5;color:var(--mist);font-weight:500}
+.spec small b{display:block;color:var(--gold);font-weight:800;font-size:9.5pt}
+
+/* graphic language */
+.gl{border-radius:5mm;height:52mm;position:relative;overflow:hidden;border:.25mm solid rgba(224,178,84,.25)}
+.gl-cap h3{color:var(--gold);margin:3.5mm 0 1mm}
+.gl-cap p{font-size:9.2pt;line-height:1.45}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:99mm;padding:3mm 8mm;font-weight:800;font-size:11pt}
+.btn--gold{background:var(--gold);color:var(--ink)}
+.btn--ghost{border:.35mm solid rgba(243,239,230,.6);color:var(--bone)}
+
+/* photo */
+.ph{border-radius:4mm;overflow:hidden;background:var(--royal);position:relative}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,22,52,0) 45%,rgba(8,22,52,.55))}
+.list{display:grid;gap:2.6mm;list-style:none}
+.list li{position:relative;padding-inline-start:6mm;font-size:10pt;line-height:1.45}
+.list li::before{content:"";position:absolute;inset-inline-start:0;top:2.3mm;width:2.6mm;height:.5mm;background:var(--gold)}
+.bone .list li{color:var(--copy)}.bone .list li::before{background:var(--bronze)}
+.navy .list li{color:#d9dfee}
+
+/* voice */
+.say{border-radius:4mm;padding:6mm 6.5mm;display:grid;gap:3mm;align-content:start}
+.say--yes{background:#fff;box-shadow:0 1.5mm 5mm rgba(10,26,63,.1)}
+.say--no{background:rgba(10,26,63,.06)}
+.say q{quotes:none;font-size:12.5pt;font-weight:700;line-height:1.35;color:var(--ink);display:block}
+.say--no q{font-weight:500;color:#6a7391;text-decoration:line-through;text-decoration-thickness:.25mm}
+
+/* applications */
+.card-b{width:90mm;height:55mm;border-radius:2.5mm;position:relative;overflow:hidden;box-shadow:0 3mm 9mm rgba(10,26,63,.28)}
+.card-front{background:var(--navy);display:grid;place-items:center}
+.card-front img{height:50mm;width:50mm}
+.card-back{background:var(--paper);padding:7mm 7.5mm;display:flex;flex-direction:column;justify-content:space-between;color:var(--ink)}
+.card-back::before{content:"";position:absolute;inset:0 0 auto 0;height:2.2mm;background:var(--navy)}
+.card-back::after{content:"";position:absolute;inset:2.2mm 0 auto 0;height:.5mm;background:var(--gold)}
+.card-back h4{font-size:15pt;font-weight:900;line-height:1.1}
+.card-back p{font-size:8pt;color:var(--copy);line-height:1.45}
+.card-back .num{font-size:13pt;font-weight:800;color:var(--ink)}
+.sig{background:#fff;border-radius:3mm;padding:5mm 6mm;display:grid;grid-template-columns:20mm 1fr;gap:5mm;align-items:center;box-shadow:0 1.5mm 5mm rgba(10,26,63,.1);width:118mm}
+.sig .tile{width:20mm;height:20mm;border-radius:2mm}
+.sig h4{font-size:11.5pt;font-weight:800;color:var(--ink)}
+.sig p{font-size:8.3pt;line-height:1.5;color:var(--copy)}
+.sig hr{border:0;height:.4mm;width:14mm;background:var(--gold);margin:1.6mm 0}
+
+.post{width:64mm;height:64mm;border-radius:3mm;position:relative;overflow:hidden;background:var(--navy);color:var(--bone);padding:5.5mm;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 3mm 9mm rgba(0,0,0,.35)}
+.post::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.03) 0 .25mm,transparent .25mm 2.1mm),radial-gradient(90% 70% at 100% 0%,rgba(46,84,168,.5),transparent 62%)}
+.post>*{position:relative}
+.post h4{font-size:20pt;font-weight:900;line-height:1}
+.post p{font-size:8pt;color:#d9dfee;line-height:1.4;margin-top:2.5mm}
+.post .row{display:flex;justify-content:space-between;align-items:flex-end}
+.post .row img{width:100%;height:100%}
+.post .btn{font-size:8.3pt;padding:1.9mm 4.6mm}
+.post--photo{padding:0;justify-content:flex-end}
+.post--photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.post--photo::before{background:linear-gradient(180deg,rgba(8,22,52,.1) 25%,rgba(8,22,52,.92) 78%);z-index:1}
+.post--photo .in{position:relative;z-index:2;padding:5.5mm}
+.story{width:37mm;height:64mm}
+.story h4{font-size:14.5pt}
+.wa{width:62mm;border-radius:4mm;overflow:hidden;background:#efe7dc;box-shadow:0 3mm 9mm rgba(0,0,0,.35);color:#111}
+.wa__h{background:#f6f6f6;padding:3mm 4mm;display:flex;gap:3mm;align-items:center;border-bottom:.2mm solid #ddd}
+.wa__h .tile{width:11mm;height:11mm;border-radius:50%}
+.wa__h b{font-size:10pt;display:block;line-height:1.2}
+.wa__h span{font-size:7.5pt;color:#667}
+.wa__b{padding:4mm;display:grid;gap:2.5mm}
+.wa__m{background:#d9fdd3;border-radius:2.5mm;padding:2.6mm 3.2mm;font-size:8.3pt;line-height:1.45;max-width:50mm;font-size:7.6pt}
+.cap{font-size:8.5pt;font-weight:700;margin-top:3mm}
+.navy .cap{color:var(--gold)}.bone .cap{color:var(--bronze)}
+
+/* digital */
+.browser{border-radius:3mm;overflow:hidden;box-shadow:0 4mm 12mm rgba(0,0,0,.4);background:#1b2540}
+.browser__bar{height:6mm;display:flex;gap:1.6mm;align-items:center;padding:0 3mm;direction:ltr}
+.browser__bar i{width:2mm;height:2mm;border-radius:50%;background:rgba(255,255,255,.3)}
+.browser img{display:block;width:100%}
+.phone{width:44mm;border-radius:6mm;border:1.6mm solid #1b2540;overflow:hidden;box-shadow:0 4mm 12mm rgba(0,0,0,.4);background:#1b2540}
+.phone img{display:block;width:100%}
+
+/* quick sheet */
+.qs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9mm}
+.qs h3{color:var(--gold);margin-bottom:2.5mm}
+.qs .dots{display:flex;gap:2mm;margin-bottom:3mm}
+.qs .dots i{width:10mm;height:10mm;border-radius:50%;border:.25mm solid rgba(243,239,230,.3)}
+.end{display:flex;justify-content:space-between;align-items:flex-end;margin-top:auto;padding-bottom:6mm}
+.end .num{font-size:26pt;font-weight:900;line-height:1}
+</style>
+</head>
+<body>
+
+<!-- cover -->
+<section class="page navy flat cover">
+  <div class="cover__txt">
+    <h1>ספר מותג</h1>
+    <div class="cover__line"></div>
+    <p>איך כ.א פרי נראית, נשמעת ומתנהגת בכל מקום שבו פוגשים אותה: באתר, בוואטסאפ, בכרטיס ביקור ובמודעת דרושים.</p>
+  </div>
+  <div class="cover__logo"><img src="logo-f.jpg" alt="הלוגו של כ.א פרי"></div>
+  <div class="cover__meta">מהדורה ראשונה, נובמבר 2026</div>
+</section>
+
+<!-- who we are -->
+<section class="page bone">
+  <div class="head">
+    <h2>כוח אדם למסעדות, למשרדים ולכל מקום שצריך</h2>
+    <p class="lead">כ.א פרי מביאה עובדי ניקיון, עובדי מטבח ועוזרות בית לעסקים ולבתים פרטיים בכל אזור המרכז. שלוש ההבטחות שבחתימת הלוגו הן הבסיס לכל מה שכתוב בספר הזה.</p>
+  </div>
+  <div class="cols c3 grow" style="align-content:center">
+    <div class="pillar rule-t"><h3>אנשים טובים.</h3><p>העובד הוא המוצר. מדברים על אנשים בכבוד, בשמם ובמקצוע שלהם, ולא על "ידיים עובדות". אותו יחס מגיע גם למי שמחפש עבודה וגם למי שמחפש עובד.</p></div>
+    <div class="pillar rule-t"><h3>שירות מעולה.</h3><p>עונים מהר, מדברים פשוט, ואומרים בדיוק מה יקרה ומתי. בעל עסק שחסר לו עובד למשמרת צריך תשובה, לא מצגת.</p></div>
+    <div class="pillar rule-t"><h3>תוצאה מושלמת.</h3><p>מקום נקי, מטבח שעובד, בית מסודר. המותג נראה כמו התוצאה שהוא מבטיח: מסודר, נקי, בלי רעש מיותר.</p></div>
+  </div>
+  <div class="cols c2" style="align-items:end">
+    <div><p class="sect">למי אנחנו מביאים עובדים</p><div class="tags"><span class="tag">מסעדות</span><span class="tag">בתי קפה</span><span class="tag">ברים ואולמות</span><span class="tag">משרדים</span><span class="tag">בתי כנסת ומוסדות</span><span class="tag">בתים פרטיים</span></div></div>
+    <div><p class="sect">את מי אנחנו מביאים</p><div class="tags"><span class="tag">עובדי ניקיון</span><span class="tag">שוטפי כלים</span><span class="tag">עובדי מטבח וטבחים</span><span class="tag">עוזרות בית</span><span class="tag">ניקיון סגירה</span></div></div>
+  </div>
+  <div class="hair"></div><div class="foot"><b>כ.א פרי</b><span>המותג בקצרה</span></div>
+</section>
+
+<!-- logo -->
+<section class="page navy flat" style="padding:0;flex-direction:row">
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:20mm 22mm 20mm 6mm">
+    <h2>הלוגו</h2>
+    <p class="lead" style="max-width:100mm">שלושה אנשי מקצוע בתוך עיגול זהב: שוטף כלים, טבח ועובדת ניקיון. מתחתם השם, שורת התיאור, ארבעת תחומי השירות והחתימה בכתב יד.</p>
+    <p style="margin-top:6mm;max-width:100mm">זו הגרסה הראשית והמלאה. משתמשים בה בכל מקום שיש בו מספיק מקום: שלט, כרטיס ביקור, פתיחת מצגת, תמונת כיסוי.</p>
+  </div>
+  <div class="logo-stage" style="width:160mm"><img src="logo-f.jpg" alt="" style="width:150mm;height:150mm"></div>
+  <div class="hair"></div><div class="foot"><b>כ.א פרי</b><span>הלוגו הראשי</span></div>
+</section>
+
+<!-- anatomy -->
+<section class="page navy flat">
+  <div class="head"><h2>ממה הלוגו בנוי</h2></div>
+  <div class="anat grow">
+    <div class="logo-stage"><img src="logo-f.jpg" alt="" style="width:116mm;height:116mm"></div>
+    <div class="anat__parts">
+      <div class="part"><img src="emblem.jpg" alt=""><div><h3>הסמל</h3><p>שלוש הדמויות בעיגול. אפשר להשתמש בו לבד כשהמקום קטן: תמונת פרופיל, אייקון, חותמת.</p></div></div>
+      <div class="part"><img src="word.jpg" alt=""><div><h3>השם</h3><p>כ.א פרי, באותיות זהב עבות. תמיד בסדר הזה ועם הנקודה: כ.א פרי. לא ק.א ולא פרי כ.א.</p></div></div>
+      <div class="part"><img src="desc.jpg" alt=""><div><h3>שורת התיאור</h3><p>"כוח אדם למסעדות, משרדים וכל מקום שצריך". מסבירה במשפט אחד מה העסק עושה.</p></div></div>
+      <div class="part"><img src="icons.jpg" alt=""><div><h3>תחומי השירות</h3><p>טבחים, שוטפי כלים, עובדי ניקיון, משרדים ועוד. מופיעים רק בגרסה המלאה.</p></div></div>
+      <div class="part"><img src="sign.jpg" alt=""><div><h3>החתימה</h3><p>"אנשים טובים. שירות מעולה. תוצאה מושלמת." בכתב יד, כמו חתימה אישית על ההבטחה.</p></div></div>
+    </div>
+  </div>
+  <div class="hair"></div><div class="foot"><b>כ.א פרי</b><span>מבנה הלוגו</span></div>
+</section>
+
+<!-- clear space -->
+<section class="page bone">
+  <div class="head"><h2>מרווח וגודל</h2><p class="lead">הלוגו צריך אוויר. שומרים סביבו שטח ריק, ולא מקטינים אותו עד שהפרטים נעלמים.</p></div>
+  <div class="cols c2 grow" style="align-items:center">
+    <div>
+      <div class="clear"><div class="tile"><img src="logo-f.jpg" alt=""></div><i style="top:4.5mm;inset-inline-start:50%">X</i><i style="bottom:4.5mm;inset-inline-start:50%">X</i><i style="top:50%;right:5mm">X</i><i style="top:50%;left:5mm">X</i></div>
+    </div>
+    <div style="display:grid;gap:8mm">
+      <div><h3>שטח שמור</h3><p>X שווה לגובה האותיות בשם כ.א פרי. בשטח הזה, מכל צד, לא נכנסים טקסט, תמונה, קצה של דף או לוגו אחר.</p></div>
+      <div>
+        <h3 style="margin-bottom:4mm">גודל מינימלי</h3>
+        <div class="sizes">
+          <figure><div class="tile" style="width:40mm;height:40mm"><img src="logo-f.jpg" alt=""></div><figcaption>לוגו מלא<br>40 מ"מ בדפוס, 220 פיקסלים במסך</figcaption></figure>
+          <figure><div class="tile" style="width:18mm;height:18mm;border-radius:50%"><img src="avatar.jpg" alt=""></div><figcaption>סמל בלבד<br>14 מ"מ, 56 פיקסלים</figcaption></figure>
+        </div>
+        <p class="small" style="margin-top:4mm">מתחת לגודל של הלוגו המלא עוברים לסמל בלבד. שורת התיאור והחתימה לא נקראות בגודל קטן.</p>
+      </div>
+    </div>
+  </div>
+  <div class="hair"></div><div class="foot"><b>כ.א פרי</b><span>מרווח וגודל</span></div>
+</section>
+
+<!-- do / dont -->
+<section class="page bone">
+  <div class="head" style="margin-bottom:6mm"><h2>נכון ולא נכון</h2></div>
+  <p class="sect"><span class="mark ok">✓</span>כך משתמשים</p>
+  <div class="dos" style="margin-bottom:7mm">
+    <div class="do"><div class="do__box"><img src="logo-f.jpg" alt=""></div><p>על כחול המותג<span>הרקע הטבעי של הלוגו.</span></p></div>
+    <div class="do"><div class="do__box" style="background:var(--paper);border:.25mm solid rgba(10,26,63,.12)"><div class="tile" style="width:36mm;height:36mm;border-radius:3mm"><img src="logo-f.jpg" alt=""></div></div><p>על רקע בהיר, בתוך אריח כחול<span>הלוגו לא יושב ישר על לבן.</span></p></div>
+    <div class="do"><div class="do__box"><img src="img/s-office.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><div class="tile" style="width:34mm;height:34mm;border-radius:3mm;position:relative"><img src="logo-f.jpg" alt=""></div></div><p>על תמונה, בתוך אריח כחול<span>האריח שומר על קריאות.</span></p></div>
+    <div class="do"><div class="do__box"><div class="tile" style="width:26mm;height:26mm;border-radius:50%"><img src="avatar.jpg" alt=""></div></div><p>סמל בלבד בעיגול<span>לפרופיל ולגדלים קטנים.</span></p></div>
+  </div>
+  <p class="sect"><span class="mark no">✕</span>כך לא</p>
+  <div class="dos">
+    <div class="do"><div class="do__box"><img src="logo-f.jpg" alt="" style="width:54mm;height:30mm"></div><p>לא מותחים ולא מועכים</p></div>
+    <div class="do"><div class="do__box"><img src="logo-f.jpg" alt="" style="filter:hue-rotate(140deg) saturate(1.3)"></div><p>לא מחליפים צבעים</p></div>
+    <div class="do"><div class="do__box"><img src="logo-f.jpg" alt="" style="transform:rotate(-14deg)"></div><p>לא מסובבים ולא מטים</p></div>
+    <div class="do"><div class="do__box"><img src="logo-f.jpg" alt="" style="filter:drop-shadow(0 0 3mm #fff) contrast(1.4) brightness(1.3)"></div><p>לא מוסיפים זוהר, צל או מסגרת</p></div>
+  </div>
+  <div class="hair"></div><div class="foot"><b>כ.א פרי</b><span>שימוש בלוגו</span></div>
+</section>
+
+<!-- colours -->
+<section class="page bone">
+  <div class="head" style="margin-bottom:7mm"><h2>צבעים</h2><p class="lead">כחול עמוק וזהב, ישר מהלוגו. הכחול נותן רצינות ואמינות, הזהב מסמן את מה שחשוב.</p></div>
+  <div class="cols c4" style="gap:6mm">
+    <div class="sw"><div class="sw__c" style="background:#0a1f4c;color:#f3efe6">כחול המותג</div><div class="sw__d" data-c="#0a1f4c"></div></div>
+    <div class="sw"><div class="sw__c" style="background:#081634;color:#f3efe6">כחול לילה</div><div class="sw__d" data-c="#081634"></div></div>
+    <div class="sw"><div class="sw__c" style="background:#e0b254;color:#0a1a3f">זהב</div><div class="sw__d" data-c="#e0b254"></div></div>
+    <div class="sw"><div class="sw__c" style="background:#f3efe6;color:#0a1a3f">שמנת</div><div class="sw__d" data-c="#f3efe6"></div></div>
+  </div>
+  <p class="sect" style="margin:6mm 0 3mm">צבעי משנה</p>
+  <div class="cols c5" style="gap:6mm">
+    <div class="sw sm"><div class="sw__c" style="background:#142a5c;color:#f3efe6">כחול כרטיס</div><div class="sw__d" data-c="#142a5c" data-short></div></div>
+    <div class="sw sm"><div class="sw__c" style="background:#2e54a8;color:#fff">כחול אור</div><div class="sw__d" data-c="#2e54a8" data-short></div></div>
+    <div class="sw sm"><div class="sw__c" style="background:#f1cd80;color:#0a1a3f">זהב בהיר</div><div class="sw__d" data-c="#f1cd80" data-short></div></div>
+    <div class="sw sm"><div class="sw__c" style="background:#bb8b37;color:#fff">ברונזה</div><div class="sw__d" data-c="#bb8b37" data-short></div></div>
+    <div class="sw sm"><div class="sw__c" style="background:#faf8f2;color:#0a1a3f">נייר</div><div class="sw__d" data-c="#faf8f2" data-short></div></div>
+  </div>
+  <p class="tiny" style="margin-top:4mm;color:var(--copy)">ערכי CMYK מחושבים מה-HEX ומיועדים להתמצאות. לפני הדפסה מאשרים הוכחת צבע מול בית הדפוס.</p>
+  <div class="hair"></div><div class="foot"><b>כ.א פרי</b><span>לוח הצבעים</span></div>
+</section>
+
+<!-- colour use -->
+<section class="page navy">
+  <div class="head" style="margin-bottom:7mm"><h2>כמה מכל צבע</h2><p class="lead">הכחול הוא הבמה, השמנת היא הדף, והזהב הוא תבלין. כשיש יותר מדי זהב הוא מפסיק לסמן.</p></div>
+  <div class="prop"><div style="flex:55;background:#081634;border:.25mm solid rgba(243,239,230,.2);border-inline-end:0">כחול, 55%</div><div style="flex:30;background:#f3efe6;color:#0a1a3f">שמנת ונייר, 30%</div><div style="flex:10;background:#e0b254;color:#0a1a3f">זהב, 10%</div><div style="flex:5;background:#2e54a8">5%</div></div>
+  <p class="small" style="margin-bottom:7mm">הזהב שמור לכפתור הראשי, לקו דק, לנקודה אחרי השם ולמילה אחת שרוצים שיראו. לא לרקעים שלמים ולא לפסקאות.</p>
+  <p class="sect" style="color:var(--gold)">שילובי טקסט ורקע מאושרים</p>
+  <div class="cols c4" style="gap:6mm" id="pairs">
+    <div class="pair" style="background:#081634;border:.25mm solid rgba(243,239,230,.2)" data-f="#f3efe6" data-b="#081634"><strong style="color:#f3efe6">שמנת על כחול</strong><span></span></div>
+    <div class="pair" style="background:#081634;border:.25mm solid rgba(243,239,230,.2)" data-f="#e0b254" data-b="#081634"><strong style="color:#e0b254">זהב על כחול</strong><span></span></div>
+    <div class="pair" style="background:#f3efe6;color:#0a1a3f" data-f="#0a1a3f" data-b="#f3efe6"><strong>כחול על שמנת</strong><span></span></div>
+    <div class="pair" style="background:#e0b254;color:#0a1a3f" data-f="#0a1a3f" data-b="#e0b254"><strong>כחול על זהב</strong><span></span></div>
+  </div>
+  <div class="cols c2" style="margin-top:6mm;gap:6mm">
+    <div class="pair" style="background:#f3efe6;height:24mm;flex-direction:row;align-items:center" data-f="#e0b254" data-b="#f3efe6"><strong style="color:#e0b254;font-size:14pt">זהב על שמנת</strong><span style="color:#b3261e;font-weight:800" data-bad></span></div>
+    <div class="pair" style="background:#f3efe6;height:24mm;flex-direction:row;align-items:center" data-f="#bb8b37" data-b="#f3efe6"><strong style="color:#bb8b37;font-size:14pt">ברונזה על שמנת</strong><span style="color:#0a1a3f" data-mid></span></div>
+  </div>
+  <div class="hair"></div><div class="foot"><b>כ.א פרי</b><span>שימוש בצבע</span></div>
+</section>
+
+<!-- type -->
+<section class="page bone">
+  <div class="cols grow" style="grid-template-columns:1fr 1.15fr;gap:16mm;align-items:center">
+    <div>
+      <h2>טיפוגרפיה</h2>
+      <p class="lead" style="max-width:none">פונט אחד לכל המותג: Noto Sans Hebrew. הוא עבה ובטוח בכותרות, נקי וקריא בטקסט רץ, חינמי, ותומך גם בעברית וגם באנגלית.</p>
+      <div class="glyph" style="margin-top:8mm">כ.א</div>
+    </div>
+    <div style="display:grid;gap:8mm">
+      <div class="abc">אבגדהוזחטיכךלמםנןסעפףצץקרשת<br><span class="ltr">0123456789 ₪ ? ! , .</span></div>
+      <div class="wts">
+        <div style="font-weight:900">אנשים טובים<span>כותרות, משקל <ltr>900 Black</ltr></span></div>
+        <div style="font-weight:800">שירות מעולה<span>כותרות משנה וכפתורים, משקל <ltr>800 ExtraBold</ltr></span></div>
+        <div style="font-weight:600">תוצאה מושלמת<span>הדגשות ותוויות, משקל <ltr>600 SemiBold</ltr></span></div>
+        <div style="font-weight:400">בכל אזור המרכז<span>טקסט רץ, משקל <ltr>400 Regular</ltr></span></div>
+      </div>
+      <p class="small">להורדה חינם מ-Google Fonts. כשהפונט לא זמין, למשל במייל, משתמשים ב-Arial. את החתימה בכתב יד שבלוגו לא מחקים בפונט אחר; היא חלק מהלוגו בלבד.</p>
+    </div>
+  </div>
+  <div class="hair"></div><div class="foot"><b>כ.א פרי</b><span>הפונט</span></div>
+</section>
+
+<!-- hierarchy -->
+<section class="page navy">
+  <div class="head" style="margin-bottom:5mm"><h2>סדר בטקסט</h2></div>
+  <div class="grow" style="display:flex;flex-direction:column;justify-content:center">
+    <div class="spec"><small><b>כותרת ראשית</b>משקל 900, רווח שורה 1.0<br>עד שש מילים</small><div style="font-size:40pt;font-weight:900;line-height:1">חסר לכם עובד למשמרת הבאה?</div></div>
+    <div class="spec"><small><b>כותרת משנה</b>משקל 800, רווח שורה 1.2</small><div style="font-size:20pt;font-weight:800;line-height:1.2">עובדים לניקיון, למטבח ולמשק בית</div></div>
+    <div class="spec"><small><b>טקסט רץ</b>משקל 400, רווח שורה 1.6<br>עד 70 תווים בשורה</small><div style="font-size:11.5pt;line-height:1.6;max-width:135mm;color:#d9dfee">משאירים פרטים, ואנחנו חוזרים אליכם עם עובד שמתאים למקום, לשעות ולאזור שלכם. קבועים, זמניים או להחלפה.</div></div>
+    <div class="spec"><small><b>כפתור</b>משקל 800, צורת גלולה<br>פועל שאומר מה יקרה</small><div style="display:flex;gap:4mm"><span class="btn btn--gold">צריכים עובדים</span><span class="btn btn--ghost">מחפשים עבודה</span></div></div>
+    <div class="spec"><small><b>פרטים קטנים</b>משקל 600, לא פחות מ-8 נקודות בדפוס ו-14 פיקסלים במסך</small><div style="font-size:9pt;font-weight:600;color:var(--mist)">תל אביב, רמת גן, פתח תקווה, ראשון לציון, הרצליה, נתניה, רחובות</div></div>
+  </div>
+  <p class="small" style="margin-top:3mm">טקסט מיושר לימין. לא מרכזים פסקאות, לא כותבים משפטים שלמים באותיות מודגשות, ולא מדגישים בקו תחתון.</p>
+  <div class="hair"></div><div class="foot"><b>כ.א פרי</b><span>היררכיה</span></div>
+</section>
+
+<!-- graphic language -->
+<section class="page navy">
+  <div class="head" style="margin-bottom:7mm"><h2>שפה גרפית</h2><p class="lead">הכחול אף פעם לא שטוח. ארבעה מרכיבים קטנים הופכים אותו ממשטח צבע לבד של חליפה טובה.</p></div>
+  <div class="cols c4 grow" style="gap:7mm;align-content:center">
+    <div><div class="gl" style="background:repeating-linear-gradient(115deg,rgba(255,255,255,.13) 0 .3mm,transparent .3mm 2.4mm),#081634"></div><div class="gl-cap"><h3>פסים דקים</h3><p>קווים באלכסון של 115 מעלות, כמעט שקופים. מרגישים אותם יותר משרואים אותם.</p></div></div>
+    <div><div class="gl" style="background:radial-gradient(95% 80% at 100% 0%,rgba(52,92,180,.85),transparent 65%),radial-gradient(70% 60% at 0% 100%,rgba(224,178,84,.22),transparent 60%),#081634"></div><div class="gl-cap"><h3>בריכות אור</h3><p>אור כחול בהיר מפינה אחת ונגיעת זהב חמה מהפינה שמולה.</p></div></div>
+    <div><div class="gl" style="background:#081634;display:grid;place-items:center"><div style="width:86%;height:.35mm;background:linear-gradient(90deg,transparent,#e0b254 30%,#f1cd80 50%,#e0b254 70%,transparent)"></div></div><div class="gl-cap"><h3>קו זהב</h3><p>קו דק שמתפוגג בקצוות. מפריד בין חלקים ומסמן מעבר מבהיר לכהה.</p></div></div>
+    <div><div class="gl" style="background:#081634;display:grid;place-items:center"><div style="position:absolute;inset:0;background-image:url(grain.png),url(grain.png);background-size:20mm 20mm,31mm 31mm"></div><span class="btn btn--gold" style="position:relative">להשאיר פרטים</span></div><div class="gl-cap"><h3>גרעין ופינות עגולות</h3><p>גרעין עדין על הכול. כפתורים בצורת גלולה, תמונות וכרטיסים בפינות עגולות.</p></div></div>
+  </div>
+  <div class="hair"></div><div class="foot"><b>כ.א פרי</b><span>טקסטורה וצורות</span></div>
+</section>
+
+<!-- photography -->
+<section class="page bone">
+  <div class="cols grow" style="grid-template-columns:92mm 1fr;gap:12mm">
+    <div style="display:flex;flex-direction:column;justify-content:center">
+      <h2>צילום</h2>
+      <p class="lead" style="max-width:none;font-size:12pt">מראים עבודה אמיתית במקומות אמיתיים.</p>
+      <ul class="list" style="margin-top:6mm">
+        <li>אנשים באמצע עבודה, לא מחייכים למצלמה.</li>
+        <li>אור חם של מטבח, מסעדה או משרד בסוף היום.</li>
+        <li>מקום נקי ומסודר כתוצאה: רצפה מבריקה, מטבח מוכן, סלון מסודר.</li>
+        <li>על תמונה שיש עליה טקסט שמים שכבת כחול כהה מלמטה.</li>
+        <li>בלי תמונות סטוק של לחיצות ידיים, אגודלים למעלה או קבוצה מחייכת בחליפות.</li>
+      </ul>
+      <p class="tiny" style="margin-top:6mm;color:var(--copy)">התמונות כאן הן תמונות המחשה מהאתר. כשיהיו צילומים של עובדים ומקומות אמיתיים של כ.א פרי, באישור המצולמים, הם מחליפים אותן.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:4mm;min-height:0">
+      <div class="ph" style="grid-row:1/3"><img src="img/hero.webp" alt=""></div>
+      <div class="ph"><img src="img/s-close.webp" alt=""></div>
+      <div class="ph"><img src="img/s-home.webp" alt=""></div>
+    </div>
+  </div>
+  <div class="hair"></div><div class="foot"><b>כ.א פרי</b><span>סגנון צילום</span></div>
+</section>
+
+<!-- voice -->
+<section class="page bone">
+  <div class="head" style="margin-bottom:6mm"><h2>איך אנחנו מדברים</h2><p class="lead">כמו בעל עסק שמדבר עם בעל עסק: קצר, ברור, בגובה העיניים. אומרים מה עושים ומה יקרה עכשיו.</p></div>
+  <div class="cols c2 grow" style="gap:7mm;align-content:center">
+    <div style="display:grid;gap:4mm">
+      <p class="sect"><span class="mark ok">✓</span>כך כותבים</p>
+      <div class="say say--yes"><q>חסר לכם עובד למשמרת הבאה?</q><p class="small">שאלה שהלקוח שואל את עצמו.</p></div>
+      <div class="say say--yes"><q>משאירים פרטים, ואנחנו חוזרים אליכם עם עובד שמתאים.</q><p class="small">אומרים מה יקרה אחרי הלחיצה.</p></div>
+      <div class="say say--yes"><q>עבודה קרוב לבית, בשעות שמתאימות לכם, גם בלי ניסיון.</q><p class="small">למחפשי עבודה: מה יוצא להם מזה.</p></div>
+    </div>
+    <div style="display:grid;gap:4mm">
+      <p class="sect"><span class="mark no">✕</span>כך לא</p>
+      <div class="say say--no"><q>פתרונות כוח אדם חדשניים ומותאמים אישית</q><p class="small">מילים גדולות שלא אומרות כלום.</p></div>
+      <div class="say say--no"><q>החברה המובילה בישראל עם אלפי לקוחות מרוצים</q><p class="small">לא כותבים מספרים, דירוגים או שמות לקוחות שאי אפשר להוכיח.</p></div>
+      <div class="say say--no"><q>הזדמנות מדהימה!!! אל תפספסו!!!</q><p class="small">בלי צעקות, בלי שלושה סימני קריאה, בלי לחץ.</p></div>
+    </div>
+  </div>
+  <div class="cols c3" style="gap:7mm;margin-top:5mm">
+    <p class="small rule-t"><b style="color:var(--ink)">השם.</b> תמיד כ.א פרי. בפעם הראשונה בטקסט אפשר להוסיף "כוח אדם".</p>
+    <p class="small rule-t"><b style="color:var(--ink)">פנייה.</b> לעסקים ברבים: אתם, שלכם. לעובדים ברבים וללא מגדר: מחפשים עבודה.</p>
+    <p class="small rule-t"><b style="color:var(--ink)">שפות.</b> דף העבודה באתר זמין גם בערבית, רוסית, אנגלית, הינדי ותיגרינית. אותו טון, אותה פשטות.</p>
+  </div>
+  <div class="hair"></div><div class="foot"><b>כ.א פרי</b><span>טון וניסוח</span></div>
+</section>
+
+<!-- applications print -->
+<section class="page bone">
+  <div class="head" style="margin-bottom:6mm"><h2>כרטיס ביקור וחתימה</h2></div>
+  <div class="grow" style="display:grid;grid-template-columns:auto auto 1fr;gap:10mm;align-items:center">
+    <div><div class="card-b card-front"><img src="logo-f.jpg" alt=""></div><p class="cap">צד קדמי: הלוגו המלא על כחול המותג</p></div>
+    <div><div class="card-b card-back"><div><h4>כ.א פרי</h4><p>כוח אדם לניקיון, למטבח ולמשק בית<br>בכל אזור המרכז</p></div><div><div class="num"><span class="ltr">050-798-7446</span></div><p><span class="ltr">siteo.co.il/work/ka-pri</span></p></div></div><p class="cap">צד אחורי: נייר, פס כחול וקו זהב</p></div>
+    <div style="display:grid;gap:5mm;align-content:center">
+      <p class="small"><b style="color:var(--ink)">מידות.</b> 90 על 55 מ"מ, נייר מט 350 גרם. הזהב מודפס כצבע רגיל; הטבעת זהב אפשרית רק על הסמל והשם.</p>
+      <p class="small"><b style="color:var(--ink)">שם ותפקיד.</b> אם רוצים כרטיס אישי, השם והתפקיד נכנסים מעל המספר, באותו גודל כמו שורת התיאור.</p>
+    </div>
+  </div>
+  <div style="display:flex;gap:12mm;align-items:center;margin-top:6mm">
+    <div class="sig"><div class="tile"><img src="avatar.jpg" alt=""></div><div><h4>כ.א פרי</h4><hr><p>כוח אדם לניקיון, למטבח ולמשק בית<br><span class="ltr">050-798-7446</span> | <span class="ltr">siteo.co.il/work/ka-pri</span></p></div></div>
+    <p class="small" style="max-width:90mm"><b style="color:var(--ink)">חתימת מייל ומסמכים.</b> הסמל באריח כחול מימין, השם, קו זהב קצר ושתי שורות פרטים. אותו מבנה משמש גם כראש של הצעת מחיר או חשבונית.</p>
+  </div>
+  <div class="hair"></div><div class="foot"><b>כ.א פרי</b><span>יישומים בדפוס</span></div>
+</section>
+
+<!-- applications social -->
+<section class="page navy">
+  <div class="head" style="margin-bottom:7mm"><h2>רשתות ו-WhatsApp</h2></div>
+  <div class="grow" style="display:flex;gap:6mm;align-items:center;justify-content:space-between">
+    <div><div class="post"><div><h4>דרושים<br><span class="gold">שוטפי כלים</span></h4><p>למסעדות בתל אביב וברמת גן. משמרות ערב, תשלום מסודר, גם בלי ניסיון.</p></div><div class="row"><span class="btn btn--gold">שלחו הודעה</span><div class="tile" style="width:14mm;height:14mm;border-radius:50%"><img src="avatar.jpg" alt=""></div></div></div><p class="cap">מודעת דרושים, ריבוע</p></div>
+    <div><div class="post post--photo"><img src="img/s-kitchen.webp" alt=""><div class="in"><h4>חסר לכם עובד<br>למשמרת?</h4><p>עובדי מטבח וניקיון לעסקים בכל המרכז.</p><div class="row" style="margin-top:4mm"><span class="btn btn--gold">צריכים עובדים</span><div class="tile" style="width:13mm;height:13mm;border-radius:50%"><img src="avatar.jpg" alt=""></div></div></div></div><p class="cap">פוסט לעסקים, תמונה עם שכבת כחול</p></div>
+    <div><div class="post story"><div><h4>מחפשים<br>עבודה<br><span class="gold">קרוב לבית?</span></h4><p>ניקיון, מטבח ומשק בית.</p></div><div class="row"><span class="btn btn--gold">להשאיר פרטים</span></div></div><p class="cap">סטורי</p></div>
+    <div><div class="wa"><div class="wa__h"><div class="tile"><img src="avatar.jpg" alt=""></div><div><b>כ.א פרי</b><span>חשבון עסקי</span></div></div><div class="wa__b"><div class="wa__m">שלום דנה, מדברים מכ.א פרי, חברת כוח אדם שמספקת עובדי ניקיון, עובדי מטבח ועוזרות בית באזור המרכז.</div><div class="wa__m">קיבלנו את הפרטים שהשארתם באתר ונשמח לעזור. יש לך כמה דקות לשיחה קצרה? מתי נוח שנתקשר?</div></div></div><p class="cap">תמונת פרופיל: הסמל בלבד בעיגול</p></div>
+  </div>
+  <p class="small" style="margin-top:5mm">בכל פוסט: כותרת אחת גדולה, משפט אחד מתחתיה, כפתור זהב אחד והסמל בפינה. שם השירות או המילה החשובה בזהב, כל השאר בשמנת.</p>
+  <div class="hair"></div><div class="foot"><b>כ.א פרי</b><span>יישומים דיגיטליים</span></div>
+</section>
+
+<!-- website -->
+<section class="page navy">
+  <div class="cols grow" style="grid-template-columns:1fr auto auto;gap:9mm;align-items:center">
+    <div>
+      <h2 style="font-size:30pt">האתר</h2>
+      <p class="lead" style="font-size:11.5pt;max-width:none;margin-bottom:6mm">כל מה שבספר הזה כבר חי באתר, והוא הדוגמה הטובה ביותר לאיך המותג נראה כשהכול עובד יחד.</p>
+      <div class="browser"><div class="browser__bar"><i></i><i></i><i></i></div><img src="bbd0.jpg" alt=""></div>
+    </div>
+    <div class="phone"><img src="bbm1.jpg" alt=""></div>
+    <div class="phone"><img src="bbm2.jpg" alt=""></div>
+  </div>
+  <div class="hair"></div><div class="foot"><b>כ.א פרי</b><span class="ltr">siteo.co.il/work/ka-pri</span></div>
+</section>
+
+<!-- quick sheet -->
+<section class="page navy flat">
+  <div class="head"><h2>הכול בעמוד אחד</h2></div>
+  <div class="qs">
+    <div class="rule-t"><h3>צבעים</h3><div class="dots"><i style="background:#0a1f4c"></i><i style="background:#081634"></i><i style="background:#e0b254"></i><i style="background:#f3efe6"></i></div><p class="small"><span class="ltr">#0A1F4C</span> כחול המותג<br><span class="ltr">#081634</span> כחול לילה<br><span class="ltr">#E0B254</span> זהב<br><span class="ltr">#F3EFE6</span> שמנת</p></div>
+    <div class="rule-t"><h3>פונט</h3><p style="font-size:20pt;font-weight:900;line-height:1.1;color:var(--bone)">Noto Sans Hebrew</p><p class="small" style="margin-top:2mm">900 לכותרות, 800 לכפתורים, 400 לטקסט. מיושר לימין.</p></div>
+    <div class="rule-t"><h3>לוגו</h3><p class="small">תמיד על כחול המותג או בתוך אריח כחול. שטח שמור בגובה אותיות השם. לא פחות מ-40 מ"מ; מתחת לזה, הסמל בלבד.</p></div>
+    <div class="rule-t"><h3>ניסוח</h3><p class="small">קצר, פשוט, בגובה העיניים. אומרים מה יקרה. בלי מספרים ושמות לקוחות שאי אפשר להוכיח.</p></div>
+    <div class="rule-t"><h3>גרפיקה</h3><p class="small">כחול עם פסים דקים ואור מהפינה, קו זהב דק, גרעין עדין, פינות עגולות וכפתורי גלולה.</p></div>
+    <div class="rule-t"><h3>השם</h3><p class="small">כ.א פרי. עם הנקודה, בסדר הזה. החתימה: אנשים טובים. שירות מעולה. תוצאה מושלמת.</p></div>
+  </div>
+  <div class="end">
+    <div><p class="small" style="color:var(--mist)">טלפון ו-WhatsApp</p><div class="num gold"><span class="ltr">050-798-7446</span></div></div>
+    <div class="tile" style="width:30mm;height:30mm;border-radius:50%;background:transparent"><img src="avatar.jpg" alt=""></div>
+  </div>
+  <div class="hair"></div><div class="foot"><b>כ.א פרי</b><span>ספר מותג, נובמבר 2026</span></div>
+</section>
+
+<script>
+(function(){
+  function rgb(h){h=h.replace('#','');return [0,2,4].map(function(i){return parseInt(h.substr(i,2),16)})}
+  function lum(h){var c=rgb(h).map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+  function ratio(a,b){var x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+  function cmyk(h){var c=rgb(h).map(function(v){return v/255}),k=1-Math.max(c[0],c[1],c[2]);if(k>=1)return '0 / 0 / 0 / 100';return [0,1,2].map(function(i){return Math.round((1-c[i]-k)/(1-k)*100)}).concat(Math.round(k*100)).join(' / ')}
+  document.querySelectorAll('.sw__d').forEach(function(d){var h=d.dataset.c,r=rgb(h).join(' / ');
+    d.innerHTML='<b>HEX</b><span class="ltr">'+h.toUpperCase()+'</span><br><b>RGB</b><span class="ltr">'+r+'</span>'+(d.hasAttribute('data-short')?'':'<br><b>CMYK</b><span class="ltr">'+cmyk(h)+'</span>')});
+  document.querySelectorAll('.pair').forEach(function(p){var r=ratio(p.dataset.f,p.dataset.b).toFixed(1),s=p.querySelector('span');
+    if(s.hasAttribute('data-bad'))s.textContent='ניגודיות '+r+' בלבד. לא לטקסט.';
+    else if(s.hasAttribute('data-mid'))s.textContent='ניגודיות '+r+'. רק לכותרות גדולות ולקווים.';
+    else s.textContent='ניגודיות '+r+' ל-1. מתאים לכל גודל טקסט.'});
+})();
+</script>
+</body>
+</html>

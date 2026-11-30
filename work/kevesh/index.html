@@ -862,6 +862,10 @@ nav button.on::before{content:"";position:absolute;top:4px;left:50%;width:52px;h
 .end .sh{width:210px}
 #qfoot .fsh{width:96px;top:-78px}
 @media (prefers-reduced-motion:reduce){.shp *{animation:none!important}}
+.wb[data-jump]{cursor:pointer}
+.wb[data-jump]:active{transform:translateY(4px);box-shadow:0 3px 0 var(--cd),inset 0 2px 0 rgba(255,255,255,.3)}
+.jchip{font-style:normal;display:inline-block;margin-inline-start:8px;background:rgba(0,0,0,.26);border-radius:99px;padding:1px 9px 2px;font-size:11.5px;letter-spacing:0}
+.jchip::after{content:" ›"}
 </style>
 </head>
 <body>
@@ -2297,11 +2301,12 @@ renderPath=function(){
     const pts=u.lessons.map((s,si)=>[170+NX[si%6],66+si*STEP]);
     const seg=i=>`M${pts[i-1][0]} ${pts[i-1][1]} C${pts[i-1][0]} ${pts[i-1][1]+STEP/2} ${pts[i][0]} ${pts[i][1]-STEP/2} ${pts[i][0]} ${pts[i][1]}`;
     let sv='';for(let i=1;i<n;i++){const on=S.done[u.lessons[i-1].id]&&(S.done[u.lessons[i].id]||k+i===ci);sv+=`<path ${on?'class="on"':''} d="${seg(i)}" fill="none"/>`;}
-    h+=`<section class="world" style="--c:${u.c};--cd:${u.cd}"><div class="wb" id="unit${ui}"><div><small>יחידה ${ui+1}</small><b>${u.t}</b><div class="wp"><span><i style="width:${Math.round(dn/n*100)}%"></i></span><em class="num">${dn}/${n}</em></div></div><span class="wsh">${scene(UNIT_SC[ui])}</span></div>${decos(ui,H)}<div class="track" style="height:${H}px"><svg viewBox="0 0 340 ${H}" preserveAspectRatio="none">${sv}</svg>`;
+    const fut=cur&&ui>cur.unit;
+    h+=`<section class="world" style="--c:${u.c};--cd:${u.cd}"><div class="wb" id="unit${ui}" ${fut?`data-jump="${ui}" role="button" tabindex="0"`:''}><div><small>יחידה ${ui+1}${fut?'<em class="jchip">יודע כבר? דלג לכאן</em>':''}</small><b>${u.t}</b><div class="wp"><span><i style="width:${Math.round(dn/n*100)}%"></i></span><em class="num">${dn}/${n}</em></div></div><span class="wsh">${scene(UNIT_SC[ui])}</span></div>${decos(ui,H)}<div class="track" style="height:${H}px"><svg viewBox="0 0 340 ${H}" preserveAspectRatio="none">${sv}</svg>`;
     u.lessons.forEach((s,si)=>{const i=k++,st=S.done[s.id]?'done':i===ci?'cur':'locked',[x,y]=pts[si],left=NX[si%6]>0;
       if(st==='cur') h+=`<span class="pmascot" style="${left?'left:-6px':'left:222px'};top:${si>0?y-214:y+66}px">${scene('hello')}</span>`;
       const ic=s.final?I.crown:s.test?I.star:I[LICON[si%LICON.length]];
-      h+=`<button class="node ${st}${s.test?' test':''}" data-stage="${s.id}" aria-label="${s.t}" style="left:${x}px;top:${y}px" ${st==='cur'?'id="curnode"':''}><span class="in">${ic}</span>${st==='locked'?`<span class="lk">${LOCK}</span>`:''}${st==='cur'?`<span class="tip ${left?'l':''}"><small>${s.test?'מבחן':'מתחילים'}</small>${s.t}</span>`:''}</button>`;});
+      h+=`<button class="node ${st}${s.test?' test':''}" ${fut&&st==='locked'?`data-jump="${ui}"`:''} data-stage="${s.id}" aria-label="${s.t}" style="left:${x}px;top:${y}px" ${st==='cur'?'id="curnode"':''}><span class="in">${ic}</span>${st==='locked'?`<span class="lk">${LOCK}</span>`:''}${st==='cur'?`<span class="tip ${left?'l':''}"><small>${s.test?'מבחן':'מתחילים'}</small>${s.t}</span>`:''}</button>`;});
     h+='</div></section>';});
   h+='<p class="foot">דמו לקהילת כבש הכבשים · נבנה על ידי Siteo</p>';
   $('#v-path').innerHTML=h;watch();
@@ -2317,7 +2322,7 @@ renderPath=function(){
 
 /* ---- quiz ---- */
 function tint(){const q=$('#quiz');let c='#34c15a',cd='#259c46';
-  try{if(Q&&Q.stage){const u=UNITS[Q.stage.unit];c=u.c;cd=u.cd;}else if(Q&&Q.kind==='review'){c='#f59e0b';cd='#b97706';}else if(Q&&Q.kind==='free'){c='#a56bf0';cd='#7f48cc';}else if(Q&&Q.kind==='place'){c='#2aa9f5';cd='#1757a8';}}catch(e){}
+  try{if(Q&&Q.stage){const u=UNITS[Q.stage.unit];c=u.c;cd=u.cd;}else if(Q&&Q.kind==='jump'){const u=UNITS[Q.target];c=u.c;cd=u.cd;}else if(Q&&Q.kind==='review'){c='#f59e0b';cd='#b97706';}else if(Q&&Q.kind==='free'){c='#a56bf0';cd='#7f48cc';}else if(Q&&Q.kind==='place'){c='#2aa9f5';cd='#1757a8';}}catch(e){}
   q.style.setProperty('--u',c);q.style.setProperty('--ud',cd);}
 function say(){const qq=document.querySelector('#qbody>.qq');if(!qq) return;const tag=document.querySelector('#qbody>.qtag');
   const w=document.createElement('div');w.className='qsay';w.innerHTML=`<span class="qsh">${SHP.draw(pick(['point','point','think','cards','magnify','glasses','button','hi']))}</span><div class="qbub"></div>`;
@@ -2351,6 +2356,62 @@ const _end=endQ;endQ=function(){const Qr=Q,kind=Qr.kind,acc=Qr.n?Qr.ok/Qr.n:1;_e
     (function tick(t){const p=Math.min(1,(t-t0)/900),v=Math.round(to*(1-Math.pow(1-p,3)));b.textContent=m[1]+v+m[3];if(p<1) requestAnimationFrame(tick);})(t0);});
 };
 const _fail=failQ;failQ=function(){_fail();tint();};
+
+/* ---- sounds: small synthesized tones, no audio files ---- */
+const SND={on:true,ctx:null};
+try{SND.on=localStorage.getItem('kv-snd')!=='0';}catch(e){}
+function actx(){if(!SND.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C) return null;SND.ctx=new C();}
+  if(SND.ctx.state==='suspended') SND.ctx.resume();return SND.ctx;}
+function tone(f,at,dur,type='sine',vol=.16,f2){const c=SND.ctx,t=c.currentTime+at,o=c.createOscillator(),g=c.createGain();
+  o.type=type;o.frequency.setValueAtTime(f,t);if(f2) o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+dur+.03);}
+const SFX={
+  tap(){tone(520,0,.07,'sine',.1,700);},
+  next(){tone(587,0,.08,'triangle',.13);tone(784,.07,.12,'triangle',.13);},
+  right(){tone(784,0,.13,'triangle',.17);tone(1175,.1,.3,'triangle',.17);tone(1568,.1,.3,'sine',.06);},
+  wrong(){tone(294,0,.16,'triangle',.17,262);tone(208,.15,.3,'triangle',.17,174);},
+  combo(){[784,988,1175,1568].forEach((f,i)=>tone(f,i*.06,.14,'triangle',.13));},
+  done(){[[523,0],[659,.12],[784,.24],[1047,.38]].forEach(([f,t])=>tone(f,t,.22,'triangle',.16));[523,659,784,1047].forEach(f=>tone(f,.56,.7,'sine',.07));},
+  fail(){tone(392,0,.2,'triangle',.15);tone(330,.18,.2,'triangle',.15);tone(247,.36,.5,'triangle',.15,196);}
+};
+function sfx(n){if(!SND.on) return;try{if(actx()) SFX[n]();}catch(e){}}
+window.addEventListener('pointerdown',()=>{if(SND.on) try{actx();}catch(e){}},{passive:true});
+
+/* ---- jumping ahead: a short test on the units you skip ---- */
+function jumpPlan(ui){const cu=FLAT[curIdx()].unit,units=[];for(let u=cu;u<ui;u++) units.push(u);
+  const per=units.length===1?10:units.length===2?6:Math.max(3,Math.round(15/units.length));return {cu,units,per,n:units.length*per};}
+function openJump(ui){ui=+ui;const cur=FLAT[curIdx()];if(!cur||ui<=cur.unit) return;const u=UNITS[ui],pl=jumpPlan(ui),q=$('#quiz');
+  Q=null;q.classList.add('on');q.style.setProperty('--u',u.c);q.style.setProperty('--ud',u.cd);$('#qbar').style.width='0%';$('#qh').innerHTML='';
+  const rng=pl.units.length===1?`יחידה ${pl.cu+1}`:`יחידות ${pl.cu+1} עד ${ui}`;
+  $('#qbody').innerHTML=`<div class="end" style="padding-top:14px"><div class="sh">${SHP.draw('think')}</div><h2>לדלג ליחידה ${ui+1}?</h2>
+    <p style="max-width:31ch">מבחן קפיצה: ${pl.n} שאלות על ${rng}. יש לך 3 לבבות, וכל טעות מורידה אחד.</p>
+    <p class="mute" style="max-width:31ch;font-size:14.5px">עברת? ${pl.units.length===1?'היחידה תסומן כגמורה':'היחידות יסומנו כגמורות'} ותמשיך מ״${u.t}״. לא עברת? שום דבר לא נמחק, ממשיכים מאיפה שהיית.</p></div>`;
+  foot(`<button class="btn" id="jgo" data-j="${ui}">מתחילים את המבחן</button><button class="btn ghost" id="qhome">חזרה למסלול</button>`);}
+function startJump(ui){ui=+ui;const pl=jumpPlan(ui),steps=[];
+  pl.units.forEach(un=>{const pool=FLAT.filter(x=>x.unit===un&&!x.test).flatMap(x=>x.own.concat(x.hard||[]));for(let i=0;i<pl.per;i++) steps.push(gs(pick(pool)));});
+  Q=Object.assign(base(steps),{kind:'jump',target:ui,hearts:3,max:3});step();}
+function jumpEnd(){const ui=Q.target,u=UNITS[ui],first=u.lessons[0];let add=0;
+  FLAT.forEach(s=>{if(s.unit<ui&&!S.done[s.id]){S.done[s.id]='p';add++;}});Q.bonus=add*10;S.xp+=Q.bonus;save();
+  $('#qbar').style.width='100%';
+  $('#qbody').innerHTML=`<div class="end">${confetti()}<h1>דילגת ליחידה ${ui+1}!</h1><div class="sh">${sheep('cheer')}</div>${tiles()}
+    <p class="mute" style="max-width:31ch">היחידות הקודמות מסומנות כגמורות. אפשר לחזור אליהן בכל רגע.</p><p class="mute">הבא בתור: <b style="color:var(--ink)">${first.t}</b></p></div>`;
+  foot(`<button class="btn" data-stage="${first.id}">לשיעור הראשון ביחידה</button><button class="btn ghost" id="qhome">חזרה למסלול</button>`);}
+function jumpFail(){const ui=Q.target;
+  $('#qbody').innerHTML=`<div class="end" style="padding-top:20px"><div class="sh">${SHP.draw('oops')}</div><h2>עוד לא הפעם</h2>
+    <p style="max-width:30ch" class="mute">נגמרו הלבבות במבחן הקפיצה. שום דבר לא נמחק. אפשר לנסות שוב, או להמשיך במסלול הרגיל ולחזק את מה שחסר.</p></div>`;
+  foot(`<button class="btn" data-jump="${ui}">מנסה שוב</button><button class="btn ghost" id="qhome">חזרה למסלול</button>`);}
+const _end2=endQ;endQ=function(){if(Q&&Q.kind==='jump'){jumpEnd();const e=document.querySelector('#qbody .end');if(e){const r=document.createElement('div');r.className='rays';e.prepend(r);}sfx('done');return;}sfx('done');return _end2();};
+const _fail2=failQ;failQ=function(){sfx('fail');if(Q&&Q.kind==='jump') return jumpFail();return _fail2();};
+const _check2=check;check=function(){const q=Q&&Q.cur,i=Q?Q.sel:-1,ok=q&&!q.done&&i>=0,right=ok&&i===q.correct,Qr=Q;_check2();if(ok){sfx(right?(([3,5,8,12].includes(Qr.combo))?'combo':'right'):'wrong');}};
+const _ru=renderUnits;renderUnits=function(){_ru();const b=document.createElement('button');b.className='btn ghost';b.id='sndt';b.textContent='צלילים: '+(SND.on?'פועלים':'כבויים');$('#uslist').prepend(b);};
+window.addEventListener('click',e=>{
+  const s=e.target.closest('#sndt');if(s){SND.on=!SND.on;try{localStorage.setItem('kv-snd',SND.on?'1':'0');}catch(x){}s.textContent='צלילים: '+(SND.on?'פועלים':'כבויים');sfx('next');e.stopPropagation();return;}
+  const g=e.target.closest('#jgo');if(g){sfx('next');e.stopPropagation();return startJump(g.dataset.j);}
+  const j=e.target.closest('[data-jump]');if(j){sfx('tap');e.stopPropagation();return openJump(j.dataset.jump);}
+  const b=e.target.closest('button');if(!b||b.id==='check'||b.disabled) return;
+  sfx(b.matches('#cnext,#qnext,#tgo,.hbtn,#qfoot [data-stage],[data-again],[data-free],[data-review],.node:not(.locked)')?'next':'tap');
+},true);
 renderAll();
 })();
 </script>

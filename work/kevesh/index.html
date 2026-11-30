@@ -866,6 +866,11 @@ nav button.on::before{content:"";position:absolute;top:4px;left:50%;width:52px;h
 .wb[data-jump]:active{transform:translateY(4px);box-shadow:0 3px 0 var(--cd),inset 0 2px 0 rgba(255,255,255,.3)}
 .jchip{font-style:normal;display:inline-block;margin-inline-start:8px;background:rgba(0,0,0,.26);border-radius:99px;padding:1px 9px 2px;font-size:11.5px;letter-spacing:0}
 .jchip::after{content:" ›"}
+
+.lv{grid-template-columns:76px 1fr;border-radius:20px;border-width:2.5px;padding:8px 14px 8px 10px;animation:rise .4s backwards}
+.lv:nth-of-type(2){animation-delay:.08s}.lv:nth-of-type(3){animation-delay:.16s}
+.lv .lvs{display:block;width:76px;margin:-4px 0 -2px}
+#ob .skip{margin-top:2px}
 </style>
 </head>
 <body>
@@ -938,10 +943,12 @@ nav button.on::before{content:"";position:absolute;top:4px;left:50%;width:52px;h
 
 <div class="over" id="ob" role="dialog" aria-label="בחירת רמה">
   <div class="brand"><span class="ring sm"><img id="lg2" alt="" width="84" height="84"></span><div><strong>כבש הכבשים</strong><span>לימוד פוקר · <em class="demo">גרסת דמו</em></span></div></div>
-  <div class="teach"><div class="sh" id="ob-sheep"></div><div class="bubble"><h2>היי, אני הכבש! מאיפה מתחילים?</h2></div></div>
-  <p class="mute">שתי דרכים להתחיל. אפשר לשנות בכל רגע.</p>
-  <button class="lv" data-ob="zero"><span class="d" style="--c:#12824A;--cd:#0B5E35">1</span><span><strong>אני מתחיל מאפס</strong><small>עוד לא שיחקתי, או שאני לא סגור על החוקים. נתחיל מהשיעור הראשון.</small></span></button>
-  <button class="lv" data-ob="test"><span class="d" style="--c:#1F6FD6;--cd:#1757a8">2</span><span><strong>כבר שיחקתי, תבדוק אותי</strong><small>מבחן רמה של 10 שאלות, בערך 3 דקות. לפיו נקבע מאיזו יחידה מתחילים.</small></span></button>
+  <div class="teach"><div class="sh" id="ob-sheep"></div><div class="bubble"><h2>באיזו דרגת כבש אתה?</h2></div></div>
+  <p class="mute">בוחרים דרגה ומתחילים מהמקום שמתאים לך. אפשר לשנות בכל רגע.</p>
+  <button class="lv" data-ob="zero"><span class="lvs" data-p="hi"></span><span><strong>כבש אורגינל</strong><small>מתחיל מאפס, או לא סגור על החוקים. נתחיל מהשיעור הראשון.</small></span></button>
+  <button class="lv" data-ob2="2"><span class="lvs" data-p="glasses"></span><span><strong>כבש מתקדם</strong><small>מכיר את החוקים ואת דירוג הידיים. נתחיל מיחידה 3: עמדות.</small></span></button>
+  <button class="lv" data-ob2="6"><span class="lvs" data-p="sunglasses"></span><span><strong>כבש כריש</strong><small>שולט בעמדות, באאוטים ובפוט אודס. נתחיל מיחידה 7: אחרי הפלופ.</small></span></button>
+  <button class="skip" data-ob="test">לא בטוח? מבחן רמה קצר של 10 שאלות</button>
 </div>
 </div>
 
@@ -2417,12 +2424,14 @@ const _fail2=failQ;failQ=function(){sfx('fail');if(Q&&Q.kind==='jump') return ju
 const _check2=check;check=function(){const q=Q&&Q.cur,i=Q?Q.sel:-1,ok=q&&!q.done&&i>=0,right=ok&&i===q.correct,Qr=Q;_check2();if(ok){sfx(right?(([3,5,8,12].includes(Qr.combo))?'combo':'right'):'wrong');}};
 const _ru=renderUnits;renderUnits=function(){_ru();const b=document.createElement('button');b.className='btn ghost';b.id='sndt';b.textContent='צלילים: '+(SND.on?'פועלים':'כבויים');$('#uslist').prepend(b);};
 window.addEventListener('click',e=>{
+  const o=e.target.closest('[data-ob2]');if(o){sfx('next');e.stopPropagation();setStart(+o.dataset.ob2);$('#ob').classList.remove('on');renderAll();const c=$('#curnode');if(c) c.scrollIntoView({block:'center'});return;}
   const s=e.target.closest('#sndt');if(s){SND.on=!SND.on;try{localStorage.setItem('kv-snd',SND.on?'1':'0');}catch(x){}s.textContent='צלילים: '+(SND.on?'פועלים':'כבויים');sfx('next');e.stopPropagation();return;}
   const g=e.target.closest('#jgo');if(g){sfx('next');e.stopPropagation();return startJump(g.dataset.j);}
   const j=e.target.closest('[data-jump]');if(j){sfx('tap');e.stopPropagation();return openJump(j.dataset.jump);}
   const b=e.target.closest('button');if(!b||b.id==='check'||b.disabled) return;
   sfx(b.matches('#cnext,#qnext,#tgo,.hbtn,#qfoot [data-stage],[data-again],[data-free],[data-review],.node:not(.locked)')?'next':'tap');
 },true);
+document.querySelectorAll('.lvs').forEach(x=>x.innerHTML=SHP.draw(x.dataset.p));
 renderAll();
 })();
 </script>

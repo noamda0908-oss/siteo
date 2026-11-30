@@ -871,6 +871,64 @@ nav button.on::before{content:"";position:absolute;top:4px;left:50%;width:52px;h
 .lv:nth-of-type(2){animation-delay:.08s}.lv:nth-of-type(3){animation-delay:.16s}
 .lv .lvs{display:block;width:76px;margin:-4px 0 -2px}
 #ob .skip{margin-top:2px}
+
+/* ===== cartoon poker table ===== */
+.tb-rail{padding:13px;background:linear-gradient(170deg,#b9783f,#8a5529 55%,#73431f);border:4px solid #3b2414;
+  box-shadow:0 10px 0 #2a190d,0 20px 22px rgba(0,0,0,.4),inset 0 3px 0 rgba(255,255,255,.28),inset 0 -5px 0 rgba(0,0,0,.2)}
+.gtable.tight .tb-rail{padding:10px}
+.tb-felt{background:radial-gradient(ellipse at 50% 40%,#35c173 0%,#22a55c 55%,#1a8a4b 100%);box-shadow:0 0 0 4px #0f4f2b,inset 0 7px 0 rgba(0,0,0,.16)}
+.tb-felt::before{display:none}
+.tb-felt::after{inset:8% 10%;border:3px dashed rgba(255,255,255,.26)}
+.tb-logo,.gtable .tb-logo{opacity:.2;filter:none;mix-blend-mode:luminosity}
+.tb-cards i,.cback{border:2.5px solid #3b2414;box-shadow:0 3px 0 rgba(0,0,0,.3),inset 0 0 0 2px #fff;border-radius:5px;background:var(--logo) center/74% no-repeat,#c8323c}
+.tb-stack i{border:1.5px solid #3b2414;height:7px;width:17px}
+.dbtn{width:27px;height:27px;margin:-13px 0 0 -13px;background:#fff;border:3px solid #3b2414;box-shadow:0 3px 0 rgba(0,0,0,.35);color:#3b2414;font-weight:800}
+.seat.sv2{width:58px;height:60px;margin:-30px 0 0 -29px;background:none!important;border:0!important;box-shadow:none!important;display:block;border-radius:0;font-size:0}
+.seat.sv2 .sv{display:block;width:62px;margin:0 -2px;transition:transform .2s}
+.seat.sv2 .shh{filter:drop-shadow(0 3px 0 rgba(0,0,0,.3))}
+.seat.sv2 b{position:absolute;left:50%;bottom:-3px;transform:translateX(-50%);font-family:var(--display);font-weight:800;font-size:11px;line-height:1;direction:ltr;white-space:nowrap;
+  background:#1c1f24;color:#fff;border:2.5px solid var(--sc);border-radius:9px;padding:2px 7px 3px;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.seat.sv2.me b{background:#ffc93c;color:#3d2a00;border-color:#3b2414}
+.seat.sv2.me .sv{animation:nbob 1.6s ease-in-out infinite}
+.seat.sv2.vil b{background:#c8323c;border-color:#3b2414}
+.seat.sv2.vil .sv{animation:s-sway2 1.2s ease-in-out infinite alternate;transform-origin:50% 90%}
+.seat.sv2.fold{opacity:1}
+.seat.sv2.fold .sv{filter:grayscale(1) brightness(.62)}
+.seat.sv2.fold b{background:#2a2e34;border-color:#4a4f57;color:#9aa0a8}
+.seat.sv2.hit .sv{transform:scale(1.15)}
+.seat.sv2.hit b{background:#34c15a;border-color:#3b2414}
+.seat.sv2::after{margin-top:5px!important;font-family:var(--display);font-weight:800!important;border:2px solid #3b2414}
+.seat.sv2.vil::after{background:#fff!important;color:#c8323c!important}
+.seat.sv2.me::after{background:#fff!important;color:#3d2a00!important}
+.gtable.tight .seat.sv2{width:48px;height:50px;margin:-25px 0 0 -24px}
+.gtable.tight .seat.sv2 .sv{width:50px;margin:0 -1px}
+.gtable.tight .seat.sv2 b{font-size:9.5px;padding:1px 5px 2px}
+.g-pot{background:#fff;color:#3b2414;border:3px solid #3b2414;box-shadow:0 3px 0 rgba(0,0,0,.3);font-family:var(--display);font-weight:800;padding:3px 13px 4px;display:flex;align-items:center;gap:5px}
+.g-pot:not(.bet)::before{content:"";width:15px;height:15px;border-radius:50%;background:#e8323c;border:3px dashed #fff;box-shadow:0 0 0 2px #e8323c;flex:none}
+.g-pot b{color:#c8323c}
+.g-pot.bet{background:#ff5b66;color:#fff;border-color:#3b2414}.g-pot.bet b{color:#fff}
+.g-board .pc.sm,.g-hero .pc,.feltbox .pc{border:2.5px solid #3b2414;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.g-board .cards .pc{animation:deal .4s cubic-bezier(.2,.9,.3,1.2) backwards}
+.g-board .cards .pc:nth-child(2){animation-delay:.07s}.g-board .cards .pc:nth-child(3){animation-delay:.14s}.g-board .cards .pc:nth-child(4){animation-delay:.21s}.g-board .cards .pc:nth-child(5){animation-delay:.28s}
+.g-hero .pc{animation:hdeal .45s .25s cubic-bezier(.2,1.2,.4,1) backwards}
+@keyframes hdeal{from{opacity:0;translate:0 40px}}
+.gpill{background:var(--card);border:2.5px solid var(--line);box-shadow:0 3px 0 #111315;border-radius:13px;padding:6px 10px}
+.gpill:active{transform:translateY(3px);box-shadow:none}
+.gscore{color:#ffc93c}
+.feltbox{background:radial-gradient(ellipse at 50% 30%,#35c173,#1a8a4b);box-shadow:inset 0 0 0 4px #0f4f2b,0 0 0 4px #8a5529,0 0 0 7px #3b2414,0 12px 0 #2a190d;border-radius:20px;margin:7px 7px 12px;width:calc(100% - 14px)}
+#gacts .opt{color:#fff;border-color:#3b2414;text-shadow:0 1px 0 rgba(0,0,0,.2);font-size:19px}
+#gacts .opt[data-gact=fold]{background:#ff5b66;box-shadow:0 5px 0 #c8323c}
+#gacts .opt[data-gact=check]{background:#2aa9f5;box-shadow:0 5px 0 #1757a8}
+#gacts .opt[data-gact=call]{background:#34c15a;box-shadow:0 5px 0 #259c46}
+#gacts .opt[data-gact=bet],#gacts .opt[data-gact=raise]{background:#ff9a2e;box-shadow:0 5px 0 #d97a14}
+#gacts .opt:active{transform:translateY(4px);box-shadow:none}
+#gacts .opt[disabled]:not(.right):not(.wrong):not(.sel){filter:saturate(.25) brightness(.6)}
+#gacts .opt.right{outline:4px solid #fff;outline-offset:-1px}
+#gacts .opt.wrong{filter:saturate(.5) brightness(.75);outline:4px solid #3b2414;outline-offset:-1px}
+.seat.sv2.fold::after{display:none}
+.gtable.tight .seat.sv2::after{display:none}
+.gtable.tight .g-pot{border-width:2px;padding:1px 8px 2px;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.gtable.tight .g-pot::before{display:none}
 </style>
 </head>
 <body>
@@ -1029,24 +1087,26 @@ const mouth=p=>({
 })[p.x];
 const arm=(sx,sy,cfg,prop,cls)=>`<g transform="translate(${sx} ${sy})"><g class="arm ${cls}" style="--a:${cfg[0]}deg;--d:${cfg[1]}deg;--t:${cfg[2]}s"><path d="M0 0v24" stroke="${O}" stroke-width="17" stroke-linecap="round"/><path d="M0 0v24" stroke="${SK}" stroke-width="10" stroke-linecap="round"/>${prop?P[prop]:''}<circle cx="0" cy="29" r="8.500" fill="${HF}" stroke="${O}" stroke-width="3.400"/></g></g>`;
 const leg=(x,c)=>`<g transform="translate(${x} 160)"><g class="leg ${c}"><rect x="-8" y="0" width="16" height="24" rx="6" fill="${SK}" stroke="${O}" stroke-width="3.400"/><rect x="-10" y="17" width="20" height="13" rx="5.500" fill="${HF}" stroke="${O}" stroke-width="3.400"/></g></g>`;
-function draw(name){const p=POSES[name]||POSES.hi,hd=p.hd||[0,0,3];
-  return `<svg class="shp a-${p.all||'bob'}${p.legs?' kick':''}${p.ears?' droop':''}" viewBox="0 0 180 200" aria-hidden="true" direction="ltr">
-<ellipse class="shd" cx="90" cy="192" rx="40" ry="6.500" fill="rgba(0,0,0,.3)"/>
-<g class="all">${leg(73,'l')}${leg(107,'r')}
-<g class="bd">${cloud([[134,146,9]])}${cloud([[90,134,30],[66,124,16],[114,124,16],[62,144,16],[118,144,16],[76,158,15],[104,158,15],[90,160,14],[78,114,13],[102,114,13]])}${curl(74,140)}${curl(104,148,6)}${curl(90,128,5)}</g>
-<g class="head" style="--h1:${hd[0]}deg;--h2:${hd[1]}deg;--ht:${hd[2]}s">
+const headG=(p,vc)=>{const hd=p.hd||[0,0,3];return `<g class="head" style="--h1:${hd[0]}deg;--h2:${hd[1]}deg;--ht:${hd[2]}s">
 <g class="ear l"><ellipse cx="46" cy="76" rx="17" ry="9.500" transform="rotate(-18 46 76)" fill="${SK}" stroke="${O}" stroke-width="3.400"/><ellipse cx="45" cy="77" rx="10" ry="4.600" transform="rotate(-18 45 77)" fill="#ffb3a7"/></g>
 <g class="ear r"><ellipse cx="134" cy="76" rx="17" ry="9.500" transform="rotate(18 134 76)" fill="${SK}" stroke="${O}" stroke-width="3.400"/><ellipse cx="135" cy="77" rx="10" ry="4.600" transform="rotate(18 135 77)" fill="#ffb3a7"/></g>
 ${cloud([[62,60,13],[118,60,13],[58,78,10],[122,78,10]])}
 <ellipse cx="90" cy="78" rx="34" ry="30" fill="${SK}" stroke="${O}" stroke-width="3.400"/>
 ${cloud([[90,42,18],[71,47,15],[109,47,15],[58,58,11],[122,58,11]])}${curl(78,42)}${curl(102,44,4.500)}
-<path d="M53 62q37-26 74 0q5 9-5 9q-32-17-64 0q-10 0-5-9z" fill="${G}" stroke="${O}" stroke-width="3.400" stroke-linejoin="round"/><path d="M60 68q30-15 60 0" fill="none" stroke="${GD}" stroke-width="3" stroke-linecap="round"/>
-<rect x="81" y="43" width="18" height="15" rx="3.500" fill="#fff" stroke="${O}" stroke-width="2.400"/><text x="90" y="55.500" font-size="13" font-weight="800" text-anchor="middle" fill="${G}" font-family="Arial">A</text>
+<path d="M53 62q37-26 74 0q5 9-5 9q-32-17-64 0q-10 0-5-9z" fill="${vc}" stroke="${O}" stroke-width="3.400" stroke-linejoin="round"/><path d="M60 68q30-15 60 0" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="3" stroke-linecap="round"/>
+<rect x="81" y="43" width="18" height="15" rx="3.500" fill="#fff" stroke="${O}" stroke-width="2.400"/><text x="90" y="55.500" font-size="13" font-weight="800" text-anchor="middle" fill="${vc}" font-family="Arial">A</text>
 <circle cx="64" cy="90" r="6.500" fill="#ff9d8f" opacity="${p.x==='angry'?.95:.6}"/><circle cx="116" cy="90" r="6.500" fill="#ff9d8f" opacity="${p.x==='angry'?.95:.6}"/>
 ${brows(p)}${eye(75,p)}${eye(105,p)}<path d="M86.500 86.500h7l-3.500 4z" fill="#c98a78" stroke="${O}" stroke-width="1.400" stroke-linejoin="round"/>${mouth(p)}${p.top?TOP[p.top]:''}
-</g>
+</g>`;};
+function head(vc,x,dim){const p={x:x||'smile',hd:[0,0,3]};return `<svg class="shp shh${dim?' off':''}" viewBox="26 18 128 96" aria-hidden="true" direction="ltr">${headG(p,vc||G)}</svg>`;}
+function draw(name){const p=POSES[name]||POSES.hi;
+  return `<svg class="shp a-${p.all||'bob'}${p.legs?' kick':''}${p.ears?' droop':''}" viewBox="0 0 180 200" aria-hidden="true" direction="ltr">
+<ellipse class="shd" cx="90" cy="192" rx="40" ry="6.500" fill="rgba(0,0,0,.3)"/>
+<g class="all">${leg(73,'l')}${leg(107,'r')}
+<g class="bd">${cloud([[134,146,9]])}${cloud([[90,134,30],[66,124,16],[114,124,16],[62,144,16],[118,144,16],[76,158,15],[104,158,15],[90,160,14],[78,114,13],[102,114,13]])}${curl(74,140)}${curl(104,148,6)}${curl(90,128,5)}</g>
+${headG(p,G)}
 ${arm(63,124,p.al,p.pl,'l')}${arm(117,124,p.ar,p.pr,'r')}</g>${p.fx?FX[p.fx]:''}</svg>`;}
-return {draw,POSES};
+return {draw,head,POSES};
 })();
 function sheep(mood='hi'){return SHP.draw(mood==='cheer'?pick(['cheer','dance','trophy']):mood==='sad'?'sad':SHP.POSES[mood]?mood:'hi');}
 function scene(k){return `<span class="sh2">${SHP.draw(SHP.POSES[k]?k:'hi')}</span>`;}
@@ -2363,6 +2423,15 @@ const _end=endQ;endQ=function(){const Qr=Q,kind=Qr.kind,acc=Qr.n?Qr.ok/Qr.n:1;_e
     (function tick(t){const p=Math.min(1,(t-t0)/900),v=Math.round(to*(1-Math.pow(1-p,3)));b.textContent=m[1]+v+m[3];if(p<1) requestAnimationFrame(tick);})(t0);});
 };
 const _fail=failQ;failQ=function(){_fail();tint();};
+
+/* ---- table: every seat is a sheep with its own visor colour ---- */
+const SEATC={UTG:'#ff5b66','UTG+1':'#ff8a3d',MP:'#a56bf0',LJ:'#a56bf0',HJ:'#f2b020',CO:'#2aa9f5',BTN:'#19b8a6',SB:'#d946a8',BB:'#6366f1',EP:'#ff5b66'};
+function seatHTML(cls,label){const me=/\bme\b/.test(cls),vil=/\bvil\b/.test(cls),fold=/\bfold\b/.test(cls);
+  return `<span class="sv">${SHP.head(me?'#1fa64f':SEATC[label]||'#8a93a0',me?'joy':fold?'happy':vil?'smirk':'smile',fold)}</span>${label?`<b>${label}</b>`:''}`;}
+const seatify=h=>h.replace(/<div class="seat ([^"]*)" style="([^"]*)">([^<]*)<\/div>/g,(m,c,st,l)=>`<div class="seat sv2 ${c}" style="${st};--sc:${/\bme\b/.test(c)?'#ffc93c':SEATC[l]||'#8a93a0'}">${seatHTML(c,l)}</div>`);
+const _tH=tableH;tableH=function(o){return seatify(_tH(o));};
+const _rs=renderSpot;renderSpot=function(){_rs();const el=$('#gspot');if(!el) return;
+  el.querySelectorAll('.seat:not(.sv2)').forEach(s=>{const l=s.textContent,c=s.className;s.classList.add('sv2');s.style.setProperty('--sc',s.classList.contains('me')?'#ffc93c':SEATC[l]||'#8a93a0');s.innerHTML=seatHTML(c,l);});};
 
 /* ---- sounds: small synthesized tones, no audio files ---- */
 const SND={on:true,ctx:null};

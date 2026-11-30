@@ -929,6 +929,21 @@ nav button.on::before{content:"";position:absolute;top:4px;left:50%;width:52px;h
 .gtable.tight .seat.sv2::after{display:none}
 .gtable.tight .g-pot{border-width:2px;padding:1px 8px 2px;box-shadow:0 2px 0 rgba(0,0,0,.3)}
 .gtable.tight .g-pot::before{display:none}
+
+/* deeper teaching */
+.deep{display:flex;flex-direction:column;gap:10px}
+.dp{position:relative;border-radius:18px;padding:11px 14px 12px;font-size:15.5px;line-height:1.5;border:2.5px solid var(--k);background:var(--kb);box-shadow:0 4px 0 var(--ks);animation:rise .4s .3s backwards}
+.dp:nth-child(2){animation-delay:.4s}.dp:nth-child(3){animation-delay:.5s}
+.dp b{display:flex;align-items:center;gap:6px;font-family:var(--display);font-weight:800;font-size:13px;color:var(--k);margin-bottom:3px}
+.dp b::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--k)}
+.dp.w{--k:#38bdf8;--kb:#0f2533;--ks:#0a1924}
+.dp.e{--k:#4ade80;--kb:#11281b;--ks:#0b1b12}
+.dp.m{--k:#ff7b84;--kb:#33161a;--ks:#220e11}
+/* no sideways dragging anywhere */
+html,body{overflow:hidden;overscroll-behavior:none;max-width:100%}
+#app{overflow:hidden}
+main,#qbody,.over,#uslist,#gres{overflow-x:hidden;overscroll-behavior-x:none;touch-action:pan-y}
+.world{overflow:hidden;padding-top:44px;margin-top:-44px}
 </style>
 </head>
 <body>
@@ -1110,6 +1125,156 @@ return {draw,head,POSES};
 })();
 function sheep(mood='hi'){return SHP.draw(mood==='cheer'?pick(['cheer','dance','trophy']):mood==='sad'?'sad':SHP.POSES[mood]?mood:'hi');}
 function scene(k){return `<span class="sh2">${SHP.draw(SHP.POSES[k]?k:'hi')}</span>`;}
+/* ===== deeper teaching for every lesson card: w = why / how it really works, e = at the table, m = common mistake ===== */
+const DEEP={
+a1:[
+ {w:'שני הקלפים האלה הם ההבדל היחיד בינך לבין שאר השחקנים, כי את קלפי השולחן כולם חולקים.',m:'להראות את הקלפים או להגיב עליהם בקול. כל רמז עוזר ליריבים.'},
+ {w:'מכיוון שהשולחן משותף, יד חזקה שנמצאת כולה על הלוח חזקה לכולם. מה שמכריע הוא מה שהקלפים שביד מוסיפים.',e:'על הלוח יש זוג אסים? לכולם יש זוג אסים. השאלה היא מי מחזיק אס שלישי או קלף נלווה גבוה יותר.'},
+ {w:'יש ארבעה סיבובי הימורים: לפני הפלופ, ואחרי כל אחד משלושת השלבים. ככל שמתקדמים הקופה גדלה, והטעויות נעשות יקרות יותר.',m:'לשלם שוב ושוב "רק כדי לראות עוד קלף". קולים קטנים מצטברים לקופה גדולה שקשה לעזוב.'},
+ {w:'אפשר להשתמש בשני קלפי היד, באחד מהם, או באף אחד. אם חמשת קלפי השולחן הם היד הכי טובה שלך, אתה "משחק את הלוח", וכך גם כל השאר.',e:'ביד 7-2 ועל השולחן A-K-Q-J-10: יש לך סטרייט עד אס, אבל גם לכל שחקן אחר. הקופה מתחלקת.'}],
+a2:[
+ {w:'פולד לא עולה כסף. מה שכבר שמת בקופה כבר לא שלך, ולכן הוא לא סיבה להמשיך. שואלים רק: מכאן והלאה, הקול משתלם?',m:'"כבר שמתי הרבה, אז אמשיך". זו הטעות שעולה הכי הרבה כסף למתחילים.'},
+ {w:'צ׳ק הוא לא ויתור. אתה עדיין ביד, ואם מישהו מהמר אחריך תבחר שוב: פולד, קול או רייז.',e:'עשית צ׳ק והיריב הימר? מותר לך להעלות. לזה קוראים צ׳ק-רייז, וזה מהלך שמראה הרבה כוח.'},
+ {w:'קול רק משווה. רייז נותן שתי דרכים לנצח: שכולם יזרקו עכשיו, או שבסוף תהיה לך היד הטובה. לכן שחקנים טובים מעלים הרבה ומשלמים מעט.',m:'לשלם קול אחרי קול "כדי לראות מה יקרה". שחקן שרק משלם מפסיד לאורך זמן.'},
+ {w:'בלי בליינדים אפשר היה לחכות לזוג אסים ולזרוק את כל השאר. הבליינדים מכריחים לשחק, כי כל סיבוב שאתה רק מחכה עולה לך בליינד וחצי.',e:'בשולחן של 6 שחקנים, 100 ידיים של פולד בלבד עולות בערך 25 בליינדים גדולים.'}],
+b1:[
+ {w:'ברוב הידיים לאף אחד אין הרבה. המון קופות נגמרות כשהיד המנצחת היא זוג אחד, או אפילו רק קלף גבוה.'},
+ {w:'לא כל הזוגות שווים. זוג אסים וזוג שתיים הם אותו סוג יד, אבל הגבוה מנצח. רוב הקופות בפוקר מוכרעות בין זוג לזוג.',m:'להתייחס לכל זוג כיד חזקה. זוג נמוך מפסיד לכל זוג שמעליו.'},
+ {w:'בין שתי ידיים של שני זוגות משווים קודם את הזוג הגבוה, אחר כך את הנמוך, ובסוף את הקלף החמישי.',e:'K-K-4-4 מנצח את Q-Q-J-J, כי זוג המלכים גבוה מזוג המלכות. הזוג השני כבר לא משנה.'}],
+b2:[
+ {w:'יש שתי דרכים לשלישייה. זוג ביד ועוד קלף אחד בשולחן נקרא סט, והוא מוסתר היטב. קלף אחד ביד וזוג בשולחן נקרא טריפס, וכולם רואים שזה אפשרי.',e:'סט שווה יותר בפועל: היריב לא חושד בו, ואף אחד אחר לא מחזיק את אותה שלישייה עם קלף נלווה טוב יותר.'},
+ {w:'ברצף קובע הקלף העליון. 9 עד 5 מפסיד ל-10 עד 6.',m:'לחשוב ש-K-A-2-3-4 הוא רצף. רצף לא "מסתובב" דרך האס.'},
+ {w:'5-4-3-2-A הוא הרצף הכי נמוך, כי האס משמש בו כ-1. A-K-Q-J-10 הוא הכי גבוה.'}],
+b3:[
+ {w:'בין שני פלאשים מנצח מי שמחזיק את הקלף הגבוה ביותר בצורה. לכן פלאש עם האס הוא הטוב ביותר האפשרי.',m:'להתלהב מפלאש נמוך כשעל השולחן ארבעה קלפים מאותה צורה. כל מי שמחזיק קלף גבוה יותר מהצורה הזאת מנצח אותך.'},
+ {w:'משווים קודם את השלישייה ואחר כך את הזוג. Q-Q-Q-6-6 מנצח את J-J-J-A-A.',e:'פול האוס אפשרי רק כשיש זוג על השולחן. אין זוג בלוח? אף אחד לא יכול להחזיק פול האוס או רביעייה.'}],
+b4:[
+ {w:'רביעייה נדירה מאוד: בערך פעם ב-600 ידיים שרואים בהן את כל שבעת הקלפים. כשיש לך אותה, המטרה היחידה היא שהיריב ישים כמה שיותר כסף.'},
+ {w:'סטרייט פלאש נדיר עוד יותר: בערך פעם ב-3,500 ידיים.'},
+ {w:'הסדר נקבע לפי נדירות: ככל שיד קשה יותר לקבל, היא חזקה יותר. פלאש נדיר יותר מסטרייט, ולכן מנצח אותו.',m:'לבלבל בין סטרייט לפלאש. זוכרים: צבע מנצח רצף.'}],
+b5:[
+ {w:'סוג היד תמיד קודם. זוג שתיים מנצח אס-מלך בלי זוג, ושני זוגות נמוכים מנצחים זוג אסים.'},
+ {w:'קלפים שלא שייכים לצירוף נכנסים לחשבון רק כשהצירוף עצמו זהה אצל שניכם.'},
+ {w:'הקיקר מכריע המון קופות. לכן A-K שווה הרבה יותר מ-A-7: כששניכם פוגעים באס, מי שמחזיק את הקיקר הגבוה לוקח הכול.',m:'לשחק אס עם קלף נמוך ולשלם עד הסוף כשפוגעים באס. כשיד כזאת פוגעת, היא לעתים קרובות במקום השני.'},
+ {w:'רק חמישה קלפים נספרים. הקלף השישי והשביעי אף פעם לא שוברים שוויון.',e:'לשניכם A-K ועל השולחן A-K-9-9-2: לשניכם שני זוגות, אסים ומלכים, עם 9. מתחלקים.'}],
+b6:[
+ {w:'ככל שיותר מהיד שלך מגיע מהקלפים שביד ופחות מהשולחן, היא חזקה יותר וגם מוסתרת יותר.'},
+ {w:'לפני שמתלהבים שואלים: מה היד הכי טובה שאפשרית על הלוח הזה, וכמה ידיים מנצחות אותי?',e:'על לוח 9-8-7 יש לך זוג אסים ביד. זה נראה חזק, אבל כל 10-6, 6-5 ו-J-10 כבר סטרייט, וכל סט מנצח. יד כזאת משחקים בזהירות.',m:'להסתכל רק על היד שלך. שחקן מתחיל שואל "מה יש לי". שחקן טוב שואל "מה יכול להיות לו".'}],
+c1:[
+ {w:'כל סיבוב הימורים הוא רצף של החלטות. מי שמחליט מאוחר רואה יותר החלטות של אחרים לפני שהוא משקיע כסף.'},
+ {w:'בעמדה מרוויחים שלושה דברים: רואים מה היריב עשה לפני שמחליטים, שולטים בגודל הקופה (צ׳ק אחרי צ׳ק שלו סוגר את הסיבוב בחינם), ומבלפים בזול כשהוא מראה חולשה.',e:'יש לך זוג בינוני. מחוץ לעמדה אתה מנחש אם להמר או לעשות צ׳ק. בעמדה, אם הוא עשה צ׳ק, אתה בוחר: להמר בביטחון או לקחת קלף חינם.'},
+ {w:'גם כשיש דילר קבוע שמחלק, הכפתור מסמן מי "כאילו" מחלק. הוא קובע מי שם בליינדים ומי מדבר ראשון.'},
+ {w:'מכיוון שהכפתור מסתובב, כל שחקן עובר בכל העמדות באותה תדירות. היתרון הולך למי שמנצל את העמדות הטובות ומצמצם נזק ברעות.'}],
+c2:[
+ {w:'הבליינדים משלמים על הזכות לדבר אחרונים לפני הפלופ. מהפלופ והלאה הם אלה שמדברים ראשונים.'},
+ {w:'לפני הפלופ הבליינד הגדול מדבר אחרון, וזה היתרון היחיד שלו. אחרי הפלופ היתרון הזה נעלם.'},
+ {w:'שלושה מתוך ארבעת סיבובי ההימורים הם אחרי הפלופ, והקופות שם גדולות יותר. לכן הסדר שאחרי הפלופ חשוב הרבה יותר מזה שלפניו.'},
+ {w:'עמדה היא תמיד יחסית ליריב שנשאר ביד. הכפתור תמיד בעמדה. הבליינדים כמעט תמיד מחוץ לעמדה.',e:'פתחת מ-CO והכפתור שילם: אתה מחוץ לעמדה. פתחת מ-CO ורק הבליינד הגדול שילם: אתה בעמדה.',m:'לשלם רייז מהבליינדים עם ידיים בינוניות "כי כבר שמתי כסף", ואז לשחק קופה גדולה מחוץ לעמדה.'}],
+c3:[
+ {},
+ {w:'UTG הם ראשי התיבות של Under The Gun, "מתחת לאקדח": אתה חייב להחליט ראשון, לפני כולם.'},
+ {w:'בשולחן של 9 שחקנים יש עוד מושבים באמצע (UTG+1, MP, LJ). העיקרון זהה: ככל שאתה רחוק יותר מהכפתור, אתה מוקדם יותר.'},
+ {e:'הרגל טוב: בכל יד, עוד לפני שמסתכלים בקלפים, מוצאים את הכפתור ויודעים באיזו עמדה יושבים.'}],
+c4:[
+ {w:'הבעיה ב-UTG כפולה: הרבה שחקנים אחריך שיכולים להחזיק יד חזקה, ואם אחד מהם ישלם, סביר שתשחק את היד מחוץ לעמדה.'},
+ {w:'מאחור יש פחות שחקנים שיכולים להתעורר עם יד חזקה, ואחרי הפלופ תדבר אחרון. שני היתרונות האלה הופכים ידיים בינוניות לרווחיות.'},
+ {w:'גם השחקנים הטובים בעולם מפסידים כסף בבליינדים. המטרה שם היא להפסיד כמה שפחות, לא להרוויח.',m:'להגן על הבליינד עם כל יד כי "זה הכסף שלי". ברגע ששמת את הבליינד, הוא שייך לקופה.'},
+ {w:'KTo מ-UTG: אם מישהו משלם או מעלה אחריך, לעתים קרובות יש לו KQ, KJ, AK או AT, ידיים שמנצחות אותך גם כשאתה פוגע. מהכפתור נשארו רק שני שחקנים, ורוב הפעמים פשוט תיקח את הבליינדים.'}],
+d1:[
+ {w:'זוג כלשהו ביד מקבלים בערך פעם ב-17 ידיים. זוג אסים דווקא: פעם ב-221.'},
+ {w:'סוטד מוסיף בערך 3% לסיכוי לנצח. זה נשמע מעט, אבל זה מה שמפריד בין יד רווחית להפסדית כשהיד על הגבול.',m:'לשחק כל שני קלפים רק כי הם מאותה צורה. פלאש בפלופ מגיע בפחות מ-1% מהפעמים, ודרו לפלאש בערך ב-11%.'},
+ {w:'יד טובה היא יד שכשהיא פוגעת, היא פוגעת חזק: זוג עליון עם קיקר טוב, או דרו ליד הכי טובה. יד חלשה פוגעת "במקום השני", וזה עולה כסף.',e:'AKo מול A7o על לוח עם אס: לשניכם זוג אסים, אבל ל-A7 נשארו רק 3 קלפים שיצילו אותו. הוא ישלם שלושה הימורים ויפסיד.'}],
+d2:[
+ {w:'זה המצב הכי נפוץ לפני הפלופ, ולכן הכי חשוב לשחק אותו נכון באופן אוטומטי.'},
+ {w:'רייז עושה שלושה דברים: יכול לזכות בבליינדים מיד, מצמצם את מספר היריבים (יד חזקה שווה יותר מול יריב אחד), ונותן לך יוזמה, כי בפלופ יצפו ממך להמשיך להמר.',m:'לימפ עם יד חלשה "כדי לראות פלופ בזול". בסוף אתה משחק מול כמה שחקנים, בלי יוזמה, עם יד שלא יודעת מה היא רוצה.'},
+ {w:'במשחק ביתי ובקזינו נהוג לפתוח גדול יותר, פי 3 ואף יותר, כי משלמים שם בקלות. אם כבר נכנסו שחקנים בלימפ, מוסיפים בערך בליינד גדול אחד על כל אחד מהם.',e:'בליינדים 1/2, שני שחקנים עשו לימפ, ולך AQ: מעלים ל-10 בערך.'},
+ {w:'רוב הכסף בפוקר לא מגיע ממהלכים מבריקים, אלא מכך שאתה נכנס לקופות עם ידיים טובות יותר משל היריבים. פולד לפני הפלופ הוא ההחלטה הרווחית שתעשה עשרות פעמים בערב.'}],
+d3:[
+ {},
+ {w:'מ-UTG משחקים ידיים שמחזיקות מעמד גם מול רייז נוסף וגם מחוץ לעמדה: זוגות, אסים חזקים וקלפי תמונה סוטד.'},
+ {},
+ {w:'הבעיה נקראת שליטה: A7o מול AK או AQ מנצח רק בערך ברבע מהפעמים. ומי משלם או מעלה אחרי רייז מעמדה מוקדמת? בדיוק ידיים כאלה.',m:'לחשוב "יש לי אס, זו יד טובה". אס עם קיקר חלש הוא מהידיים שמפסידות הכי הרבה כסף למתחילים.'}],
+d4:[
+ {},
+ {w:'מהכפתור מספיק ששני הבליינדים יזרקו. אם כל אחד מהם זורק ב-60% מהפעמים, שניהם זורקים ב-36%, ואתה לוקח בליינד וחצי בלי לראות פלופ.'},
+ {e:'גם כשמשלמים לך, אתה משחק את כל היד בעמדה ועם יוזמה. לכן יד כמו 76s או K5s רווחית מהכפתור והפסדית מ-UTG.',m:'להפוך את הסדר: לשחק רחב מעמדה מוקדמת כי "היד נראית טוב", ולזרוק ידיים סבירות מהכפתור.'}],
+d5:[
+ {w:'מהבליינד הקטן כבר שמת חצי בליינד ויש רק יריב אחד. מצד שני, אם הוא משלם, תשחק את כל היד מחוץ לעמדה.'},
+ {w:'רייז על רייז נקרא 3-בט. מעלים בו לבערך פי 3 מהרייז כשאתה בעמדה, וקצת יותר (פי 3.5 עד 4) כשאתה מחוץ לעמדה.',e:'קול עם זוג קטן או בינוני הוא הימור על סט, שמגיע בפלופ בערך פעם ב-8. זה משתלם רק כשלשניכם ערימות עמוקות, כלל אצבע: לפחות פי 15 מגודל הרייז.',m:'לשלם רייז עם ידיים כמו KJo או ATo. מול הידיים שמעלים איתן, הן לעתים קרובות נשלטות.'},
+ {w:'חושבים על טווח ולא על יד אחת. לא שואלים "מה יש לו", אלא "אילו ידיים הוא פותח מהעמדה הזאת".',e:'AJo מול רייז מ-UTG: פולד, כי בטווח שלו יש הרבה AQ, AK וזוגות גבוהים. אותה יד מול רייז מהכפתור: יד טובה.'}],
+e1:[
+ {w:'דרו הוא יד עם פוטנציאל. השאלה היא תמיד כמה עולה לנסות להשלים אותו, מול כמה תרוויח כשתצליח.'},
+ {w:'לא כל האאוטים שווים. דרו לפלאש עם האס משלים ליד הכי טובה: השלמת, ניצחת. דרו לפלאש נמוך יכול להשלים ועדיין להפסיד לפלאש גבוה יותר.'},
+ {m:'לספור אאוטים "מלוכלכים". אם על השולחן שני קלפים מאותה צורה, חלק מהקלפים שמשלימים לך רצף משלימים ליריב פלאש.'},
+ {w:'4 אאוטים הם בערך 8.5% לקלף. כמעט אף פעם לא משתלם לשלם הימור רגיל רק בשביל גאטשוט.',e:'גאטשוט שווה יותר כשיש איתו עוד משהו: שני קלפים גבוהים מהלוח, או דרו נוסף.'}],
+e2:[
+ {},
+ {},
+ {w:'כאן רואים כמה סט חזק: גם כשמישהו כבר השלים סטרייט או פלאש, יש לך 7 אאוטים בפלופ ו-10 בטרן לפול האוס או רביעייה.'},
+ {m:'להניח שכל ששת האאוטים טובים. אם ליריב שני זוגות או סט, פגיעה באס או במלך לא תעזור. מול יריב שמראה כוח, סופרים פחות.'}],
+e3:[
+ {},
+ {},
+ {w:'שני מספרים ששווה לדעת בעל פה: דרו לפלאש משלים בערך פעם ב-5 בקלף הבא, ובערך פעם ב-3 עד הריבר.'},
+ {w:'חישוב מדויק יותר כשיש הרבה אאוטים על הפלופ: כפול 3 ועוד 9. 15 אאוטים: 15 × 3 + 9 = 54%.'}],
+f1:[
+ {w:'מה ששמת בקופה בסיבובים קודמים לא נכנס לחשבון. הוא כבר חלק מהקופה, לא חלק מהמחיר.'},
+ {w:'אפשר לחשוב על זה גם כיחס: משלם 50 כדי לזכות ב-150, כלומר 3 ל-1. ב-3 ל-1 צריך לנצח פעם אחת מתוך ארבע, 25%.',m:'לחלק את הקול בקופה שלפני הקול (50 ÷ 150). כך יוצא מספר גבוה מדי. מחלקים בקופה שאחרי הקול.'},
+ {w:'מכאן מבינים למה מהמרים גדול עם יד חזקה על לוח רטוב: הימור גדול דורש מהדרו יותר ממה שיש לו.'}],
+f2:[
+ {w:'זה נכון לאורך זמן, לא ביד בודדת. קול נכון על דרו מפסיד ברוב הפעמים, ועדיין מרוויח בממוצע.'},
+ {},
+ {w:'לפעמים משתלם לשלם גם כשהמחיר קצת יקר, אם כשתשלים את היד היריב ישלם לך עוד. קוראים לזה אימפלייד אודס.',e:'דרו לסטרייט שקשה לזהות, מול יריב עם ערימה גדולה ויד שהוא לא יזרוק: שווה לשלם קצת מעל המחיר. דרו לפלאש שכולם רואים כשהוא משלים: פחות, כי היריב ייעצר.',m:'להשתמש בזה כתירוץ לכל קול. אימפלייד אודס קיימים רק כשליריב נשאר כסף והוא באמת ישלם.'},
+ {w:'ברוב הפעמים היריב יהמר שוב בטרן, ותצטרך לשלם פעם נוספת. לכן בפלופ מול הימור רגיל משתמשים בכפל 2.'}],
+p1:[
+ {w:'מכאן נובע רוב המשחק שאחרי הפלופ: מי שמהמר ראשון לוקח הרבה קופות, כי לרוב אף אחד לא פגע.'},
+ {w:'בתוך "יד מוכנה" יש הבדל גדול בין זוג אחד לבין שני זוגות ומעלה. עם זוג אחד רוצים קופה קטנה או בינונית. עם שני זוגות ומעלה רוצים קופה גדולה.'},
+ {w:'כלל אצבע: זוג עליון עם קיקר טוב שווה בדרך כלל שני הימורים, לא שלושה. אם אחרי שני הימורים היריב עדיין משלם או מעלה, לעתים קרובות יש לו יותר.',m:'לשים את כל הערימה עם זוג עליון. קופות ענקיות מנצחים בדרך כלל עם שני זוגות ומעלה.'}],
+p2:[
+ {w:'יש גם סיבה שלישית, הגנה: להמר עם יד טובה אך פגיעה, כדי שדרואים ישלמו על הקלף הבא ולא יקבלו אותו בחינם.',m:'להמר עם יד בינונית בלי לדעת למה. אם ידיים טובות ממך לא יזרקו וידיים חלשות ממך לא ישלמו, ההימור לא משיג כלום. עדיף צ׳ק.'},
+ {w:'הימור המשך עובד הכי טוב מול יריב אחד ועל לוח יבש עם קלף גבוה, כי לוח כזה מתאים לידיים של מי שהעלה.',e:'העלית עם AQ, יריב אחד שילם, הפלופ K-7-2: הימור קטן של שליש קופה ייקח את הקופה הרבה פעמים. אותו פלופ מול שלושה יריבים, או פלופ 9-8-7: עדיף צ׳ק.',m:'הימור המשך אוטומטי בכל פלופ ומול כל מספר יריבים.'},
+ {w:'כלל אצבע: על לוח יבש מהמרים קטן (רבע עד שליש קופה), כי אין ממה להגן. על לוח רטוב מהמרים גדול יותר (חצי עד שלושה רבעים).'},
+ {w:'קוראים את הלוח לפני שמסתכלים שוב ביד: כמה דרואים יש בו, ולמי מהשחקנים הוא מתאים יותר.'}],
+p3:[
+ {w:'עם יד חזקה מאוד שואלים איך להכניס כמה שיותר כסף עד הריבר. קופה גדלה מהר: שלושה הימורים של שני שלישים קופה מגדילים אותה בערך פי 13.',m:'לעשות צ׳ק עם יד ענקית כדי "ללכוד" את היריב. ברוב המקרים זה סתם מפסיד הימורים, ובלוח רטוב גם נותן קלף חינם.'},
+ {w:'עם דרו חזק, 12 אאוטים ומעלה, אפשר גם להעלות בעצמך כחצי בלוף במקום רק לשלם.'},
+ {w:'יוצא מן הכלל: שני קלפים גבוהים מהלוח, בעמדה, מול הימור קטן. שם לפעמים שווה קול אחד.',m:'לשלם עם כלום רק כי היריב "בטח מבלף", בלי תוכנית להמשך היד.'}],
+q1:[
+ {w:'בלוף נועד לזכות בקופות שאי אפשר לזכות בהן אחרת. מי שלא מבלף אף פעם, יריבים טובים פשוט זורקים מולו בכל פעם שהוא מהמר.'},
+ {w:'חצי בלוף הוא הבלוף הכי חשוב ללמוד. גם כשמשלמים לך, נשארים לך בערך 20% עד 35% להשלים את היד.'},
+ {w:'מתאימים את המשחק ליריב. מול מי שמשלם הכול: בלי בלופים, והימורי ערך גדולים. מול מי שזורק יותר מדי: יותר בלופים.'},
+ {}],
+q2:[
+ {},
+ {w:'זה אותו חשבון של פוט אודס, רק מהצד השני: הפעם אתה זה שמציע ליריב מחיר.'},
+ {e:'העלית לפני הפלופ, הימרת בפלופ K-7-2, ובטרן נפתח אס. להמשיך להמר כאן אמין, כי למי שהעלה יש הרבה אסים ומלכים. אבל אם רק שילמת כל הדרך ופתאום אתה מהמר ענק בריבר על קלף שלא שינה כלום, הסיפור לא מסתדר.'},
+ {}],
+q3:[
+ {},
+ {},
+ {},
+ {w:'הקלפים הטובים להמשך בלוף הם קלפים גבוהים (אס, מלך) שמתאימים למי שהעלה לפני הפלופ, וקלפים שמשלימים דרו שאתה יכול לייצג.'}],
+q4:[
+ {w:'יד בינונית שמהמרת בריבר נמצאת במקום הכי גרוע: ידיים טובות ממנה משלמות, וידיים חלשות ממנה זורקות.'},
+ {},
+ {w:'החשבון הזה מניח יריב שחושב. ברוב המשחקים הביתיים היריבים משלמים יותר מדי, ולכן מרוויחים שם יותר מהימורי ערך ופחות מבלופים.'},
+ {w:'מול הימור בריבר, היד שלך או מנצחת בלופים או לא. זוג עליון וזוג תחתון שווים אותו דבר אם שניהם מנצחים רק בלוף.'},
+ {}],
+r1:[
+ {w:'במשחק קאש כל צ׳יפ שווה את ערכו ואפשר לקנות עוד. בטורניר אי אפשר, ולכן הצ׳יפ האחרון שלך שווה יותר מצ׳יפ נוסף שתרוויח.'},
+ {w:'כל סיבוב שלם סביב השולחן עולה לך בליינד וחצי. ערימה של 15 בליינדים מחזיקה בערך 10 סיבובים בלי לשחק.'},
+ {w:'ערימה גדולה מרוויחה מהבועה: היא יכולה להעלות הרבה ולקחת בליינדים, כי השחקנים האחרים מפחדים לצאת.'}],
+r2:[
+ {w:'כלל אצבע: מעל 40 בליינדים משחקים רגיל. בין 15 ל-40 משחקים הדוק יותר ונמנעים מקולים על ידיים ספקולטיביות. מתחת ל-15 עוברים בהדרגה לאול-אין או פולד.'},
+ {w:'אול-אין נותן שתי דרכים לנצח: כולם זורקים ואתה לוקח את הבליינדים (תוספת של 15% לערימה של 10 בליינדים), או שמשלמים לך ואתה עדיין יכול לנצח.',m:'לחכות ליד טובה עד שנשארים 3 או 4 בליינדים. בשלב הזה כבר אף אחד לא יזרוק מולך, ואיבדת את הדרך הראשונה לנצח.'},
+ {w:'לתופעה הזאת קוראים ICM: הערך הכספי של הצ׳יפים בטורניר לא עולה בקו ישר. להכפיל את הערימה לא מכפיל את הכסף שאתה צפוי לקבל.'}],
+g1:[
+ {w:'כמעט כל שחקן מפסיד משחק יותר מדי ידיים. אם אתה רואה פלופ ביותר משליש מהידיים בשולחן מלא, זה כנראה יותר מדי.'},
+ {},
+ {w:'זה נכון במיוחד מול שחקנים פסיביים. מי שרק משלם כל הערב ופתאום מעלה, כמעט אף פעם לא מבלף.'}]
+};
+function deepH(id,i){const d=(DEEP[id]||[])[i];if(!d||(!d.w&&!d.e&&!d.m)) return '';
+  return `<div class="deep">${d.w?`<div class="dp w"><b>למה זה ככה</b>${d.w}</div>`:''}${d.e?`<div class="dp e"><b>בשולחן</b>${d.e}</div>`:''}${d.m?`<div class="dp m"><b>טעות נפוצה</b>${d.m}</div>`:''}</div>`;}
 
 const IMG_STILL='',IMG_MOVE='',IMG_JUMP='',IMG_LOGO='data:image/webp;base64,UklGRoA5AABXRUJQVlA4WAoAAAAQAAAA2wAA2wAAQUxQSHYKAAABh8agbSNJ58zwJ30/g4jIw48QuY+vIw2xkNY5MuS6kTLIuXIL+TjuMX4m3AZg2zYgAbeU/w+WRYEpe0T/JwDFmMIY5RWyFlKBNGhCQ0hqCEkDPdETQ94bAgB9ieyZfto7/80TPWhI4LQlANg4SB7eQHKwoDXOIGmFFUhiiViNKqwGhoK2baSEP+z7uu0ARMQE8KhKpVoAWnFvtsaNvxFwzFBLwB9TQw0x1hpCHCPMQ+VSJetKenPp57ZtZa5t2yq19U+hJK2hGEvMrBAMZobJzHNai3HYa1m8rOUtC81lMzMzg6a+lJbL6w8wr+i9GaKAL75vkRERE0DJ2rblbXO/76fuphvtAjpqpmUKlhnN4ZiZ7SYG2QpI3/sUg9L7dRgRE0DBC0kigSf2N5c5EoFIukykxAHrtt8xT+mOJKVKJk8OEOoTE2MTaaXuWSNz7ZKtda0/X3vr3fXHPf5ZTKEUSeYRYHxteqoxN1YPtPHobG3lYGN1twLuCuVGIWsCgxvLm42Vo+yZ3BFgBwhA4Gb8s7e5fG9l7gFQLKKsKAQgWzlx/uQCQHKXhGijJOEOcP/u1K2FHnhmJUQhAEMPvu7aagBPLhOdKknuwMbY3Pg2WFC5UAbUH3jzZ/McIjI6X6FicPr7M7NAZuUhEAnn7rk5BymZRNdGWIHub9/+3sU8lABZcmbvffA4pGRGtysosPXld3ehhEacQoS7bt1Xx5OJYlSYU3/+/ovHdKpGmALUHn/oIjTNKFLVDix+fWmfTu1VClB79rktPJkoWgWF/Y8v7ZOpJwWoPfuBnCijmCM67H98CYJ6jhm1Zz+Q59syilu1w/6dSQi9RQEe/0Cebz+fU+yqnfzLr65h1kMscu7eLaKM4lftMPv2VYp6hDkTd10nyeiNqh2+vTAbrScocem+PtzonYE/uZCBCk+wemGGptFba+HKNaIVXICzdxOD6LWqnDuXUewZMyeOgujFljh1CldhmXHPF0hGjzbn1DGSFVSAO3meRA/3rDGKionpTZLR0y1ychVXEc1vkYweL1hYIqlgDJbGESXQPFvMXMUSWcxclEIlGkMUqRg+QhIlUc7gLCoOWMRFmZzNKM5hcEqlYKQgRH0Bo2SK4dFiACOjlZa1YaB/WEr+9zzKzhnWNeJ0A2VGdrRL6hZHZNcR3Sk/2iKyI05/i3eB4AQjwUePXa/COikWSz3XyxZYkSlDiDVedtPmoYscGVvo5QrcM5Fklf1Z08uUcQeRZtnsvkfnBO7KjUSLe1jHmE18aScyhTGHd0j4wbiJVEdZnbbUGeIG6RaTf5F3gnzm3JQtxA6dGLb2nQfpDv/1dy21D8ZIuey7f5K3S/7bgUfGgO/S9nD0pYmUp/Czn1pqj+nrAUnD+WxT3pbARAmypt99WakdgUdIfLLP/s68dbL+j5fIm6v5KbUh8FQuEp/sUz+3lsn6P7oTmXP94wOyVgWeyrdJfbLP/jy0SNb/0Z3nc+f6xwdkrQk8lW/nuSPZZwktUaq9xEXypf4a1grzR9eSlT1qeRuhFc5TTvkX35tEhwvp+kkP5Y+av4ZwOLjPEhUw8k8OSIdRnL7fQxXg+fx+wmEy7jsSVQm283dgh1HtUYxKuLPzgxXsYIE3aEXFgRuHe88HjYDxSC0eSAztd9QMafOkh4ME7kM0Y+IaOthbfdAOxl21eAAx9MWOGiItn/CwX+D+XDRkshtov4zX54OWEBcs7hdr14iWCL6x7LaX+fyi05Sp/xTZPpyupbZwThD2ci5RMQNXX4B2KR45gbWFfHIN24PlaVdbEMNxsl3Gakg05xJhl3MSrxrG+Zp2pWwDqxpieh4D+cg8qhxp8F4CGAtDqXKQeAUZiHlzKuhbCACzVBDxPjNILKHqYXz5CJIPLFYR+Q83Mbw2UUXw/AZBTNWcChpMIDE+4KogYmwPnEo6houZqrKIw9+pqH8HZxVVEWP1SHJGqKgv7HP4Z1VpJlBfVbGMWN/AqojSUAOUUVGVAV5VcP6PsnmzON5dQS0iO1/BBsdtgvVPgddoVO8AT1plEDjzqEWCudMColWFOMPa5BjEepuIdVyc9WnTcyRWe64GMdYRVk9oEfXPkKy70SIq56sIZ7VJbOvcBGzToOLtBBBbeIvcIdu10TM1h/EIAcL2dhrEH69hgD9ZoDnCDwcRYNxtD3GTACCW5O2xRLYrWH7gagzXMmGX/I95oi3kx3fQLpxx1BZRJo+MPcVMLW0hbijbK1jZMzVFiTvYXirnY9SWCF+dM/Y1bmNNwczjsl9l/LSoIZxxnlK+O0G0g3xvnNiPjKdpyMov3aIDiKluUTM4Yzy9MUa0gnx3nHiqwFdYK1Q+73b0VGJs19UIHr8gnj7rfkFtg2q3bnh9BuPLQWkD7Fo4z+pzY1ZbQP7H91afKXi24FYBYv5GAod2/82yqIDhpxuywxGaA8Ou0hf1XhktdP/tqsqfuEFoBfbXNJiUvGjfw2jxr1dU9sT7CS2yv6bBlLto3/ue0fJfr0ipE+8ntCxwJ6+Zc16E03Jp9OtFeQvx+vUUWkfgVRZ5g+dw2iirrXhkzdLNtWTtIHDBlDR59iSiveGz70tNWrp/2Ntl9mYfpSxN3U5Gu33prRIZq9xjtF/03UTly+KZxWjtw+L5k00rW/L6XRideQWVLeNmzdURIlygZCs2ZqLoTItbW9EzJR+6jNG5Z4IsU5ykk8UmiZKfGI7qpDT8uixLivMrbnRyYGUxqRzJwxaiszNW5SpHLNGNS5Ri0RhM6ji5NlD5EQvjSXS+fHiA8pv6hxHdqDQ1jXIjBpcQ3VpLKTeJPrpXHB2V5UXOMOoeYILEimG8q5zkJrpbuRGFqIRoV0GWdMgpzt4RyoWMB3hRsE0ynWNEURocoTyIbuBeGAQbp6RR9FcQxdqfxyIDgo0Thq3oblI0+lSYP0TDBjk7u2jUhQ02uwxjObOzeIwywcYCHsMIxO4srtGlDreXcTGk5SwvQ4wmBSdz9xHDO5zpSUqMotphfgIPhro4ubOMx6iR+Nar+8go+nB+/hWXRomiw/QqGMUv42RqhhIaGVHY+XWZjN4Yhd+/PqCERkI1nnzzM2b0SkH/2y+eUEJDr5rz8+cHlKCHRuHg84tPKOGFVs354cospTJaFYXZTy8+gehFpTDnh4s/YBIjVyrMfnoxipiKSFHgh4s/4B6MZguw9fRDdZKbiiVU8u133gUW6OEWIrOPPNCApllhqBZj/w3HwQI93hTpv33vXf14NCuACHeY/OonUKAEyiI0rj54HDya1E0R7rD15dgkBKMkyjwRzl25uQ5EN+sKhYrB1m9TY6eYB2XSrAnh3JXzJwN4xKQOkiR3YOHm1O+n0FElmzI1gY3jm1cWAFJChtqlQFYA7k/dunu7QiFESmWKDoMbxxdOzw+yO7kjJNABBAQINwOoO7eXF+88AAohMmtZAAjTjeXpubVRY/90AOcpj9a31zZXtnqAu0LkVyEL7Hl0amJ8bGw2LQ+51Q/w6JENFurpWm+9u3bMP4spRJ4lyT2x90A/oRH2Wzu3esq/m5skkXHtdidyeDdcIsRQB1ZQOCDkLgAAUJIAnQEq3ADcAD5VIo5Eo6IhFtoGtDgFRKAuUqOeeEvW6L/g+bHyH2+fM/ufnL7EuwvMSfR/5Pq+/UvsJc9zzTfut6xXpr/u3qN/0/z0vaL9FXpkP7R/5MJi+wD2/eP/4rwh/I/qX9b/fv8l/2P8D7qmR/sP/4PRD+Y/h/+F/jPRj/ceL/yL/w/UL/Mv6N/puCJtX/2f8f7B3u79X/2/97/dX0Bv930m+y3/R9wP9dP+P5a/iZ+pewP/RP8F/0v8J+YH03/23/x/1v+z/cf3W/ov+f/8f+g+BD+Z/2H/k/4H21/aH+0n/091X9dfv/de/yml0dnapR/xG/mE2RUSK6wde5rrCQHn/BHGjPuIyURnQmoztm2ys2P2iQdXhSToulFF8iwNzMeil/8J9v3MwC61q1sNYDEPHSgiD3s0xXGeH+3x4hu3AyynvTmuSsFT+doDF1USFNyPQQPxQTGbXzCIiIrqhO5Hc5w45JbAzM4Mzm8b+eeGe9EKZu29CNhpDS6+V7VIvM60s902q9jQwcdBUDi4MUEHewbE/1BmmBxhlOZjXdErGQOGOglzrxOtAzsIGcRpDnE3ut7c55Aui8mS5o5tQOeb6G1GQFyN58O9rO/rQH8XU8C3iP2Iu7bU7JISjPhbZMe6xk2t9z/uU6d6FDRb/l5CJJ4fpmZMgikowNStul5zC18tgHG4EdLMVHEAr8GAHkl7P15xWnWKTOkxUEsm2mz/vXIEfxlU/356hOn7Spxq95Fl4PaVOC6LNrUOz9vkFlJUtegQxaQ1JgXf/8Nx/sIvF8dmBQr1bGC7L0Ol0WItVx+nWkX+D0jJgHSAVo15hCNkJu3WHcx2/OydmoV3RhOmrmIA3oVo3QUbAC/lMEQ792TYrWfzo6gBXls6SB9/WNeHi7rWdxudIhpLm4cVibP4T2IHxyr72HHWvbVbBe1DCQyxwIg+rss4WdrWu4F3luAxITvJB/zQM9H72LtujXVyBQW7OkjC4VdAH2scKl6wUWRVESIoHsoV9NXYm+IRtVLZd12MwJ/xSOxHmhZs4nQWhViw2fU++ORQ6KUy9+IzJn5gOpYc0lI+QBjbKZsLcpGnitWlrncxLGkartTf2KnIneNTBBcOsG7XeA1rvkb/h2waQfLSaLQr1fZCtYkzaJW6VDL8Ay2AYAvHSY3cOZvULRWKjFjnMBz+vCFo3ANO57dDTAkSmVmuLKxK6JOXZ6yeQ0eMKlPqZ7JhCh7zp4cvvnii4wnck/LxQgxhs3WKzzw3ymQLmPY0FxEsw10aORRMG9Akfl5JGsXZJme4vqE0toIahezoLljJ0Qv24vLNu8kYFfPARz5TK3+9nAm/TA3qnKqETg5G0Djqdmr/mAEX6QN1r0sfscYl4Hd3xH8wxS8coyPDVTRLN5v3P44GKNzn0Zt3vGnCihstlUySkw39KrXIz6cWOlskP+O+UtwN25e6TnCf3KH4+yzKmnQudHs/xR70vvv///G1bk8XpVug/kFZACnBovRIm/kY0lZLuOozV4YU53oJ20i2TupJGImgwAP0Hvx4oUp+fIqUc9MjvMcAAP798ww8Yx0rAAR7V3wG0s0/VngA9S1w6g2KP27L1KJJrfKVw1w5HqQOo7hUAXkKZ+dCCw+aMSouBS1KSjfi6s425q1/Z39B0/J/dwk9qzjEWsMbleHaH8/5xA281QaL4r0Q8QInXK0/siRvjWhOEl+iNAL2tufzs7yspI7p+Ob/DbEvWAVhGTDmWiVWpkLhJ+KguIx8BUR3kVL78o37F0sCl6U5EcQC7dw/GMYHHKiKVLL7I789RFf5x+dgSD9IF6/89tWILsk1BWxaB+OoP/INiC5qtRmK/RqhnnlHjxCYGuGddi2K3Y4P9GAr67ZtXlLgS2dsCe2IncbSa1FcWzbuPjLf9SmVmq+FbeudzgzjMlSvMWrXHlHNEfxU6sFpIvrelSZ3ZxjSGOKXu8phDCnDsf6YQtE9maFHIJ4L75LgfVX5bK0HtdYLhLjle5sZpeymTy16czPBFIoUu1vCMtCD46uQ8v2/a8rvVmfoN7xIChlmyySU71dxqTL/A9OLaTqWDQWJJrbWvIPLdgOU1Be9hs3/RBX/B04j+s1Xl9uA5o8Td+q4zPF3YwGSOfLqjYOmIw6dpF5Fo32p+ZW5Oi4TBhsWPP52InRPZUzzM2vesY1fmyCcVfqnRQytWhPp7VYxZmGMBF4t4uR+XM9WARc6sdKc626ze4PLV0H6cROoBKUZUT1LntzUPyfEHgdxVtBv+7Dl01C3dEp43Jbf11IZb1MQMXzdbdZ5cO3xlt9pFzmMLcPMYURCcli6uywPXxb7ushGEBgqlmSD9+NhXtd1SpcVxl0uk7Fvf/N9GeXwOAC188c6Sp5xMZyp80EuTrhE0fkUwbMunCC/BbtujA+b9zvT2SNayiCTLj/FWcgmKlsd/NTuVIwUh3gjhEqLReVJvUF6zK0WI3RApYg9ZvFOeFE1RP17kpoRCOoHgaGh7/gi6+UGDj8kmx/xtDpb2ZE9WrU83oJ2ZWIixTRzoAgOh8jLTv/+gBPJgVY3V5pye+7ePUkRMVj8EXut08ASgW+Wunj9ZhEaxthQtlzhMdMXOn7T6x3J8dJKSHrP8/SOcDQ62HrJ2zOG1DncbifgzdB2NG2IBNls63wQO2CQ/4POHcUXj51X/e2VrfTOW9+KKcb5RG2QCL5TCYZ4Sg7pLmZgTYdcLWZbIQH/ZxeUrOAESH+rAhW0Y5lGizXg6AmO2sa4FcHqynrZeb01+8J/V9bMyUourlaqHhUMqeyMX93objde5T4wyF6f0qXAJtDS6ikFBvwM1PBwNJMs2He+tPBd8MkthP7SvtEOP1CjKooOjfP1gO1sN4DFZNrxmy3ucsqCUHvBsPKaXijDW83Hhaur5oTkN3SujRVoti0DdMhMjWHq8LSC59LI1+MLXRmz2sSG1XHZUWuz6sjgaAqqZ+pDWarll1ZUP3lc8wUlodE/0KPG2J32w5Klorkh6iOj8NOVR/7Pd/0C7CTQUxHf+lcEo7BckJTcJ7EZ2XyuIW7uGjhYWV44NR1b1QG2Y1OHzekjZO/CM1puUE4yBXi7S+t1WvbJ8mdo+g98BJH8/ZW2XJ+WRtuEN4He/KTI5ySsmUC06EwMBM+eX8CRiQEEJd5/z7m9XYRSGvTCzT7ZvLafke8l25Xk/0gGxSmP+yO4HJrzqJqvfgr/PSL93lCTLBZZyPCS2LDZ4sPhcOsQEouCksX3JTWwnRNu5xr3tNTD1FyHc2k1hy5nBgUrO2JqYkvDVyMUTe4Ugtp5YGjIAKxScMrSj6iqbcE4wBGwG8ye/O9K4av+E75h8lq28zXys03YTTh3iSfiEQ3CvtsvYAq4Tv/z1cq6cM+skRsP+GVtpLz62wYQ7IMQfFtf5PRVhVskIlDMLeDa8iRMrhA5Hq8Ecndu3IL5B4BpvRqiV5Lx2c5eBdi5XqQCmRnTkEpEi/z5mASkrqVhMWGFvqkP+HAFGH6KUFHCVT63zyVIGS/CCX77fHDWEdy0r5ZzCb3YV0HXXWtFx6iQ4gqUZHD/svmd+ggKoE31kSg2haS32lDQDTvpg7fnMe78ZDOKMjsyXmZHdpJBoFESJ9JupjjH/IcdYcnw8RwKmtygygRZWpR+ZOIFfZBTsxwzT6SkYZsq+VuuVEYBAFHDaxGrBXFqfIHzQb0YVp46GE1MDBMBM7zufupYT+/5lmjxXjfQRUAExDvOc4wMITho9HytDIYzZe/FFwiecflQH0z666TYX4RtgGKC7a0qjr4bEVQxH0JtEH6wrrCLcOCGYBgbmW7VwjQzIsX8CdQh/2XpGzK2C0p31cj2JZ+v7HW0kWQqFmoakasScV9BKwWQy5+C6rvcjD3TJfeXVRLK9UTywIaQwbhM9e8UZrUsqkCLRwegZ1s8z909vKllso1sAqJlZRW2UDv5g0waAyFgNWVwcoENHa4jj7hApyKDGNrEQh3a2jCmivf+JpinmIgUH+XXvk0YtC4Oa3V4JG1lsCo3iR8wrMOfOV/p+XNXxVDYQ/U2I+T+lONa5oHsxJtG/4lZsEd6rHNqP7OrF2k5MX3SixZ6U1d0DLoMdu+zX+15P9X2mW1GQqe8w1C8RQIb27cjs7yVYC28uJL3HC58TSD/3y3CeUh1Aa4w5JqItNRQI5iXkmvJVfA/+U+9xUXGa49SJxDqQq13uGwWq5iU9mn0HsrVZy6iOhj772bKDS9uR+YMEm3tg/jcdautHp0EjcMAc1aDUKpbqcPLdAvqsihgTUj5pHLdIaLIwr0p5LHoo/QKG6kHKAyvzxwbcuV5pZ9IIU+hBFoqqgMGBhaTQ6ykWXdyMhUPk2GkGyL5L88ILw3OhPDZeTnkxiNMgEOo8wCw3/Q1mGjfn0lCk1x/3pbc7YNCUFtg/Cwkil/dbHW0TlUUlHONzBHQtKyd0GeNk9Xe2CEkiWw1LKlqzIeNkGyWvLHukRDOiELNTO931B0VPuHon3bH2Rue9cDPidHOpnTD51IEID06XuuC1Tm3P+CK+J62RwTTLxv3r3uJ5wUfqtHXu0xtVspZTPCNtXNv6asWMikWNFWU7OMCULKTXusvXGdP6oY4KBrK190gAQEyGOV8nc62ow04/gFFmMPnltt/K42dW3OHr5yaIMZjXg5ve/icF9cweW4rmX0/UEOq7SPE2I1RbH2KRX6jMJ9GFL1BtNaghn3cUQ/zmaAKXf7hwd08xaGaqHKZ6wBbnlmxiAHX/zFc3pWJJ08OnJfuUFT/S81El/qkvM+krZK+1vaffdxc1K/KfaASFSCYpcRei4Ko6IC8hyWYRuj/+ehfHx6Vb1kBAVLotYhNmiF+OIpZMmBSB/lVnaVjE5WT6ubd7Lv82RzrvJfv1TfblQ8tJ4JBM28Xe/6sqJxhWfqGiKYNW43+hTiodojB9YD/H7RwGBZTY/b0iZGg/nBNuMGNp3Jdd08nschifxp1j9Ym5dKWPEg6xxFLnQx4KRt+cmn+4g1/ipEoWcaogeBXaS50h1W3iBq34u1pNp3NGjOy6OO2W1kUdt3Y/SrkHytCH8MdEtGm0PdMUbIecpHOy8QX5E2yQOCMGwNATZshcd2rd/FswOBRv8BRssktgSvJPOazPcpNQYyOKmN1S17+vDv/4+0sS+VrDJxOfdXe5AiFxbvi4yD0/cFhgYMpDOceaTirLqcOhaToq+J1LzIQAcoe8FS9HKlHlUlwGOPfElrUFX+cHp82SkrVIH1cADCBAGPbNFxlvQbXowydHgzCmg9Mn1+ZJ0RzYgpaKQpzIAWjKtWlq6FDeHWZd5Smh4dJWmoha2+MRAsWzTvQxalj0VxAMnIZXQ2t3YTfd3cJrW0ppWjRaWgCb9ZA3WLv2MBhYVO262SkWgb25Es6TPxmHae1RXptK/pi934EV1pgfRY6B3aZ/vnct1AAxSb3p+uqBef1lxeMB4cNrGZdQmT074TFmpeGz/hbJNyAsR3tkeKRhdiohus7FzrOM4W2NkeaU1m/UJX6mBnSkcqLJzehpn5aLRQRa3Z4GCCqNdDKiFWw9YXDqDDGl1z0bbLF3rQjXNwVEelQ5JZQqyFBpuv1OeawPa1FZMaCUSNN+jMNfLNKqxjoMjwMRGucNOgm9Hh8B501k+qv/gKyafNKV1xySQQuHzZmGa+8TJxLDNYJdpsTDaQ6Coou/9B6lPuSp2qF4Q/r1jTkWGkZEwCzV2qlEnThR5bU6H/OVuZ5sTXw2ecidSXWfGAvCYDYFsWNNdbPZ3gC/jJDHnAS3UustSFuq4OtYvvz8OChfAQeUMJta+8/yYQ5qTlduIQoGk8g78XbeMWdJAGpN77uDE1ynRdxx6jnqNgE9PK4Rk48wtcRzICpENW82KM9Qbd0/0RXLJOMLVX//OtWugFkfLMSY9W0Uvm4zk/e3oeGQIUoTa4zmOgJDvvfDbnzWaXUHKACML4TFIZlrp5WaYH5Gs4awd2decih1LTn0jMm4FcaQwV5w9uMZXdDzkzILvj2SHDXTUhdYWtJSs/MGptJeCnMLm2UXLl1YrKXngFRy2XYi/53h8yAnmnmC1qBmFy2peR9c/cbuXWwcgdMsYud2rC+qHomj0K3hxynSV8A7EXX3zqu2cDptZ2g1h5zRe0NjYSzF42i12SHNGplGS8n7b+tJNFSQ0AuAy11qzB99LjSvNeLb+MFUWbQZqmCO4+Ow+G19QS/a6MW70xVft1LvyQvxZnlgD9e54DgeLQd08SL2D/vW6BEL1FDija7Hz29QtU+4/bGyVW3FDrLvoXMHo2P/e4ynlWCAu/Hy8KYp7b9dMErGZbysyvjUgT+GREM+qyu+kqQi/4X3BiBNnp5pkQs/cKd/DqUUqb9/yLla1QZvNTZJ66iLv79KWcnVfffhne+1eeqFYG5BlqFTnx6bCp5Z7NVwS+TH7rDy2rz6AW0zeHmJWJySNmEG1MUvT0HU4nIBNsNx2fagcWPd3BlNpBDJloqcbpv82xpYVnscnz+JZLZ+mnnS5mBJWU/JmZI3Q1bEekDhV9umROUIOjyf5zerOFZvjPdFvQ8CioidENcOO+34d1XdI/c/PREYpJFH1/D8znK7GX92t9E/O3wYLlxO+zJV1f/Zq9Tcp7kfOScWoWg4TFsjPfQIsuNXTFek2lQ8l68jq6tHdhYjBAZQ5fNNpL9moNLQwThv5XiXBaPSVk3wmHMCOFo/iONjhaIOqx83Sin9FzWydI15+t5nhlqBBT8ZV0mM6XabxDDxEMLYCVAO/PeDjrF74raJzuuMw1W5oy0egJOV9VY7CvCAw9YBpoVL22poVJYsscgvf8XUsz1OzQHcKHqh3Cas+Vo4HxsfwADM86dMmb44Rq/fP16DJTYtmLd8o6OymoAVfH7jCEU/SPOdj0XWYVygFXYoNDsgmzlI/JdNBDuQrWHWSdKmFImgEPtK7WiVR4GSibwLm6yDPkaSYR26lFfSbMldKAEOyvE0k63z4i16Hy9ie+cA+Zk4rclB75TkSKqUPm0d/0JppuAx/xK8HcHvjD8gKEi+WXeKJPcb7lCfbrz2pO7J2Tjb08/ROfwHosQPKGkHAOQLs4jDrFtTbGVhJJPsonvF6cvSBmX/ZKCltombnIS1t61OSsAo4yS7UuQaqyrKWz1nZm5G44f8ll5F3mD2NF/AzB0KRy95tEqP8lXTH8m8489ORMri15W04TZacSgZTjlMzmfjsz0DTasNQYZD6mLNJGCYwWNBUKPs/bsxOwYwXnmLu59Tlovs7a0KJ1r+MIkpAro0chAWGoSBBj9UPOEIXeewmjBom5j3JzL88vBhR3mcBW9XmzHZgPAj7PQLGXQcvs3FWSh/Ro7VBkHvroQsBe5h2v2q4p8FK5U09nBHKZjPlW8oBav1EKXW7MYSR1nan6Dsh3ImW/YvIMG2hXqlykQWfGHqemDUguRkKjht/pnbtYz3l0+aI+NBx8odLB3fB7N9Vby2M6D4fQ6EWRErOyX8m0NXGVfbavcpui/wx+z54V9o7YLW3lE3N6f3hNGHNf4t55PH+kY2CJiZPqEUikU+YX7uCSrr2xqPvZHQZF+LV3JSJpiAsifwoYJ3qDf5Hrpsjf9t0YS07Q0PZL0ApVR/qrB0frtQtiuSZKnBH9d8gClXHYZWIUEu2c/wYBPErhveINfRa7Bv7KICUAQMeuPN44dsaduOyFXEnxBCc5b6jJ8Wf8JY3qhE75P/JG2d4gbj3X8a0R1tiUQuYy9YyDNhfRO7uP6NpR+h/cS/JBJy/3pjttnrWI7MbXEclTcA470h/VpZc0+EGuwHUSHB/ayP+FXGmnaiFi7ZcJAMK1b2dGc+KzI+OvD0JybFgu3WRLv+V4/0+Dbv8vuw4iToUqm1NTq6was7xbgwx0w3AOspw9b/pv1ybl4MdKw2AZX4AYCfahUTg6+UzegF3DUEYt8JGcpH0NYeB1AZGEZqVZfqfdfOyzBe27tmr1qwVeazWDKn4b9Z5ItCsczWw+Lugf6HGRtXowClCF+K7lh7abRx4B2eXPzN5jsSijdJR7BdHMoXi+h5DitcPzZQ3Xp1iayKGhV7ZxEoofubP9DcmrqseQnlSS+YFXEgaxb5gcM+vs4AxZ09W2c+OD1TXyFk+CLv9kHgmrQ2hNQykikiTHJ89f3Q2MdLWU5WRS+q8tFJ8VJhTQ1HuTG/rx0do15xeB59cZh19SLV1cwlILBcP/zzdcJAMqluAjRLXazXrqaez/y87QIxc6/MVHTsERiQp/k4z4ov2ebHVlYH3+5a3MM+ahk6SLD33y5bH1VOqnbvjBEwq7ISW5l4oTKhMH1gJf2aEdRMhV5eLAdIazuzW0PiZuw3ZcUEeYCbr3oMELTGEPuH54ZFKmdtAjrXl2qSAvIChMdMXFbt2AvXjSaAxtexA0/6o8SYxTmPM2bwzD+6d3CKQD7XVV39qAfqjph0AYiCfz2AVgj8QNsGmrM7bVzrmHfucuqsIlKaTvv287gLhMwvkxc2BFLJoJci5+DnqtLfaDs765UrCjImeWAlfDce9kppLqCnRDqZK2qhQkR0lzVsE5UaCJrtf8iTh8O7rHJfCVFBynxsTdh1W+ZXbsqQ/ZU5Ym2CmsUdFy1VIOPweKzGSUpl5Rwm5TDOZZADuc29k3DLMyIvdfRdy3fj04Std4WSJ/Sv+FpECmfrmb9NOLv+su/YGsdnrWufnH4BoefwFRVqEyJOqybdzE7ZC6/5ZZ200oChPkZJUBXHIr25aNOrDVaY9awIP70Zk2FpcAatnuNkgY/8biXu9DNoE5xcK1I0UOmWPO/yBuZNLRUuANwJiPndosKiyfNjIdt7vh2MUDERa/HHPqVEud8CMkdH6rRJe2/PpXomvT4Q2IoN0TqG420Af0siHvQnqr+cor1ws1jqKdPe6IkMqhl/DCbHEYkMFNiqZOyyrZDSxJaNNjlRUKU0bFt9+fH+KkJfUV9yRjNYEuoYP+sAp3yIdm1FxDQ/fJ2xpeWXxH7GO5UFNfbxxdYbqvGiZI/+P8rVU6VKOWoUlruL7KSb8ucwSQPWACD9JljTVd46XsCDeK42LbLfRnNAy8PwFlPKVejmUM0z5xv0uTLZDMsDyPZVq8HBKJUaZyKV4ztXToFxqNMB7sY4usVZ7wtws1RGIW/PUleZscq1a4XdZAoxHlHkMM4hWoHfxR0KoiUSIhEVRrK/Z06VDK95fnqrybT7Btme+k2Fw/iLdsEx/kvrkEflxY2D62Hbg5MqYfEfu8pwqdogEGMUrzc2+l436wOmk+jhf2DhGeWLSWZE0KScyUPQMG5E9cicInYu0URQIfCJI1kPK6BZ0JnIrmlw4hs+qi6HoNDGhi35+Hd7NAJqJA628YtZtLz6rdjdSDLYk/Sxh7GR9NqlI54bz4w9NThj2lUrLiOfxy+W/TFQO/FB8h+f+ReHjjqo9iO80u+LicXrQWD6FHOd3hQoawQCPhuBNTfvMaDoASBhwsk1hgDTG7m97bd2m5XVAOF4Uag0SbxYvKG2TbQALvHINoQ1wNNGUwUhqeG3xuDS0i93m8Xd8MdLpwdP0aVwWnKiEL9Dyg+A2y+LZE1NAPCgaU8ybqRuQZ7PB1lQPezD16i47cvl8oEKvIbNUAE8ih2cRGKnP4dT9/foMWMu158UtLYXt8oH5QpuvWY7SamxGqJF3Pv8UqW0i5B60FpZtDdcwRvsMaDtc0E6lQwkrKW+RT5pKXFiqqhylmtt2dkcPsFfQTiof+ln34k6irntsZQfc6+gz6tWNnIqD5lEdF7BHTL6n0dLNsXnH3SAPg2/9VQGbZT2w0hjOSdX5w/VQteHb907b/W/UcFmEURQNQIfFT/hlPkPX9/RtTumQh2Gx5Y4OcaJK6lKw52h/pdBMFmrdz10sosDtk58R0Jx+vj/iX4GQBLc0u/8MiNHrVmr517t9ffSRN38RJH/SQJrDDohtvZoFRWMUr9dTI61TILP2CZD/icE+22r983wt1TgXTn05SQt8vLHsbVZ86EmdyQHFAfDDlZJMDn/mBVnzGXr2qq+sEiQq0wV7hVlWQcjnt8StlN88ipmb3uDkn4KS00LJGWPG/6l4iI49JljJ1XDGyTSrBon7HfLY3sqw9Dg2rOrmqEBLaW2OXZBv0SZaiX9LMuHREuq/THNjbewSLJDhPEkgi5+DyX69na64K1BQF71bfyz3SfhawE+eHqDpDYADGa/mCe1WvjWcDBQQUg0HuB3EU8jOHihbRBvDxMntX2mhAB2ibe7C0w0NJXPDqY7R/z09qdkLXaoW+fZNUvHPPFm6YvmyOsXrxT+FkcSWT3p3iN3YTonFvafUrfWvKaduRTeJq1/Iei7FtTu/zFNPmQaJ1PM0V09qw4PwE/LyCRb6EaAacKncg+JBQPeRAOkK8wrgTj6JRTvQnWuaWbVRLrOMxJWY0ZY+jmynwDyozl1uU3YVk2wQjboQT6FyX6fhd3lGjaCVsRqatWtLeFlZOVZ0e+vP5qqY2H2/4rmM/YChAI+9j+7y3TOnchvBHEi9BdYbctEjtR3ArXTA2rS3E+Mw/R19WTsa3d3XypkzfR8QE+YB2HEENWwpIuNHVVAz/x/eBvz3p4yWL17aXo8+/7DmJYYQ6IbSWsHeO6CO1OXfLgmWaxcrBNVYPBc4bNvO6cd/gtYhcqm1pntBbjfIUyIUOdinVnx7gkyilpDJ4ODMFUqxeOAcCa91jbDdOh+YwgmVxcP2etnaXMCDbAH1NcxNb7UfSlLYIufG/O06MmNzmxVSxy61AnCe/RWGtrM+mmwmquoNoJ4zdDuJpZsrhIDsUq8TUBzNkgfsv7Fdp8LFs1hqsuuvP34ndnz4zCoLYA/KGXK7xmypPzkofELoz3M5c9gusHYMaxbntI2sirOf4D0xQPSTnsQFtDHk2mmL29T8DCBFxNeQ7xN+fSDBYno9IDbM0Z6FWe3cR4+l151iDgfYmVkD8mv96G/qMcX/q97wD8b2nAyDmprI7p0IFLJyEiLdkqp6G83og7DPPAqrO91dVxZ3ANX+h3wULCRyr8qGP+Yv90P/0JFsc0VDUNaRmb5F82RLyUvbU+5TodSDaytKnpBJLIXGrrWl8ZkPn/dC1X7hbMx6SP3Vb7wuOwKEO6xycPGL7bpyHS12p/kVWAGTCaThEbU3IHW+o5YywMlzCdAufQJCZ3ts21IqUonMHzeQEduuSreCpLiai6V2B2SR3AFO1UQoSnwvntLHqMIYN2PB7B8T3T9+B/EHfTCcqGTE3/cjWFZjb97vHdfWPWmVvvSqdMo+SQ3iLNMglC0dyIo2Za2Usi475BlOgW5ptGu6Cn7Y/5d9UlhpXqC/V6yXauRUGuha3bXl7/91XEJPwrvpR5T+bhVOvf7oKjsMAUh8NFCu002YDXeRV6ANzGCpNDoP2UUEjIk/WaVBMR0tSMoSPMwAzwvXnKCu5NNY3rqdQQYWSweveq6ou2I/JsaIdt2W1eAMuLUpGMzR1m2UbPva1aMu/f1PCji/tX1TecOO/zzD0faRH2wX+njoUAOvzhpH5VhqlILYuZ/IfkZa/uY0N2K56Sdc3TV1jsYWqzkPnAQGvKzuyZQ2koxYOaqPFqEEw4xE6TPkYdeVrmWRUatNCRdan9//YJ8fx5sdpRXe8GTPZQsogkq8nLYBBmzjbtH/lQof9emwzXiKDllut9FfH4ekDOu0wUOudcvgUF5zEEBwJGNqP65nEdH2QhxLqBgrTtkL6MkNQfjcf4FhXck+hVpvgpF2CHdlbnwHkKGf8QDPHPjtn6Oka/VqvLcCd6k+Cp+kzolr7xWBHserSvEdLFIgvJgTeQ9VVAKTndZO2McBBVmjnHNzayYybbbQ0dAVN4FMIKz/a93Y4J+XhKYE5ghADmII2RbtolHlhLWjlPaoL4JMGKXBQ5imQqppvErW5BS6kSTE/G/iXNEUHFj612s717bggjDme7BWFX9V2ilgRX7hymu3y6OB3qZ+GWj8rzKJ5JfT8uX7vh8fgcGDWQ7cfW9zx4saCf4U4+HaeRTPFGqIrODzwa3pwwThxZDQkAEQGnY5tPzst4e6RG+4hAyLXHHmTQBt2W/n1dIMKCSZYavAsvPCwOgCL52ENb9cPv6WI8y4KbYbP89FEgY7oU6XsXqSmIdVSY2iVyz0XD4tsi2GpHw9KaL/yUEKBVjIsf33GtknE6zPo9k5wLDFBsL7FaNKqFBKtgp3rk/BQTQyK69ccdJIavg4PcaCjTbaqiRXt/by2z/JyrgG5TZTyFrF7zSBj8F/JtNh+1JtlgxwpL0LvhrncvdULv+NfTqfYKSSlL6Gj0BjOJmriVwQI9QbYdHVjib1INzBLUfbcDcMzELG1NDo6d3Nf9WYbkmGgvbUeX8NVvTj5+MLPa0HcN6J69ZVzPNo8itVgeE4UVhbajBfHQXBdAqr3UrGLZpiSxk+JsYl0CpX2bQgKUvbA1mkYKnqqAWlnnG2kF/3MS+TRzj8v2vVT3Jls5NrkkaP2ooofcl17p+lAxc3UjGBka1qv9lfPAxvmtNc6QH6Z9skpm7/Q29P9cL8CtOEsXZx8fqCmlBai/F0iCCRTua2AecA4MipV/BtHBO4e8FxEWH+wdtJAVu/TX9V47Z5yxUFc4NQBT4XbC7aZN5UEe00TUC/4CaPzTw9DsDBABQaXxaQ+UOqGdz24YSL/4yJxCQ5GdxQ2TVKjHV5yzRKruH3Qe4lYH1ZXfPh15V09ydT4KC1/UYBjFN2pT0M8c42bi73HQuXtUvmZ5zH2bMRUHGTMLDVmCXCUrgW7t8DWdlvDEXUIUWf7hECNzZxAQKA04gOC+HfjGtL1E1rbjx9slXDRhRXgl/MtiYIOrntB7KXiLMNPn4gJJtZqRaXQmKGJzODsIu42VrCjwQBcPVATheJSdbhi/5SAnZWGvjo8SMAkBb+2y4CmqtQTIvzj1g2GYa/oofG2tLnneoW/FaeRUE/JT8M46LTWMlpiP1zssLblP7pKubkVwxwOvfRwbDBdstUh+YbTFE+csZiQDMWYGdvdSEh49lxY2r/DtV7L1N+rH8pgz1fFLF/CJPNxlHZFEDQT/vnCVd1UUt13zwy9z1+hhiGr2/ATKIZH5CVfOG7tLK6xY8tkdCANS0+DLx4ay1SGWeBfEyJX0IKa0QB4EGn927702o1t3cj1R35AOgSXDrjFtF+a49CspwOs4DnNH4wTc//qZSgGImx2EL9tZkOw+DPdOETpiFiwnQJkyAp4mnZ6H3eMRLr1LHax1DQV+OCDufvPc1I79duDICw+y0oXyQtP4O0xVfsaQksf+SiDPKecEbqILWY4Os807X62tMqJZByHYMiD64P0nqIYLTL4fnkUL5GOwSh/opV9WhuTPP0GPZOuoLedaIA7c7oDStrt/0TYt6/88ufUq4NLUKmj441qvCw5NjjSizFGoePQsGIz5GrhXsvy4RdnTSREWDjPzLwIoZVFs3hRiywe6hKS3ggR/LeLpUVNxGNbC4pDSMlq2v9xU5lDfxSSJ4/cFIqDqci8PiMuEEmHZn7f30q1V0kEffB13jK2iVLZXxcq08wBuwOtzCS6Hkt36zTAqGkDdlG6nOk2HtjQL3MwvXMitBOh2JyDIdXeYJjm0X3fJ4COX/tnrZC5jVqOD/p29xlig5SGfWEf/OfiFIZxzGx4NrzBpx9pwtpB+lL0vuDeFCz/V8ETiclp5GZukwW3hfb+TJ3tbdzGbFoDWLqmlZmA3ag4mse2HewPODm4V34w/5Rz6hSTM2bSOf2ueoLQa5uRczNyaOq7StNXY/40SM+lc/shzJKCLaaFk1ky4ctDSH4QdSIGyQr9wnqkPEz9gbukPtp3FAuEikXm/f7vOb8UynV4Cy492XQ3EpkzSTNpJ0VWkBRTavnq3afaV6bSXPdjdjsvLOQNU37b/eFdPpxAwwjCc9M8ztMap0LDARfM6+GuoId8bsKslQ53wKgiEH2PvQwhGCpga/Jd3kcdh75rQuKSDzvrijSmqLxtQQ9Xm4bz7q0aXlQYmdOmRA8LnoUPyz9YVvU1afkkSU7unUnHPiaT1XPz0+est2E68ITogYYfnBkibuh3IXye4WamX/TmxekglDBfRret6L7/4RhOcDv/3kDA2U+U2ec9kImGgbgNfPpNKZKUOphW1eA/U2eM2eEaCbnPtKTEknxgBgwT/uVDyXCA+8Ja2TbY4kjHXQDCh6BSOlL3ib8kUSkJVXx5GsYe/slxWIp0K/w/FH9aQkS8MdC6IEaDi08xWbBHNpQAOELjL5ng/9r4ypyGd+9ohfZuhdpshjBgYP2yHbsrccUuUvpHwWIeef03cO0PWOxThz5fEGWU7h+JIrJnS3ySllqPwDoWYOHnd7As8TVYCQJ8aGE1jg6n+xy9DRFIpHMqDuo+Zilc0G28LI5iXunwJhi1ssr9k0KRJMJPIh9yMh9JSnbhzmLGmUtDNt07HEW9iSUKaiCugxTwaB6da3ct4Tc9DgLdPdo4RcD9bTRhgCEV2ySk0+/DfZfs+41PDMAtE2uotvO0Cl767J5uNJrywUJSC8bzz/lVqQGdFyPgzMeHXQwQWKcGeCZqqLQ4vCu/iVPmroM2C5ylZezSGAEJ9s0iPxjCFcBKUNUGdegS+jnPTXvcxXUaxtQxLx0R2selk6zS0wwrv1+pMNt57lpy4b8CoJ5xfh5q94u79wnk3zABjURKfsTdIT7rEipMiX+sbD0+brAF6B3DfHnt96cwoob9rTJFbWBmyePreeikMwjLS972JZQM+kB/y4NZHPBjpDEQrH99WjmM7db7GwMgGUOts8/4WLQrGFC4aRbBLUyOwzKagQBUGCcz9g6eRafTga/JZ6LT2gnR+h08IDm+ojfeOtbQOaGgKvf08iEzX28Pb1OwoDdJI0z5jOri9pu7cF3Do/k4TajwoBQzqBJyFC2OHjP7roIaOHMfmhF30CD42hrpsU98UChGCOzzThPNtfHlzuq5fahNk/ci2fYW0PHJpz/5+dlkM8kZ+I0goCo/vM/HPTIxJcVxP8/rjmSXBx988PaR5PiNUKCm/buaGT0HPJ5Khc8EdLISVR1wtdAX/lWS7exXSRFPIMvMPBDXWKRCrL1AJJcTI7kTFeIYWsBLLJl5qDOxzYJspPcQL/R5PMUuma3dkMA95LFfKcKyJpwe5vCWzT90d+1tLGw6ckijRNCBp6OpJia0ofXiw7ujrq0+2NX7nwKo9jsgP/aqW5QDnwy93IYZNfJ5Td1DbfKClyPUZ+AeRwi9yKAuV9oQ68l8CWAyHiSaI2zLnEkoeuN5lReocivWcm1DFLJE70COFx0IAIp0gBVIVeV8vMmk9/AiGXob9SekAOkckoHdyAU0BY/VSHmrU2//wwoTu3Qfa68jf/+v/w41xbs8Xx1Pmdug6NfBirDwvq1kzYSznOHD/m1QkDaJx77Q1hJNxTyQB11o7TsRPUC/noGbr+rU0YscNYeJE+kStuFSYXrp0lWxdxZyDyf2TPAH/bEwDr6ZQKfCtqqdDDxB2Gmy9woOemKEIloBDL4m/XMx865KuItw1OpbDD97kIKfURAwXksFhRLeUH6lkyCGLZ8w3wDdAWu9Np2Y/oA40rBb30ZWx2aUAxQOH58R+5uJhl4z9df+WXbr4MST23nYC9ufs4jX3jSbj7tZkRBYl/LjbrgQAgywdkPxlNJSkZMIlD5/x682w8oxNLZ0wFL952FTmipmknu7k76xbRRjGN2+ph2/cdrt4jOlXkkqZNY62hyGz5oAn+G9YyQHnO8NSk2TfyR01f+STM+5xlS5utlf96fSw3x3wjH/pXaF6E2+CXG8Ho/vrkJGKCuLTXTGR/7htgnjwdaqoqmRZ2ckX+Chmk5XFr30KXtA7ESQ50ItXUfUJO5qT6WCAvkytqU+haPYPdWPOU8FCY6j0pz/XcElF9P6VZiIP9Ll0NDE2kY6QAB8W9qAhNDcb6vmNZMvefnGodOmAAA==';
 //<LOGIC>
@@ -2432,6 +2597,10 @@ const seatify=h=>h.replace(/<div class="seat ([^"]*)" style="([^"]*)">([^<]*)<\/
 const _tH=tableH;tableH=function(o){return seatify(_tH(o));};
 const _rs=renderSpot;renderSpot=function(){_rs();const el=$('#gspot');if(!el) return;
   el.querySelectorAll('.seat:not(.sv2)').forEach(s=>{const l=s.textContent,c=s.className;s.classList.add('sv2');s.style.setProperty('--sc',s.classList.contains('me')?'#ffc93c':SEATC[l]||'#8a93a0');s.innerHTML=seatHTML(c,l);});};
+
+/* ---- deeper teaching blocks under every lesson card and in the summary sheet ---- */
+const _sc=showCard;showCard=function(st){_sc(st);const b=document.querySelector('#qbody .tbody');if(b&&Q&&Q.stage) b.insertAdjacentHTML('beforeend',deepH(Q.stage.id,st.i));};
+const _sheet=sheet;sheet=function(s){_sheet(s);document.querySelectorAll('#qbody .sheetc .tbody').forEach((b,i)=>b.insertAdjacentHTML('beforeend',deepH(s.id,i)));};
 
 /* ---- sounds: small synthesized tones, no audio files ---- */
 const SND={on:true,ctx:null};

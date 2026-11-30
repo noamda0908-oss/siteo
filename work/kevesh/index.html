@@ -2371,14 +2371,14 @@ const SFX={
   next(){tone(587,0,.08,'triangle',.13);tone(784,.07,.12,'triangle',.13);},
   right(){tone(784,0,.13,'triangle',.17);tone(1175,.1,.3,'triangle',.17);tone(1568,.1,.3,'sine',.06);},
   wrong(){/* a sheep bleat: buzzy voice, fast wobble, nasal filter */
-    const c=SND.ctx,t=c.currentTime,d=.62,o=c.createOscillator(),o2=c.createOscillator(),l=c.createOscillator(),lg=c.createGain(),tg=c.createGain(),tr=c.createGain(),
+    const c=SND.ctx,t=c.currentTime,d=.75,o=c.createOscillator(),o2=c.createOscillator(),l=c.createOscillator(),lg=c.createGain(),tg=c.createGain(),tr=c.createGain(),
       f1=c.createBiquadFilter(),f2=c.createBiquadFilter(),m=c.createGain(),g=c.createGain();
     o.type='sawtooth';o2.type='square';
-    [o,o2].forEach((x,i)=>{x.frequency.setValueAtTime(330*(i?1.005:1),t);x.frequency.linearRampToValueAtTime(410*(i?1.005:1),t+.09);x.frequency.linearRampToValueAtTime(300*(i?1.005:1),t+d);});
-    l.type='sine';l.frequency.setValueAtTime(11,t);l.frequency.linearRampToValueAtTime(15,t+d);
-    lg.gain.value=22;l.connect(lg);lg.connect(o.frequency);lg.connect(o2.frequency);
+    [o,o2].forEach((x,i)=>{x.frequency.setValueAtTime(185*(i?1.005:1),t);x.frequency.linearRampToValueAtTime(225*(i?1.005:1),t+.09);x.frequency.linearRampToValueAtTime(165*(i?1.005:1),t+d);});
+    l.type='sine';l.frequency.setValueAtTime(9,t);l.frequency.linearRampToValueAtTime(12,t+d);
+    lg.gain.value=13;l.connect(lg);lg.connect(o.frequency);lg.connect(o2.frequency);
     tg.gain.value=.38;tr.gain.value=.62;l.connect(tg);tg.connect(tr.gain);
-    f1.type='bandpass';f1.frequency.value=950;f1.Q.value=2.2;f2.type='bandpass';f2.frequency.value=2300;f2.Q.value=3.5;
+    f1.type='bandpass';f1.frequency.value=720;f1.Q.value=2.2;f2.type='bandpass';f2.frequency.value=1750;f2.Q.value=3.5;
     o.connect(tr);o2.connect(m);m.gain.value=.35;m.connect(tr);tr.connect(f1);tr.connect(f2);f1.connect(g);f2.connect(g);
     g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.55,t+.05);g.gain.setValueAtTime(.55,t+d-.2);g.gain.exponentialRampToValueAtTime(.0001,t+d);
     g.connect(c.destination);[o,o2,l].forEach(x=>{x.start(t);x.stop(t+d+.05);});},

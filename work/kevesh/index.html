@@ -472,6 +472,66 @@ nav button svg [stroke="#fff"]{stroke:var(--felt-d)}
 #gres:empty{display:none}
 #gres .gres{margin:0;border-radius:22px 22px 0 0;animation:sheet .3s ease-out}
 @keyframes sheet{from{transform:translateY(40%);opacity:0}}
+
+/* ===== dark charcoal theme (matches the club app) ===== */
+:root{color-scheme:dark;--bg:#1a1c20;--ink:#eef0f3;--mute:#9aa0a8;--line:#31353b;--soft:#23262b;--card:#212428}
+body,#app,.over{background:var(--bg);color:var(--ink)}
+#gs{background:rgba(0,0,0,.6)!important}#gs>div{background:var(--card)!important}
+.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line);box-shadow:0 5px 0 #111315}
+.btn[disabled]{background:#2a2d32;color:#6b7078;box-shadow:0 5px 0 #15171a}
+.opt{background:var(--card);border-color:var(--line);box-shadow:0 4px 0 #111315;color:var(--ink)}
+.opt.sel{border-color:#4d94ff;background:#162844;box-shadow:0 4px 0 #0f1c30;color:#a9ccff}
+.opt.right{border-color:#2fb24f;background:#12301f;box-shadow:0 4px 0 #0b2015;color:#7fe6a4}
+.opt.wrong{border-color:#ff6b72;background:#3a1518;box-shadow:0 4px 0 #260d0f;color:#ffb3b3}
+#qfoot{border-top-color:var(--line)}
+#qfoot.good{background:#12301f;border-color:#12301f}#qfoot.bad{background:#3a1518;border-color:#3a1518}
+#qfoot .v{color:#7fe6a4}#qfoot.bad .v{color:#ff9aa0}
+#qfoot.good .ex{color:#cdf5dc}#qfoot.bad .ex{color:#ffd3d3}
+.qq b,.tbody strong,.tbody td.n,.bigpct,.mod .acc.has,.sheetc h3 .num{color:#7fe6a4}
+.plan li::marker{color:#7fe6a4}
+.bubble{border-color:var(--line);background:var(--card)}.bubble::after{background:var(--card);border-color:var(--line)}
+.rule{background:#2e2710;border-color:#6b5516;color:#f6e7b0}.rule::before{color:#f3d37a}
+.calc{background:rgba(255,255,255,.07)}
+.tbody th,.tbody td{border-color:var(--line)}
+.potbox div{border-color:var(--line);background:var(--card)}.potbox b{color:var(--ink)}
+.lv,.mod,.urow{background:var(--card);border-color:var(--line);box-shadow:0 4px 0 #111315}
+.sum li,.sheetc,.pick,#gset{background:var(--card);border-color:var(--line)}
+.sum li span,.gi span,.basis p{color:#b8bec6}
+.mbar{background:var(--line)}
+.hintb{border-color:var(--line);color:#8fbaff}
+.hintbox{background:#152238;border-color:#2c4a78;color:#d5e4fb}.hintbox b{color:#8fbaff}
+.revcard{background:#2e2710;border-color:#6b5516;box-shadow:0 4px 0 #1c1808}.revcard small{color:#d8c98f}
+.tabs button{background:var(--card);border-color:var(--line);box-shadow:0 3px 0 #111315}
+.grid span{background:#26292e;color:#6c727b}
+#gq{background:var(--card);border-color:var(--line);color:var(--ink)}
+.gi{border-color:var(--line)}
+.end h1{color:#fff}
+.node{background:var(--bg);border-color:#383d45}
+.node .in{background:#262a2f;color:#4f555e}
+.node .lk{background:var(--bg);color:#6a7079}
+.node.cur .in{background:#12301f;color:#58d37f}
+.node.done .in{color:#fff}
+.track path{stroke:#30343a}
+.ulabel b{color:var(--ink)}
+#v-path{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='420'%3E%3Cg font-family='Arial' font-size='34'%3E%3Ctext x='30' y='70' fill='%2324272c'%3E%E2%99%A0%3C/text%3E%3Ctext x='230' y='40' fill='%232d2326' font-size='26'%3E%E2%99%A5%3C/text%3E%3Ctext x='250' y='250' fill='%2324272c' font-size='24'%3E%E2%99%A3%3C/text%3E%3Ctext x='40' y='330' fill='%232d2326' font-size='30'%3E%E2%99%A6%3C/text%3E%3C/g%3E%3C/svg%3E")}
+.gchip{border-color:var(--line)}
+.gstep button{background:var(--bg);border-color:var(--line);box-shadow:0 3px 0 #111315}
+.grow+.grow{border-color:var(--line)}
+.gres{color:var(--ink)}
+.gres.good{background:#12301f}.gres.bad{background:#3a1518}.gres.mid{background:#33290c}
+.gres .v{color:#7fe6a4}.gres.bad .v{color:#ff9aa0}.gres.mid .v{color:#f3d37a}
+.gres .v small{color:var(--ink)}
+.gstats div,.ginfo,.basis,.gres>div[style*="background:#fff"]{background:var(--bg)!important}
+.ginfo li+li{border-color:var(--line)}
+.basis summary{color:#8fbaff}
+#gres #gnext{box-shadow:0 5px 0 var(--green-d),0 -8px 16px rgba(0,0,0,.35)}
+.gscore{color:#f3d37a}
+.tile{background:var(--card)}
+.tile b{filter:brightness(1.35)}
+.pc{border-color:#cfd5de;box-shadow:0 3px 0 rgba(0,0,0,.4)}
+/* the sheep clip sits on its own light backdrop: show it as a round sticker */
+.sc img,.shimg{clip-path:ellipse(50% 45.5% at 50% 53%)}
+.teach{align-items:center}
 @media (max-width:360px){.pc.sm{width:36px;height:50px}.qq{font-size:21px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -1600,7 +1660,7 @@ function renderRange(){
 function pickCell(k){
   const inR=RANGE[rPos].has(k),kind=k.length===2?'זוג ביד':k[2]==='s'?'סוטד, שני הקלפים מאותה צורה':'אופסוט, צורות שונות';
   const where=PRE_ORDER.filter(p=>RANGE[p].has(k));
-  $('#rpick').innerHTML=`<b>${B(k)}</b> · ${kind}. מ-${B(rPos)}: <b style="color:${inR?'var(--green-d)':'var(--red-d)'}">${inR?'פותחים ברייז':'זורקים'}</b>.<br><span class="mute">${where.length?'נפתחת מ: '+B(where.join(', ')):'לא נפתחת מאף עמדה.'}</span>`;
+  $('#rpick').innerHTML=`<b>${B(k)}</b> · ${kind}. מ-${B(rPos)}: <b style="color:${inR?'#7fe6a4':'#ff9aa0'}">${inR?'פותחים ברייז':'זורקים'}</b>.<br><span class="mute">${where.length?'נפתחת מ: '+B(where.join(', ')):'לא נפתחת מאף עמדה.'}</span>`;
   document.querySelectorAll('#rgrid span').forEach(s=>s.classList.toggle('mark',s.dataset.k===k));
 }
 

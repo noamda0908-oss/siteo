@@ -424,6 +424,39 @@ nav button svg [stroke="#fff"]{stroke:var(--felt-d)}
 .tb-stack{position:absolute;display:flex;flex-direction:column-reverse;transform:translate(-50%,-50%);z-index:1}
 .tb-stack i{width:15px;height:6px;border-radius:50%/60%;margin-top:-3px;border:1px solid rgba(0,0,0,.4);background:#c8323c}
 .tb-stack i:nth-child(2){background:#f3d37a}.tb-stack i:nth-child(3){background:#1F2A37}.tb-stack i:nth-child(4){background:#c8323c}
+
+/* one-screen table trainer */
+#app.g #top{display:none}
+#app.g main{padding:8px 12px 8px;overflow:hidden}
+#v-game.on{height:100%;gap:6px;position:relative}
+#gbar{display:flex;gap:6px;align-items:center;flex:none}
+.gpill{display:flex;align-items:center;gap:5px;padding:6px 10px;border-radius:99px;background:var(--felt-d);color:#fff;font-size:12.5px;font-weight:700;border:1.5px solid var(--gold2);white-space:nowrap}
+.gscore{margin-inline-start:auto;font-family:var(--display);font-weight:800;color:var(--felt-d);font-size:16px}
+#gspot{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.gtable{flex:1;min-height:280px;position:relative;width:100%;max-width:420px;margin:0 auto 12px}
+.gtable .tb-rail{inset:4.5% 5.5%}
+.gtable .tb-logo{width:40%;opacity:.2}
+.g-info{position:absolute;left:50%;top:14%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:1px;color:#e6fffb;font-size:12.5px;white-space:nowrap;z-index:1}
+.g-info b{font-family:var(--display);font-weight:800;font-size:16px;color:#fff}
+.g-pot{position:absolute;left:50%;top:26.5%;transform:translateX(-50%);background:rgba(8,30,28,.72);color:#fff;border:1.5px solid #d4a94a;border-radius:99px;padding:3px 14px;font-size:13.5px;font-weight:700;white-space:nowrap;z-index:1}
+.g-pot b{color:#f3d37a;font-size:15px}
+.g-pot.bet{border-color:#ff6b72;background:rgba(60,12,16,.8)}
+.g-board{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);z-index:1}
+.g-board .pc.sm{width:39px;height:55px;box-shadow:0 3px 5px rgba(0,0,0,.4);border-color:#fff}
+.g-hero{position:absolute;left:50%;top:76%;transform:translate(-50%,-50%);z-index:3}
+.g-hero .pc{width:56px;height:78px;border-color:#fff;box-shadow:0 4px 8px rgba(0,0,0,.45)}
+.g-hero .pc:first-child{transform:rotate(-5deg)}.g-hero .pc+.pc{transform:rotate(5deg);margin-inline-start:-6px}
+.g-q{font-size:15px;text-align:center;flex:none;line-height:1.35}
+.g-st{display:block;font-size:12.5px;color:var(--mute);font-weight:700}
+.gtable .seat.me::after{display:none}
+#gres #gnext{position:sticky;bottom:6px;box-shadow:0 5px 0 var(--green-d),0 -6px 14px rgba(255,255,255,.6)}
+.g-q b{font-family:var(--display);font-weight:800}
+#gacts{flex:none}
+#gacts .opt{min-height:50px;padding:10px 6px}
+#gres{position:absolute;left:-12px;right:-12px;bottom:-8px;max-height:80%;overflow-y:auto;z-index:6;border-radius:22px 22px 0 0;box-shadow:0 -10px 26px rgba(0,0,0,.3)}
+#gres:empty{display:none}
+#gres .gres{margin:0;border-radius:22px 22px 0 0;animation:sheet .3s ease-out}
+@keyframes sheet{from{transform:translateY(40%);opacity:0}}
 @media (max-width:360px){.pc.sm{width:36px;height:50px}.qq{font-size:21px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -451,10 +484,9 @@ nav button svg [stroke="#fff"]{stroke:var(--felt-d)}
   <div class="mods" id="mods"></div>
 </section>
 <section class="view" id="v-game">
-  <h2>שולחן אימון</h2>
-  <p class="mute" style="margin-top:-12px;font-size:14.5px">בוחרים שולחן, עמדה ושלב. מקבלים יד אקראית, מחליטים, ורואים את האחוזים ואת המהלך המומלץ.</p>
-  <div id="gset"></div>
-  <div id="gspot" style="display:flex;flex-direction:column;gap:14px"></div>
+  <div id="gbar"></div>
+  <div id="gspot"></div>
+  <div id="gres"></div>
 </section>
 <section class="view" id="v-gloss">
   <h2>מילון מושגים</h2>
@@ -484,6 +516,8 @@ nav button svg [stroke="#fff"]{stroke:var(--felt-d)}
   <div id="qbody"></div>
   <div id="qfoot"></div>
 </div>
+
+<div class="over" id="gs" role="dialog" aria-label="הגדרות שולחן" style="background:rgba(10,20,15,.55);justify-content:flex-end"><div style="background:#fff;border-radius:22px 22px 0 0;padding:14px 18px 20px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:center;justify-content:space-between"><h3>הגדרות השולחן</h3><button id="gsx" class="x" style="font-size:22px;color:#8791a1" aria-label="סגור">✕</button></div><div id="gset"></div><button class="btn" id="gsok">סגור וחלק יד</button></div></div>
 
 <div class="over" id="us" role="dialog" aria-label="יחידות"><div class="qtop"><button class="x" id="usx" aria-label="סגור">✕</button><h2 style="flex:1">כל היחידות</h2></div><div id="uslist" style="flex:1;overflow-y:auto;padding:6px 18px 20px;display:flex;flex-direction:column;gap:10px"></div></div>
 
@@ -1507,7 +1541,7 @@ function deal(){const g=S.game,names=NAMES[g.n];if(g.pos!=='rand'&&!names.includ
   else{if(eq>=fair+.12){best='bet';ok=['bet'];}else if(eq>=fair+.06||(outs>=8)){best='check';ok=['check','bet'];}else{best='check';ok=['check'];}}
   GM={names,hero,street,m,vils,order,ip,sc,bettor,P,B,hole,board,eq,sco,outs,fair,req,best,ok,done:false};renderSpot();}
 const ACT={fold:'פולד',call:'קול',raise:'רייז',check:'צ׳ק',bet:'הימור'};
-function renderSpot(){if(GM.pre) return renderPre();const g=GM,folded=g.names.filter(p=>p!==g.hero&&!g.vils.includes(p));
+function renderSpotOld(){const g=GM,folded=g.names.filter(p=>p!==g.hero&&!g.vils.includes(p));
   const sit={first:'אתה הראשון לדבר.',checked:'כל מי שלפניך עשה צ׳ק.',bet:`${B(g.bettor)} הימר ${g.B}.`,xr:`עשית צ׳ק, ו-${B(g.bettor)} הימר ${g.B}.`}[g.sc];
   const acts=g.bettor?['fold','call','raise']:['check','bet'];
   $('#gspot').innerHTML=`<div class="gsit"><b>${STREETS[g.street][0]}</b> · אתה ב-${B(g.hero)}, ${g.ip?'<span style="color:var(--green)">בעמדה</span> (מדבר אחרון)':'<span style="color:var(--red)">מחוץ לעמדה</span>'} · ${g.m===1?'יריב אחד':g.m+' יריבים'}</div>
@@ -1518,7 +1552,7 @@ function renderSpot(){if(GM.pre) return renderPre();const g=GM,folded=g.names.fi
     <div class="opts ${acts.length===3?'c3':''}" id="gacts">${acts.map(a=>`<button class="opt" data-gact="${a}">${ACT[a]}</button>`).join('')}</div><div id="gres"></div>`;}
 function gameAnswer(a){const g=GM;if(g.done) return;g.done=true;
   if(g.pre){const ok=preAnswer(a);GS.n++;if(ok){GS.ok++;S.xp+=10;}const m=S.mods.pre||(S.mods.pre={n:0,ok:0});m.n++;if(ok) m.ok++;touchDay();save();renderTop();
-    $('#gres .gres').insertAdjacentHTML('beforeend',`<button class="btn" id="gnext">יד הבאה</button><div class="mute" style="text-align:center;font-size:13px">${GS.ok} טובות מתוך ${GS.n} בסבב הזה</div>`);$('#gnext').scrollIntoView({behavior:'smooth',block:'end'});return;}
+    $('#gres .gres').insertAdjacentHTML('beforeend',`<button class="btn" id="gnext">יד הבאה</button><div class="mute" style="text-align:center;font-size:13px">${GS.ok} טובות מתוך ${GS.n} בסבב הזה</div>`);$('#gres').scrollTop=0;return;}
   const good=a===g.best,okay=g.ok.includes(a),e=Math.round(g.eq*100),r=Math.round(g.req*100);
   document.querySelectorAll('#gacts .opt').forEach(b=>{b.disabled=true;const x=b.dataset.gact;if(x===g.best) b.classList.add('right');else if(x===a&&!okay) b.classList.add('wrong');else if(x===a) b.classList.add('sel');});
   GS.n++;if(okay){GS.ok++;S.xp+=10;}const mm=S.mods.post||(S.mods.post={n:0,ok:0});mm.n++;if(okay) mm.ok++;touchDay();save();renderTop();
@@ -1538,7 +1572,7 @@ function gameAnswer(a){const g=GM;if(g.done) return;g.done=true;
     <ul class="ginfo"><li><span>היד שלך עכשיו</span><b>${describe(g.sco)}</b></li><li><span>דרו</span><b>${drawTxt}</b></li><li><span>עמדה</span><b>${g.ip?'בעמדה':'מחוץ לעמדה'}</b></li>${g.bettor?`<li><span>החישוב</span><b class="ltr">${g.B} ÷ ${g.P+2*g.B} = ${r}%</b></li>`:''}</ul>
     <p>${why}</p><details class="basis"><summary>על מה ההמלצה מבוססת?</summary><p>${g.bettor?`<b>1.</b> המחשב מחלק 1,300 פעמים קלפים אקראיים ליריבים ומשלים את הלוח, וסופר בכמה מהפעמים ניצחת. כך מתקבל ${e}%. למי שהימר הוא נותן בעיקר ידיים שהגיוני להמר איתן: זוג טוב ומעלה או דרו, ומעט בלופים.<br><b>2.</b> הוא מחשב כמה הקופה דורשת: ${g.B} ÷ ${g.P+2*g.B} = ${r}%.<br><b>3.</b> הכלל: סיכוי של 72% ומעלה: רייז. סיכוי גבוה מהנדרש: קול. נמוך מהנדרש: פולד. הפרש של עד 3 נקודות נחשב גבולי.`:`<b>1.</b> המחשב מחלק 1,300 פעמים קלפים אקראיים ליריבים ומשלים את הלוח, וסופר בכמה מהפעמים ניצחת. כך מתקבל ${e}%.<br><b>2.</b> הוא משווה לחלק שווה בקופה: מול ${g.m===1?'יריב אחד':g.m+' יריבים'} זה ${Math.round(g.fair*100)}%.<br><b>3.</b> הכלל: 12 נקודות ומעלה מעל החלק השווה: הימור. פחות מזה: צ׳ק. עם דרו של 8 אאוטים ומעלה, גם הימור נחשב סביר.`}<br>זה חישוב מתמטי לפי כללים קבועים. הוא לא יודע איך יריב מסוים משחק, והוא לא סולבר.</p></details>
     <button class="btn" id="gnext">יד הבאה</button><div class="mute" style="text-align:center;font-size:13px">${GS.ok} טובות מתוך ${GS.n} בסבב הזה</div></div>`;
-  $('#gnext').scrollIntoView({behavior:'smooth',block:'end'});}
+  $('#gres').scrollTop=0;}
 
 /* ================= ranges ================= */
 let rPos='UTG';
@@ -1557,7 +1591,9 @@ function pickCell(k){
 
 /* ================= wiring ================= */
 document.addEventListener('click',e=>{
-  const t=e.target.closest('#units,#usx,[data-unit],[data-gn],[data-gpos],[data-gst],[data-gact],#gnext,[data-ob],[data-stage],[data-read],[data-again],[data-review],[data-free],[data-tab],[data-pos],.opt,#check,#hint,#qnext,#qx,#qhome,#cnext,#cskip,#tgo,#chlv,#rgrid span');if(!t) return;
+  const t=e.target.closest('[data-gopen],#gsx,#gsok,#units,#usx,[data-unit],[data-gn],[data-gpos],[data-gst],[data-gact],#gnext,[data-ob],[data-stage],[data-read],[data-again],[data-review],[data-free],[data-tab],[data-pos],.opt,#check,#hint,#qnext,#qx,#qhome,#cnext,#cskip,#tgo,#chlv,#rgrid span');if(!t) return;
+  if(t.dataset.gopen){renderGameSet();$('#gs').classList.add('on');return;}
+  if(t.id==='gsx'||t.id==='gsok'){$('#gs').classList.remove('on');return;}
   if(t.id==='units'){renderUnits();$('#us').classList.add('on');return;}
   if(t.id==='usx'){$('#us').classList.remove('on');return;}
   if(t.dataset.unit){$('#us').classList.remove('on');document.querySelector('nav [data-tab="path"]').click();const el=$('#unit'+t.dataset.unit);if(el) el.scrollIntoView({block:'start'});return;}
@@ -1565,7 +1601,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.gpos){S.game.pos=t.dataset.gpos;save();renderGameSet();return deal();}
   if(t.dataset.gst){S.game.street=t.dataset.gst;save();renderGameSet();return deal();}
   if(t.dataset.gact) return gameAnswer(t.dataset.gact);
-  if(t.id==='gnext'){deal();$('#main').scrollTop=$('#gspot').offsetTop-10;return;}
+  if(t.id==='gnext'){deal();return;}
   if(t.dataset.ob==='zero'){setStart(0);$('#ob').classList.remove('on');renderAll();const c=$('#curnode');if(c) c.scrollIntoView({block:'center'});return;}
   if(t.dataset.ob==='test') return startPlace();
   if(t.id==='chlv'){$('#us').classList.remove('on');$('#ob').classList.add('on');return;}
@@ -1580,7 +1616,7 @@ document.addEventListener('click',e=>{
   if(t.id==='tgo'||t.id==='qnext') return step();
   if(t.id==='check') return check();
   if(t.dataset.tab){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b===t));
-    document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t.dataset.tab));$('#main').scrollTop=0;if(t.dataset.tab==='game'&&!GM){renderGameSet();deal();}return;}
+    document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t.dataset.tab));$('#app').classList.toggle('g',t.dataset.tab==='game');$('#main').scrollTop=0;if(t.dataset.tab==='game'&&!GM){renderGameSet();deal();}return;}
   if(t.dataset.pos){rPos=t.dataset.pos;renderRange();return;}
   if(t.classList.contains('opt')) return select(+t.dataset.i);
   if(t.id==='qx'||t.id==='qhome') return closeQ();
@@ -1596,6 +1632,27 @@ function tableH({n=6,hero,labels=true,folded=[],hit=-1,vil=null,ord=null}){
     h+=`<div class="seat ${i===0?'me':''} ${isV?'vil':''} ${out?'fold':''} ${hit===i?'hit':''}" style="left:${x}%;top:${y}%">${labels?p:(i===0?'?':'')}</div>`;
     if(i===btn) h+=`<div class="dbtn" style="left:${50+33*Math.cos(a+.36)}%;top:${50+38*Math.sin(a+.36)}%">D</div>`;}
   return h+'</div>';}
+function renderSpot(){const g=GM,names=g.names,n=names.length,btn=(n-names.indexOf(g.hero))%n,pre=!!g.pre;
+  const folded=pre?g.folded:names.filter(p=>p!==g.hero&&!g.vils.includes(p)),vils=pre?(g.raiser?[g.raiser]:[]):g.vils;
+  $('#gres').innerHTML='';
+  $('#gbar').innerHTML=`<button class="gpill" data-gopen="1"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm9 3.5-2.2-.7a7 7 0 0 0-.7-1.7l1-2.1-1.6-1.6-2.1 1a7 7 0 0 0-1.7-.7L13 3h-2l-.7 2.2a7 7 0 0 0-1.7.7l-2.1-1-1.6 1.6 1 2.1a7 7 0 0 0-.7 1.7L3 11v2l2.2.7c.2.6.4 1.2.7 1.7l-1 2.1 1.6 1.6 2.1-1c.5.3 1.1.5 1.7.7L11 21h2l.7-2.2c.6-.2 1.2-.4 1.7-.7l2.1 1 1.6-1.6-1-2.1c.3-.5.5-1.1.7-1.7L21 13z" fill="currentColor"/></svg>${S.game.n} שחקנים</button><button class="gpill" data-gopen="1">עמדה: ${S.game.pos==='rand'?'אקראי':B(S.game.pos)}</button><button class="gpill" data-gopen="1">שלב: ${S.game.street==='rand'?'אקראי':STREETS[S.game.street][0]}</button><span class="gscore num">${GS.ok}/${GS.n}</span>`;
+  let h='<div class="gtable"><div class="tb-rail"><div class="tb-felt"><img class="tb-logo" src="'+IMG_LOGO+'" alt=""></div></div>';
+  for(let i=0;i<n;i++){const a=(90+i*360/n)*Math.PI/180,cx=Math.cos(a),sy=Math.sin(a),p=names[(i-btn+n)%n],out=folded.includes(p),isV=vils.includes(p);
+    if(!out&&i>0){h+=`<span class="tb-cards" style="left:${50+29*cx}%;top:${50+33.5*sy}%"><i></i><i></i></span>`;
+      h+=`<span class="tb-stack" style="left:${50+29*cx+(Math.abs(cx)<.3?12:0)}%;top:${50+33.5*sy+(Math.abs(cx)<.3?0:6)}%"><i></i><i></i><i></i><i></i></span>`;}
+    h+=`<div class="seat ${i===0?'me':''} ${isV?'vil':''} ${out?'fold':''}" style="left:${50+43*cx}%;top:${50+46.5*sy}%">${p}</div>`;
+    if(i===btn) h+=`<div class="dbtn" style="left:${50+34*Math.cos(a+.34)}%;top:${50+39*Math.sin(a+.34)}%">D</div>`;}
+  const street=pre?'לפני הפלופ':STREETS[g.street][0];
+  const info=pre?`אתה ב-${B(g.hero)}`:`אתה ב-${B(g.hero)} · ${g.ip?'בעמדה':'מחוץ לעמדה'}`;
+  if(pre) h+=g.facing?`<div class="g-pot bet">${B(g.raiser)} פתח ברייז</div>`:`<div class="g-pot">הבליינדים בקופה</div>`;
+  else h+=`<div class="g-pot">קופה <b class="num">${g.P}</b></div>${g.bettor?`<div class="g-pot bet" style="top:32.5%">${B(g.bettor)} הימר <b class="num">${g.B}</b></div>`:''}<div class="g-board">${cardsH(g.board,'sm')}</div>`;
+  h+=`<div class="g-hero">${cardsH(g.hole,'',false)}</div></div>`;
+  const sit=pre?(g.facing?`${B(g.raiser)} פתח ברייז${g.folded.length?', והשאר לפניך זרקו':''}.`:g.folded.length?'כל מי שלפניך זרק.':'אתה הראשון לדבר.')
+    :{first:'אתה הראשון לדבר.',checked:'כל מי שלפניך עשה צ׳ק.',bet:`${B(g.bettor)} הימר ${g.B}.`,xr:`עשית צ׳ק, ו-${B(g.bettor)} הימר ${g.B}.`}[g.sc];
+  const acts=pre?(g.facing?['fold','call','raise']:['fold','raise']):g.bettor?['fold','call','raise']:['check','bet'];
+  h+=`<div class="g-q"><span class="g-st">${street} · ${info}</span>${sit} <b>מה הכי כדאי?</b></div><div class="opts ${acts.length===3?'c3':''}" id="gacts">${acts.map(a=>`<button class="opt" data-gact="${a}">${ACT[a]}</button>`).join('')}</div>`;
+  $('#gspot').innerHTML=h;}
+function renderPre(){return renderSpot();}
 $('#gq').addEventListener('input',e=>renderGloss(e.target.value));
 $('#ob-sheep').innerHTML=sheep('hi');document.documentElement.style.setProperty('--logo','url('+IMG_LOGO+')');$('#lg').src=IMG_LOGO;$('#lg2').src=IMG_LOGO;$('#lg0').src=IMG_LOGO;
 (function(){const sp=$('#splash');let seen=false;try{seen=sessionStorage.getItem('kv-splash');sessionStorage.setItem('kv-splash','1');}catch(e){}if(seen){sp.remove();return;}setTimeout(()=>sp.classList.add('out'),1500);setTimeout(()=>sp.remove(),2100);})();

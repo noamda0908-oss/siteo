@@ -426,14 +426,14 @@ nav button svg [stroke="#fff"]{stroke:var(--felt-d)}
 .tb-stack i:nth-child(2){background:#f3d37a}.tb-stack i:nth-child(3){background:#1F2A37}.tb-stack i:nth-child(4){background:#c8323c}
 
 /* one-screen table trainer */
-#app.g #top{padding:8px 18px 7px;gap:6px}
-#app.g main{padding:6px 12px 6px;overflow:hidden}
+#app.g main{padding:8px 12px 6px;overflow:hidden}
 #v-game.on{height:100%;gap:6px;position:relative}
 #gbar{display:flex;gap:6px;align-items:center;flex:none}
 .gpill{display:flex;align-items:center;gap:5px;padding:6px 10px;border-radius:99px;background:var(--felt-d);color:#fff;font-size:12.5px;font-weight:700;border:1.5px solid var(--gold2);white-space:nowrap}
 .gscore{margin-inline-start:auto;font-family:var(--display);font-weight:800;color:var(--felt-d);font-size:16px}
-#gspot{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
-.gtable{flex:1;min-height:240px;position:relative;width:100%;max-width:420px;margin:0 auto 12px}
+#gspot{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
+.gwrap{flex:1;min-height:0;display:flex;justify-content:center;padding-bottom:12px}
+.gtable{height:100%;aspect-ratio:10/13.2;position:relative;max-width:100%;flex:none}
 .gtable .tb-rail{inset:4.5% 5.5%}
 .gtable .tb-logo{width:40%;opacity:.2}
 .g-info{position:absolute;left:50%;top:14%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:1px;color:#e6fffb;font-size:12.5px;white-space:nowrap;z-index:1}
@@ -447,16 +447,18 @@ nav button svg [stroke="#fff"]{stroke:var(--felt-d)}
 .g-hero{position:absolute;left:50%;top:76%;transform:translate(-50%,-50%);z-index:3}
 .g-hero .pc{width:56px;height:78px;border-color:#fff;box-shadow:0 4px 8px rgba(0,0,0,.45)}
 .g-hero .pc:first-child{transform:rotate(-5deg)}.g-hero .pc+.pc{transform:rotate(5deg);margin-inline-start:-6px}
-.gtable.tight .g-pots{top:29%}
-.gtable.tight .g-pot{font-size:12px;padding:2px 10px}
+.gtable.tight .g-pots{top:28%;gap:4px}
+.gtable.tight .g-pot{font-size:11px;padding:2px 8px}
 .gtable.tight .g-pot b{font-size:13px}
-.gtable.tight .g-board{top:50%}
-.gtable.tight .g-board .pc.sm{width:33px;height:46px}
+.gtable.tight .g-board{top:47%}
+.gtable.tight .g-board .cards{gap:3px}
+.gtable.tight .g-board .pc.sm{width:31px;height:44px}
 .gtable.tight .g-board .pc.sm b{font-size:17px}.gtable.tight .g-board .pc.sm i{font-size:14px}
 .gtable.tight .g-hero{top:79%}
 .gtable.tight .g-hero .pc{width:44px;height:60px}
 .gtable.tight .g-hero .pc b{font-size:23px}.gtable.tight .g-hero .pc i{font-size:18px}
-.gtable.tight .seat{width:42px;height:42px;margin:-21px 0 0 -21px;font-size:11.5px}
+.gtable.tight .seat{width:40px;height:40px;margin:-20px 0 0 -20px;font-size:11px}
+.gtable.tight .tb-rail{padding:11px}
 .gtable.tight .tb-cards i{width:20px;height:28px}
 .gtable.tight .tb-stack{display:none}
 .g-q{font-size:15px;text-align:center;flex:none;line-height:1.35}
@@ -464,9 +466,9 @@ nav button svg [stroke="#fff"]{stroke:var(--felt-d)}
 .gtable .seat.me::after{display:none}
 #gres #gnext{position:sticky;bottom:6px;box-shadow:0 5px 0 var(--green-d),0 -6px 14px rgba(255,255,255,.6)}
 .g-q b{font-family:var(--display);font-weight:800}
-#gacts{flex:none}
+.g-act{flex:none;display:flex;flex-direction:column;gap:6px}
 #gacts .opt{min-height:50px;padding:10px 6px}
-#gres{position:absolute;left:-12px;right:-12px;bottom:-8px;max-height:80%;overflow-y:auto;z-index:6;border-radius:22px 22px 0 0;box-shadow:0 -10px 26px rgba(0,0,0,.3)}
+#gres{position:absolute;left:-12px;right:-12px;bottom:-6px;max-height:84%;overflow-y:auto;z-index:6;border-radius:22px 22px 0 0;box-shadow:0 -10px 26px rgba(0,0,0,.3)}
 #gres:empty{display:none}
 #gres .gres{margin:0;border-radius:22px 22px 0 0;animation:sheet .3s ease-out}
 @keyframes sheet{from{transform:translateY(40%);opacity:0}}
@@ -1649,7 +1651,7 @@ function renderSpot(){const g=GM,names=g.names,n=names.length,btn=(n-names.index
   const folded=pre?g.folded:names.filter(p=>p!==g.hero&&!g.vils.includes(p)),vils=pre?(g.raiser?[g.raiser]:[]):g.vils;
   $('#gres').innerHTML='';
   $('#gbar').innerHTML=`<button class="gpill" data-gopen="1"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm9 3.5-2.2-.7a7 7 0 0 0-.7-1.7l1-2.1-1.6-1.6-2.1 1a7 7 0 0 0-1.7-.7L13 3h-2l-.7 2.2a7 7 0 0 0-1.7.7l-2.1-1-1.6 1.6 1 2.1a7 7 0 0 0-.7 1.7L3 11v2l2.2.7c.2.6.4 1.2.7 1.7l-1 2.1 1.6 1.6 2.1-1c.5.3 1.1.5 1.7.7L11 21h2l.7-2.2c.6-.2 1.2-.4 1.7-.7l2.1 1 1.6-1.6-1-2.1c.3-.5.5-1.1.7-1.7L21 13z" fill="currentColor"/></svg>${S.game.n} שחקנים</button><button class="gpill" data-gopen="1">עמדה: ${S.game.pos==='rand'?'אקראי':B(S.game.pos)}</button><button class="gpill" data-gopen="1">שלב: ${S.game.street==='rand'?'אקראי':STREETS[S.game.street][0]}</button><span class="gscore num">${GS.ok}/${GS.n}</span>`;
-  let h='<div class="gtable"><div class="tb-rail"><div class="tb-felt"><img class="tb-logo" src="'+IMG_LOGO+'" alt=""></div></div>';
+  let h='<div class="gwrap"><div class="gtable"><div class="tb-rail"><div class="tb-felt"><img class="tb-logo" src="'+IMG_LOGO+'" alt=""></div></div>';
   for(let i=0;i<n;i++){const a=(90+i*360/n)*Math.PI/180,cx=Math.cos(a),sy=Math.sin(a),p=names[(i-btn+n)%n],out=folded.includes(p),isV=vils.includes(p);
     if(!out&&i>0){h+=`<span class="tb-cards" style="left:${50+29*cx}%;top:${50+33.5*sy}%"><i></i><i></i></span>`;
       h+=`<span class="tb-stack" style="left:${50+29*cx+(Math.abs(cx)<.3?12:0)}%;top:${50+33.5*sy+(Math.abs(cx)<.3?0:6)}%"><i></i><i></i><i></i><i></i></span>`;}
@@ -1659,12 +1661,12 @@ function renderSpot(){const g=GM,names=g.names,n=names.length,btn=(n-names.index
   const info=pre?`אתה ב-${B(g.hero)}`:`אתה ב-${B(g.hero)} · ${g.ip?'בעמדה':'מחוץ לעמדה'}`;
   if(pre) h+=`<div class="g-pots">${g.facing?`<span class="g-pot bet">${B(g.raiser)} פתח ברייז</span>`:`<span class="g-pot">הבליינדים בקופה</span>`}</div>`;
   else h+=`<div class="g-pots"><span class="g-pot">קופה <b class="num">${g.P}</b></span>${g.bettor?`<span class="g-pot bet">${B(g.bettor)} הימר <b class="num">${g.B}</b></span>`:''}</div><div class="g-board">${cardsH(g.board,'sm')}</div>`;
-  h+=`<div class="g-hero">${cardsH(g.hole,'',false)}</div></div>`;
+  h+=`<div class="g-hero">${cardsH(g.hole,'',false)}</div></div></div>`;
   const sit=pre?(g.facing?`${B(g.raiser)} פתח ברייז${g.folded.length?', והשאר לפניך זרקו':''}.`:g.folded.length?'כל מי שלפניך זרק.':'אתה הראשון לדבר.')
     :{first:'אתה הראשון לדבר.',checked:'כל מי שלפניך עשה צ׳ק.',bet:`${B(g.bettor)} הימר ${g.B}.`,xr:`עשית צ׳ק, ו-${B(g.bettor)} הימר ${g.B}.`}[g.sc];
   const acts=pre?(g.facing?['fold','call','raise']:['fold','raise']):g.bettor?['fold','call','raise']:['check','bet'];
-  h+=`<div class="g-q"><span class="g-st">${street} · ${info}</span>${sit} <b>מה הכי כדאי?</b></div><div class="opts ${acts.length===3?'c3':''}" id="gacts">${acts.map(a=>`<button class="opt" data-gact="${a}">${ACT[a]}</button>`).join('')}</div>`;
-  $('#gspot').innerHTML=h;const tb=$('.gtable');if(tb) tb.classList.toggle('tight',tb.offsetHeight<350);}
+  h+=`<div class="g-act"><div class="g-q"><span class="g-st">${street} · ${info}</span>${sit} <b>מה הכי כדאי?</b></div><div class="opts ${acts.length===3?'c3':''}" id="gacts">${acts.map(a=>`<button class="opt" data-gact="${a}">${ACT[a]}</button>`).join('')}</div></div>`;
+  $('#gspot').innerHTML=h;const tb=$('.gtable');if(tb) tb.classList.toggle('tight',tb.offsetHeight<440);}
 function renderPre(){return renderSpot();}
 $('#gq').addEventListener('input',e=>renderGloss(e.target.value));
 $('#ob-sheep').innerHTML=sheep('hi');document.documentElement.style.setProperty('--logo','url('+IMG_LOGO+')');$('#lg').src=IMG_LOGO;$('#lg2').src=IMG_LOGO;$('#lg0').src=IMG_LOGO;

@@ -532,6 +532,33 @@ body,#app,.over{background:var(--bg);color:var(--ink)}
 /* the sheep clip sits on its own light backdrop: show it as a round sticker */
 .sc img,.shimg{clip-path:ellipse(50% 45.5% at 50% 53%)}
 .teach{align-items:center}
+
+/* equity calculator */
+#cplayers{display:flex;flex-direction:column;gap:10px}
+.cpl{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.cpl.me{border-color:#d4a94a}
+.cpl-h{display:flex;align-items:center;gap:8px;font-size:14px}
+.cpl-h b{font-family:var(--display);font-weight:800;font-size:16px}
+.cpl-h span{color:var(--mute);font-size:13px}
+.cdel{margin-inline-start:auto;color:var(--mute);font-size:16px;padding:2px 6px}
+.cpl-b{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cres{text-align:end;display:flex;flex-direction:column}
+.cres b{font-family:var(--display);font-weight:800;font-size:32px;line-height:1;color:#7fe6a4}
+.cres small{color:var(--mute);font-size:12.5px}
+.cbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;display:flex;direction:ltr}
+.cbar i{background:#2fb24f;height:100%}.cbar u{background:#f3d37a;height:100%}
+.cslot{width:44px;height:60px;border-radius:8px;border:2px dashed #4a5059;display:grid;place-items:center;background:rgba(255,255,255,.03);flex:none;padding:0}
+.cslot.full{border:0;background:none}
+.cslot.on{border:2.5px solid #f3d37a;box-shadow:0 0 0 3px rgba(243,211,122,.25)}
+.cslot .pc.sm{width:40px;height:56px;box-shadow:none}
+.crow2{display:flex;gap:8px;margin-top:-8px}
+.clbl{font-weight:700;font-size:14px;margin-bottom:8px}
+.cpickw{position:sticky;bottom:-30px;margin:0 -18px -30px;padding:10px 12px 12px;background:#15171a;border-top:2px solid var(--line);z-index:3}
+#cpick{display:grid;grid-template-columns:repeat(13,1fr);gap:3px;direction:ltr}
+.pk{aspect-ratio:10/14;border-radius:5px;background:#fff;color:#1b1f24;font-family:var(--display);font-weight:800;font-size:12.5px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0}
+.pk i{font-style:normal;font-size:11px;font-family:Arial,sans-serif}
+.pk.s1,.pk.s2{color:#e8323c}
+.pk[disabled]{opacity:.18}
 @media (max-width:360px){.pc.sm{width:36px;height:50px}.qq{font-size:21px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -564,9 +591,13 @@ body,#app,.over{background:var(--bg);color:var(--ink)}
   <div id="gres"></div>
 </section>
 <section class="view" id="v-gloss">
-  <h2>מילון מושגים</h2>
-  <input id="gq" type="search" placeholder="חיפוש מושג" aria-label="חיפוש מושג">
-  <div id="gl"></div>
+  <h2>מחשבון אחוזים</h2>
+  <p class="mute" style="margin-top:-12px;font-size:14.5px">בוחרים קלפים לכל שחקן, ואם רוצים גם קלפי שולחן. האחוזים מתעדכנים לבד. יריב בלי קלפים מקבל יד אקראית.</p>
+  <div id="cplayers"></div>
+  <div class="crow2"><button class="gchip" id="cadd">+ הוסף יריב</button><button class="gchip" id="cclear">נקה הכול</button></div>
+  <div><div class="clbl">קלפי השולחן <span class="mute">(לא חובה)</span></div><div id="cboard"></div></div>
+  <div id="cstat" class="mute" style="font-size:13px;text-align:center;min-height:20px"></div>
+  <div class="cpickw"><div id="cpick"></div></div>
 </section>
 <section class="view" id="v-range">
   <h2>אילו ידיים פותחים מכל עמדה</h2>
@@ -583,7 +614,7 @@ body,#app,.over{background:var(--bg);color:var(--ink)}
   <button data-tab="game"><svg viewBox="0 0 26 26"><ellipse cx="13" cy="13" rx="11" ry="7.5" fill="currentColor"/><circle cx="13" cy="13" r="3" fill="#fff"/></svg>שולחן</button>
   <button data-tab="free"><svg viewBox="0 0 26 26"><rect x="4" y="5" width="12" height="17" rx="2.5" fill="currentColor" transform="rotate(-10 10 13)"/><rect x="11" y="4" width="12" height="17" rx="2.5" fill="#fff" stroke="currentColor" stroke-width="2.4" transform="rotate(8 17 12)"/></svg>אימון</button>
   <button data-tab="range"><svg viewBox="0 0 26 26"><g fill="currentColor"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="10" y="3" width="6" height="6" rx="1.5"/><rect x="17" y="3" width="6" height="6" rx="1.5" opacity=".4"/><rect x="3" y="10" width="6" height="6" rx="1.5"/><rect x="10" y="10" width="6" height="6" rx="1.5" opacity=".4"/><rect x="17" y="10" width="6" height="6" rx="1.5" opacity=".4"/><rect x="3" y="17" width="6" height="6" rx="1.5" opacity=".4"/><rect x="10" y="17" width="6" height="6" rx="1.5" opacity=".4"/><rect x="17" y="17" width="6" height="6" rx="1.5" opacity=".4"/></g></svg>טווחים</button>
-  <button data-tab="gloss"><svg viewBox="0 0 26 26"><path d="M5 4h13a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3z" fill="currentColor"/><path d="M9 9h8M9 13h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>מילון</button>
+  <button data-tab="gloss"><svg viewBox="0 0 26 26"><circle cx="8" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="18" cy="18" r="3.6" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M20 5 6 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>מחשבון</button>
 </nav>
 
 <div class="over" id="quiz" role="dialog" aria-label="שיעור">
@@ -1675,7 +1706,12 @@ function pickCell(k){
 
 /* ================= wiring ================= */
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-gopen],#gsx,#gsok,#units,#usx,[data-unit],[data-gn],[data-gpos],[data-gst],[data-gact],#gnext,[data-ob],[data-stage],[data-read],[data-again],[data-review],[data-free],[data-tab],[data-pos],.opt,#check,#hint,#qnext,#qx,#qhome,#cnext,#cskip,#tgo,#chlv,#rgrid span');if(!t) return;
+  const t=e.target.closest('[data-cs],[data-pk],[data-cdel],#cadd,#cclear,[data-gopen],#gsx,#gsok,#units,#usx,[data-unit],[data-gn],[data-gpos],[data-gst],[data-gact],#gnext,[data-ob],[data-stage],[data-read],[data-again],[data-review],[data-free],[data-tab],[data-pos],.opt,#check,#hint,#qnext,#qx,#qhome,#cnext,#cskip,#tgo,#chlv,#rgrid span');if(!t) return;
+  if(t.dataset.cs) return calcSlot(t.dataset.cs);
+  if(t.dataset.pk){const q=t.dataset.pk.split(',');return calcPick(+q[0],+q[1]);}
+  if(t.dataset.cdel){CALC.players.splice(+t.dataset.cdel,1);CALC.sel=cSlots().find(x=>!cGet(x))||null;return renderCalc();}
+  if(t.id==='cadd'){CALC.players.push([null,null]);return renderCalc();}
+  if(t.id==='cclear'){CALC.players=[[null,null],[null,null]];CALC.board=[null,null,null,null,null];CALC.sel=['p',0,0];return renderCalc();}
   if(t.dataset.gopen){renderGameSet();$('#gs').classList.add('on');return;}
   if(t.id==='gsx'||t.id==='gsok'){$('#gs').classList.remove('on');return;}
   if(t.id==='units'){renderUnits();$('#us').classList.add('on');return;}
@@ -1737,10 +1773,51 @@ function renderSpot(){const g=GM,names=g.names,n=names.length,btn=(n-names.index
   h+=`<div class="g-act"><div class="g-q"><span class="g-st">${street} · ${info}</span>${sit} <b>מה הכי כדאי?</b></div><div class="opts ${acts.length===3?'c3':''}" id="gacts">${acts.map(a=>`<button class="opt" data-gact="${a}">${ACT[a]}</button>`).join('')}</div></div>`;
   $('#gspot').innerHTML=h;const tb=$('.gtable');if(tb) tb.classList.toggle('tight',tb.offsetHeight<440);}
 function renderPre(){return renderSpot();}
-$('#gq').addEventListener('input',e=>renderGloss(e.target.value));
+/* ---- equity calculator ---- */
+const CALC={players:[[null,null],[null,null]],board:[null,null,null,null,null],sel:['p',0,0],res:null,note:''};
+const cSlots=()=>{const o=[];CALC.players.forEach((pl,i)=>{o.push(['p',i,0],['p',i,1]);});for(let k=0;k<5;k++) o.push(['b',0,k]);return o;};
+const cGet=s=>s[0]==='p'?CALC.players[s[1]][s[2]]:CALC.board[s[2]];
+const cSet=(s,v)=>{if(s[0]==='p') CALC.players[s[1]][s[2]]=v;else CALC.board[s[2]]=v;};
+const cUsed=()=>[...CALC.players.flat(),...CALC.board].filter(Boolean);
+function calcCompute(){
+  const P=CALC.players,hero=P[0];CALC.res=null;
+  if(!hero[0]||!hero[1]){CALC.note='בחר את שני הקלפים שלך כדי להתחיל.';return;}
+  const used=cUsed(),rest=newDeck().filter(c=>!used.some(x=>x.r===c.r&&x.s===c.s)),board=CALC.board.filter(Boolean);
+  const holes=[];P.forEach((pl,i)=>pl.forEach((c,k)=>{if(!c) holes.push([i,k]);}));
+  const needB=5-board.length,unk=needB+holes.length,n=P.length,win=new Array(n).fill(0),tie=new Array(n).fill(0);let total=0;
+  const run=cards=>{const hands=P.map(pl=>pl.slice());holes.forEach((h,j)=>{hands[h[0]][h[1]]=cards[j];});
+    const bd=board.concat(cards.slice(holes.length)),sc=hands.map(h=>evalHand([...h,...bd]));let best=sc[0];
+    for(let i=1;i<n;i++) if(cmp(sc[i],best)>0) best=sc[i];const w=[];for(let i=0;i<n;i++) if(cmp(sc[i],best)===0) w.push(i);
+    if(w.length===1) win[w[0]]++;else w.forEach(i=>tie[i]++);total++;};
+  if(unk===0){run([]);CALC.note='כל הקלפים פתוחים. זו התוצאה הסופית.';}
+  else if(unk===1){rest.forEach(c=>run([c]));CALC.note='חישוב מדויק: כל '+total+' האפשרויות.';}
+  else if(unk===2){for(let i=0;i<rest.length;i++)for(let j=0;j<rest.length;j++) if(i!==j) run([rest[i],rest[j]]);CALC.note='חישוב מדויק: כל האפשרויות.';}
+  else{const N=n>3?12000:20000;for(let t=0;t<N;t++){for(let i=0;i<unk;i++){const j=i+rnd(rest.length-i);const x=rest[i];rest[i]=rest[j];rest[j]=x;}run(rest.slice(0,unk));}
+    CALC.note='הדמיה של '+N.toLocaleString('en')+' חלוקות. הדיוק הוא בערך חצי אחוז.';}
+  CALC.res={win:win.map(x=>x/total*100),tie:tie.map(x=>x/total*100)};}
+function renderCalc(){
+  calcCompute();const sel=CALC.sel,isSel=s=>sel&&s[0]===sel[0]&&s[1]===sel[1]&&s[2]===sel[2];
+  const slot=s=>{const c=cGet(s);return `<button class="cslot ${isSel(s)?'on':''} ${c?'full':''}" data-cs="${s.join(',')}">${c?cardH(c,'sm'):''}</button>`;};
+  const f1=x=>x>=99.95?'100':x<.05?'0':(Math.round(x*10)/10).toString();
+  const board=CALC.board.filter(Boolean);
+  $('#cplayers').innerHTML=CALC.players.map((pl,i)=>{const r=CALC.res,rnd2=!pl[0]&&!pl[1],w=r?r.win[i]:0,t=r?r.tie[i]:0;
+    const now=pl[0]&&pl[1]&&board.length>=3?describe(evalHand([...pl,...board])):rnd2&&i>0?'יד אקראית':'';
+    return `<div class="cpl ${i===0?'me':''}"><div class="cpl-h"><b>${i===0?'אתה':'יריב '+i}</b>${now?`<span>${now}</span>`:''}${i>1?`<button class="cdel" data-cdel="${i}" aria-label="הסר יריב">✕</button>`:''}</div>
+      <div class="cpl-b"><div class="cards" style="gap:6px">${slot(['p',i,0])}${slot(['p',i,1])}</div><div class="cres">${r?`<b class="num">${f1(w)}%</b><small>ניצחון${t>=.05?` · תיקו ${f1(t)}%`:''}</small>`:'<small>—</small>'}</div></div>
+      ${r?`<div class="cbar"><i style="width:${w}%"></i><u style="width:${t}%"></u></div>`:''}</div>`;}).join('');
+  $('#cboard').innerHTML=`<div class="cards" style="gap:6px;justify-content:flex-start">${[0,1,2,3,4].map(k=>slot(['b',0,k])).join('')}</div>`;
+  $('#cstat').textContent=CALC.note;$('#cadd').style.display=CALC.players.length>=6?'none':'';
+  const used=cUsed();let h='';
+  for(let s=0;s<4;s++){for(let r=12;r>=0;r--){const u=used.some(x=>x.r===r&&x.s===s);h+=`<button class="pk s${s}" data-pk="${r},${s}" ${u?'disabled':''}>${rl(r)}<i>${SUIT_CH[s]}</i></button>`;}}
+  $('#cpick').innerHTML=h;}
+function calcPick(r,s){if(!CALC.sel){const e=cSlots().find(x=>!cGet(x));if(!e) return;CALC.sel=e;}
+  cSet(CALC.sel,{r,s});const all=cSlots(),i=all.findIndex(x=>x.join()===CALC.sel.join());
+  CALC.sel=all.slice(i+1).concat(all.slice(0,i)).find(x=>!cGet(x))||null;renderCalc();}
+function calcSlot(str){const p=str.split(',');const s=[p[0],+p[1],+p[2]];if(cGet(s)) cSet(s,null);CALC.sel=s;renderCalc();}
+
 $('#ob-sheep').innerHTML=sheep('hi');document.documentElement.style.setProperty('--logo','url('+IMG_LOGO+')');$('#lg').src=IMG_LOGO;$('#lg2').src=IMG_LOGO;$('#lg0').src=IMG_LOGO;
 (function(){const sp=$('#splash');let seen=false;try{seen=sessionStorage.getItem('kv-splash');sessionStorage.setItem('kv-splash','1');}catch(e){}if(seen){sp.remove();return;}setTimeout(()=>sp.classList.add('out'),1500);setTimeout(()=>sp.remove(),2100);})();
-renderAll();renderRange();renderGloss();
+renderAll();renderRange();renderCalc();
 if(!S.level) $('#ob').classList.add('on'); else{const c=$('#curnode');if(c) c.scrollIntoView({block:'center'});}
 </script>
 </body>

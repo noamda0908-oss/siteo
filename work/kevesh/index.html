@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>כבש הכבשים | לימוד פוקר (דמו)</title>
 <meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#143a25">
+<meta name="apple-mobile-web-app-title" content="כבש הכבשים">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta property="og:title" content="כבש הכבשים | לימוד פוקר (דמו)">
+<meta property="og:description" content="לומדים פוקר בשיעורים קצרים: ידיים, עמדות, אחוזים, בלופים ושולחן אימון. גרסת דמו.">
+<meta property="og:image" content="https://siteo.co.il/work/kevesh/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -344,12 +352,46 @@ nav button{font-size:12.5px!important}
 .basis{background:#fff;border-radius:14px;padding:10px 12px;font-size:14px}
 .basis summary{font-weight:700;color:var(--blue);cursor:pointer}
 .basis p{margin-top:8px;color:#4a5564}
+
+/* ===== brand layer: felt green, gold rim, neon pink + cyan from the community logo ===== */
+:root{--felt-d:#143a25;--gold2:#c9a24a;--neon1:#f08de0;--neon2:#7fe9ea}
+#top{background:linear-gradient(180deg,#1a4a2f,var(--felt-d));border-bottom:3px solid var(--gold2);color:#fff}
+.tbar h1{color:#fff}
+.tbar h1 img{box-shadow:0 0 0 2px var(--gold2),0 0 12px rgba(240,141,224,.75)}
+.tbar #units{background:rgba(255,255,255,.14);color:#fff}
+.tbar #tp-pct{color:#f3d37a}
+.tp small{color:#cfe3d6}.tp .hr{color:#ff7a82}.tp .ch{color:#ff9a9a}.tp .fl{color:#ffb24d}
+.tp .ico-chip{border-color:var(--felt-d)}
+.bar.thin{background:rgba(255,255,255,.16)}
+.bar.thin i{background:linear-gradient(270deg,var(--neon1),var(--neon2))}
+.rk{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:#cfe3d6}
+.rk b{color:#f3d37a;font-weight:800}
+.rkchip{background:var(--felt-d);color:#fff;border-radius:99px;padding:6px 16px;font-size:14px;border:2px solid var(--gold2)}
+.rkchip b{color:#f3d37a}
+.ring{position:relative;display:inline-grid;place-items:center;padding:7px;border-radius:50%;background:conic-gradient(var(--neon1),var(--neon2),var(--neon1));box-shadow:0 0 28px rgba(240,141,224,.55),0 0 28px rgba(127,233,234,.4);animation:spin 5s linear infinite}
+.ring img{border-radius:50%;display:block;animation:spin 5s linear infinite reverse;box-shadow:0 0 0 3px var(--gold2)}
+.ring.sm{padding:4px}
+@keyframes spin{to{transform:rotate(360deg)}}
+#splash{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(circle at 50% 40%,#236142,var(--felt-d) 70%);color:#fff;transition:opacity .55s}
+#splash.out{opacity:0;pointer-events:none}
+#splash .ring{animation:spin 5s linear infinite,splin .7s cubic-bezier(.2,.9,.3,1.3) backwards}
+@keyframes splin{from{scale:.4;opacity:0}}
+#splash strong{font-family:var(--display);font-weight:800;font-size:40px;margin-top:14px;animation:rise .5s .35s backwards}
+#splash span{color:#cfe3d6;font-weight:500;animation:rise .5s .5s backwards}
+#splash .demo{animation:rise .5s .65s backwards}
+#ob .brand{background:radial-gradient(circle at 80% 30%,#236142,var(--felt-d) 75%);border-radius:22px;padding:18px;border-bottom:4px solid var(--gold2)}
+#ob .brand strong{color:#fff}#ob .brand span{color:#cfe3d6}
+.foot{text-align:center;font-size:12px;color:var(--mute);margin-top:6px}
+nav{border-top:3px solid var(--gold2)}
+nav button.on{color:var(--felt-d)}
+.end h1{color:var(--felt-d)}
 @media (max-width:360px){.pc.sm{width:36px;height:50px}.qq{font-size:21px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div id="app">
+<div id="splash" aria-hidden="true"><div class="ring"><img id="lg0" alt="" width="150" height="150"></div><strong>כבש הכבשים</strong><span>לימוד פוקר</span><em class="demo">גרסת דמו</em></div>
 <header id="top">
   <div class="tp">
     <span class="hr"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 4-3 7-10 13z" fill="#e8323c"/></svg><b class="num">5</b></span>
@@ -358,6 +400,7 @@ nav button{font-size:12.5px!important}
   </div>
   <div class="tbar"><button id="units"><svg width="18" height="14" viewBox="0 0 18 14"><path d="M1 1.5h16M1 7h16M1 12.5h16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>יחידות</button><h1><img id="lg" alt="" width="36" height="36"><span>כבש הכבשים</span><em class="demo">דמו</em></h1><b class="num" id="tp-pct">0%</b></div>
   <div class="bar thin"><i id="tp-bar" style="width:0%"></i></div>
+  <div class="rk"><span>הדרגה שלך: <b id="rk-name">טלה</b></span><span id="rk-next"></span></div>
 </header>
 <main id="main">
 <section class="view on" id="v-path"></section>
@@ -406,8 +449,8 @@ nav button{font-size:12.5px!important}
 <div class="over" id="us" role="dialog" aria-label="יחידות"><div class="qtop"><button class="x" id="usx" aria-label="סגור">✕</button><h2 style="flex:1">כל היחידות</h2></div><div id="uslist" style="flex:1;overflow-y:auto;padding:6px 18px 20px;display:flex;flex-direction:column;gap:10px"></div></div>
 
 <div class="over" id="ob" role="dialog" aria-label="בחירת רמה">
-  <div class="brand"><img id="lg2" alt="" width="84" height="84"><div><strong>כבש הכבשים</strong><span>לימוד פוקר · <em class="demo">גרסת דמו</em></span></div></div>
-  <div class="teach"><div class="sh" id="ob-sheep"></div><div class="bubble"><h2>היי! מאיפה מתחילים?</h2></div></div>
+  <div class="brand"><span class="ring sm"><img id="lg2" alt="" width="84" height="84"></span><div><strong>כבש הכבשים</strong><span>לימוד פוקר · <em class="demo">גרסת דמו</em></span></div></div>
+  <div class="teach"><div class="sh" id="ob-sheep"></div><div class="bubble"><h2>היי, אני הכבש! מאיפה מתחילים?</h2></div></div>
   <p class="mute">שתי דרכים להתחיל. אפשר לשנות בכל רגע.</p>
   <button class="lv" data-ob="zero"><span class="d" style="--c:#12824A;--cd:#0B5E35">1</span><span><strong>אני מתחיל מאפס</strong><small>עוד לא שיחקתי, או שאני לא סגור על החוקים. נתחיל מהשיעור הראשון.</small></span></button>
   <button class="lv" data-ob="test"><span class="d" style="--c:#1F6FD6;--cd:#1757a8">2</span><span><strong>כבר שיחקתי, תבדוק אותי</strong><small>מבחן רמה של 10 שאלות, בערך 3 דקות. לפיו נקבע מאיזו יחידה מתחילים.</small></span></button>
@@ -1177,7 +1220,9 @@ function revAdd(st){const id=revKey(st);let it=S.rev.find(r=>r.id===id);
 const revDue=()=>S.rev.filter(r=>r.due<=today());
 const askByQ=q=>ALL_ASKS.find(a=>a[0]===q);
 
-function renderTop(){
+const RANKS_KV=[[0,'טלה'],[.25,'כבש צעיר'],[.5,'כבש'],[.75,'איל'],[1,'כבש הכבשים']];
+function rankOf(){const n=FLAT.filter(s=>S.done[s.id]).length,f=n/FLAT.length;let i=0;RANKS_KV.forEach((r,k)=>{if(f>=r[0]) i=k;});const nx=RANKS_KV[i+1];return {name:RANKS_KV[i][1],next:nx?nx[1]:null,left:nx?Math.ceil(nx[0]*FLAT.length)-n:0};}
+function renderTop(){const rk=rankOf();$('#rk-name').textContent=rk.name;$('#rk-next').textContent=rk.next?`עוד ${rk.left===1?'שלב אחד':rk.left+' שלבים'} ל${rk.next}`:'הגעת לפסגה';
   const n=FLAT.filter(s=>S.done[s.id]).length,p=Math.round(n/FLAT.length*100);
   $('#tp-pct').textContent=p+'%';$('#tp-bar').style.width=Math.max(p,2)+'%';$('#tp-xp').textContent=S.xp;
   const t=dstr(new Date()),y=new Date();y.setDate(y.getDate()-1);
@@ -1188,7 +1233,7 @@ function renderPath(){
   const ci=curIdx();let k=0,h='';
   const due=revDue().length;
   if(S.rev.length) h+=`<button class="revcard" data-review="1"><span class="rc-n num">${due||S.rev.length}</span><span><strong>${due?'חיזוק טעויות':'חזרה מוקדמת על טעויות'}</strong><small>${due?'שאלות שטעית בהן מחכות לחזרה היום':'אין חזרות להיום. אפשר לתרגל בכל זאת.'}</small></span></button>`;
-  if(ci>=FLAT.length) h+=`<div class="teach"><div class="sh">${sheep('cheer')}</div><div class="bubble"><h3>סיימת את כל המסלול! ממשיכים לשמור על כושר בשולחן ובאימון.</h3></div></div>`;
+  if(ci>=FLAT.length) h+=`<div class="teach"><div class="sh">${sheep('cheer')}</div><div class="bubble"><h3>סיימת את כל המסלול. אתה רשמית כבש הכבשים!</h3></div></div>`;
   UNITS.forEach((u,ui)=>{const n=u.lessons.length,dn=u.lessons.filter(s=>S.done[s.id]).length,H=(n-1)*STEP+130;
     const pts=u.lessons.map((s,si)=>[170+NX[si%6],62+si*STEP]);
     let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<n;i++) d+=` C${pts[i-1][0]} ${pts[i-1][1]+STEP/2} ${pts[i][0]} ${pts[i][1]-STEP/2} ${pts[i][0]} ${pts[i][1]}`;
@@ -1198,6 +1243,7 @@ function renderPath(){
       if(st==='cur') h+=`<span class="pmascot" style="${left?'left:-6px':'left:222px'};top:${si>0?y-208:y+64}px">${scene('hello')}</span>`;
       h+=`<button class="node ${st}" data-stage="${s.id}" aria-label="${s.t}" style="left:${x}px;top:${y}px" ${st==='cur'?'id="curnode"':''}><span class="in">${st==='done'?'✓':s.test?'★':CARDS}</span>${st==='locked'?`<span class="lk">${LOCK}</span>`:''}${st==='cur'?`<span class="tip ${left?'l':''}">${s.t}</span>`:''}</button>`;});
     h+='</div>';});
+  h+='<p class="foot">דמו לקהילת כבש הכבשים · נבנה על ידי Siteo</p>';
   $('#v-path').innerHTML=h;
 }
 function renderUnits(){
@@ -1318,7 +1364,7 @@ function check(){
   const ans=q.html?'':`<div>התשובה הנכונה: <b>${q.ltr?B(q.opts[q.correct]):q.opts[q.correct]}</b></div>`;
   foot(`<div class="v">${right?pick(['נכון!','יפה מאוד!','בדיוק!','מעולה!']):'לא הפעם'}</div><div class="ex">${right?'':ans}${q.explain}</div><button class="btn ${right?'':'red'}" id="qnext">המשך</button>`,right?'good':'bad');
 }
-function confetti(){const cs=['#12824A','#1F6FD6','#F5B700','#C8323C','#a56bf0'];let h='';
+function confetti(){const cs=['#12824A','#f08de0','#F5B700','#7fe9ea','#c9a24a'];let h='';
   for(let i=0;i<36;i++) h+=`<i style="left:${rnd(100)}%;background:${pick(cs)};animation-duration:${1.6+Math.random()*1.8}s;animation-delay:${Math.random()*.8}s;transform:rotate(${rnd(360)}deg)"></i>`;return `<div class="confetti">${h}</div>`;}
 const tiles=()=>{const sec=Math.round((Date.now()-Q.t0)/1000),acc=Q.n?Math.round(Q.ok/Q.n*100):100;
   return `<div class="tiles"><div class="tile" style="--c:#C8323C"><small>צ׳יפים</small><b class="num ltr">+${Q.xp+(Q.bonus||0)}</b></div><div class="tile" style="--c:#1F6FD6"><small>דיוק</small><b class="num">${acc}%</b></div><div class="tile" style="--c:#d99e00"><small>זמן</small><b class="num ltr">${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}</b></div></div>`;};
@@ -1333,8 +1379,8 @@ function endQ(){
     return foot(`${Q.kind==='free'?`<button class="btn" data-free="${Q.mod}">עוד סבב</button>`:''}<button class="btn ghost" id="qhome">חזרה</button>`);}
   const s=Q.stage,first=S.done[s.id]!=='d';S.done[s.id]='d';Q.bonus=first?(s.final?200:s.test?80:30):0;S.xp+=Q.bonus;save();
   const nx=FLAT[FLAT.indexOf(s)+1];
-  $('#qbody').innerHTML=`<div class="end">${confetti()}<h1>${s.final?'סיימת את המסלול!':s.test?'עברת את היחידה!':'השלמת שיעור!'}</h1><div class="sh">${sheep('cheer')}</div>${tiles()}
-    ${nx?`<p class="mute">הבא בתור: <b style="color:var(--ink)">${nx.t}</b></p>`:''}</div>`;
+  $('#qbody').innerHTML=`<div class="end">${confetti()}<h1>${s.final?'אתה כבש הכבשים!':s.test?'עברת את היחידה!':'השלמת שיעור!'}</h1><div class="sh">${sheep('cheer')}</div>${tiles()}
+    <div class="rkchip">הדרגה שלך: <b>${rankOf().name}</b></div>${nx?`<p class="mute">הבא בתור: <b style="color:var(--ink)">${nx.t}</b></p>`:''}</div>`;
   foot(`${nx?`<button class="btn" data-stage="${nx.id}">לשיעור הבא</button>`:''}<button class="btn ghost" id="qhome">חזרה למסלול</button>`);
 }
 function failQ(){
@@ -1502,7 +1548,8 @@ document.addEventListener('click',e=>{
   if(t.dataset.k) return pickCell(t.dataset.k);
 });
 $('#gq').addEventListener('input',e=>renderGloss(e.target.value));
-$('#ob-sheep').innerHTML=sheep('hi');$('#lg').src=IMG_LOGO;$('#lg2').src=IMG_LOGO;
+$('#ob-sheep').innerHTML=sheep('hi');$('#lg').src=IMG_LOGO;$('#lg2').src=IMG_LOGO;$('#lg0').src=IMG_LOGO;
+(function(){const sp=$('#splash');let seen=false;try{seen=sessionStorage.getItem('kv-splash');sessionStorage.setItem('kv-splash','1');}catch(e){}if(seen){sp.remove();return;}setTimeout(()=>sp.classList.add('out'),1500);setTimeout(()=>sp.remove(),2100);})();
 renderAll();renderRange();renderGloss();
 if(!S.level) $('#ob').classList.add('on'); else{const c=$('#curnode');if(c) c.scrollIntoView({block:'center'});}
 </script>

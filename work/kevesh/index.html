@@ -10,6 +10,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="כבש הכבשים | לימוד פוקר (דמו)">
 <meta property="og:description" content="לומדים פוקר בשיעורים קצרים: ידיים, עמדות, אחוזים, בלופים ושולחן אימון. גרסת דמו.">
 <meta property="og:image" content="https://siteo.co.il/work/kevesh/og.png">
@@ -559,12 +562,27 @@ body,#app,.over{background:var(--bg);color:var(--ink)}
 .pk i{font-style:normal;font-size:11px;font-family:Arial,sans-serif}
 .pk.s1,.pk.s2{color:#e8323c}
 .pk[disabled]{opacity:.18}
+
+/* add-to-home-screen gate */
+#a2hs{position:absolute;inset:0;z-index:19;display:none;flex-direction:column;align-items:center;gap:10px;padding:34px 22px 24px;overflow-y:auto;text-align:center;color:#fff;background:radial-gradient(circle at 50% 22%,#236142,var(--felt-d) 62%,#101f17)}
+#a2hs.on{display:flex}
+#a2hs strong{font-family:var(--display);font-weight:800;font-size:30px;margin-top:8px}
+#a2hs h2{font-size:23px;color:#f3d37a}
+.a2-sub{color:#cfe3d6;font-size:14.5px;max-width:32ch}
+#a2hs ol{list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:10px;width:100%;max-width:360px;margin-top:8px;text-align:start;padding:0}
+#a2hs li{counter-increment:s;background:rgba(0,0,0,.28);border:1.5px solid rgba(212,169,74,.55);border-radius:16px;padding:12px 14px 12px 14px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;font-size:15.5px;line-height:1.4}
+#a2hs li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:#f3d37a;color:#3d2c00;font-family:var(--display);font-weight:800;display:grid;place-items:center}
+#a2hs li span{color:#a9c7b6;font-size:13px}
+#a2hs li b{color:#fff}
+#a2hs .btn{max-width:360px;margin-top:6px}
+#a2hs [hidden]{display:none!important}
 @media (max-width:360px){.pc.sm{width:36px;height:50px}.qq{font-size:21px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div id="app">
+<div id="a2hs" role="dialog" aria-label="הוספה למסך הבית"></div>
 <div id="splash" aria-hidden="true"><div class="ring"><img id="lg0" alt="" width="150" height="150"></div><strong>כבש הכבשים</strong><span>לימוד פוקר</span><em class="demo">גרסת דמו</em></div>
 <header id="top">
   <div class="tp">
@@ -1816,6 +1834,21 @@ function calcPick(r,s){if(!CALC.sel){const e=cSlots().find(x=>!cGet(x));if(!e) r
 function calcSlot(str){const p=str.split(',');const s=[p[0],+p[1],+p[2]];if(cGet(s)) cSet(s,null);CALC.sel=s;renderCalc();}
 
 $('#ob-sheep').innerHTML=sheep('hi');document.documentElement.style.setProperty('--logo','url('+IMG_LOGO+')');$('#lg').src=IMG_LOGO;$('#lg2').src=IMG_LOGO;$('#lg0').src=IMG_LOGO;
+(function(){const ua=navigator.userAgent,iOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),android=/Android/.test(ua);
+  const standalone=()=>(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+  const force=/[?&]gate=(ios|android|inapp)/.exec(location.search),onSite=/(^|\.)siteo\.co\.il$/.test(location.hostname);
+  if(!force&&!(onSite&&(iOS||android)&&!standalone())) return;
+  const kind=force?force[1]:(iOS&&/FBAN|FBAV|Instagram|Line\/|WhatsApp|TikTok/.test(ua))?'inapp':iOS?'ios':'android',el=$('#a2hs');
+  const SHARE='<svg width="22" height="22" viewBox="0 0 24 24" style="vertical-align:-5px"><path d="M12 3v12M8 7l4-4 4 4" fill="none" stroke="#4d94ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 11H5v9h14v-9h-1" fill="none" stroke="#4d94ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const steps=kind==='ios'?[`לחץ על כפתור השיתוף ${SHARE} בסרגל של הדפדפן`,'גלול למטה ובחר <b>הוסף למסך הבית</b><br><span>באנגלית: Add to Home Screen</span>','לחץ <b>הוסף</b>, ופתח את האפליקציה מהאייקון החדש במסך הבית']
+    :kind==='android'?['לחץ על תפריט שלוש הנקודות <b>⋮</b> בפינת הדפדפן','בחר <b>התקנת האפליקציה</b> או <b>הוספה למסך הבית</b>','אשר, ופתח את האפליקציה מהאייקון החדש במסך הבית']
+    :['הקישור נפתח בתוך אפליקציה אחרת, ומכאן אי אפשר להוסיף למסך הבית','לחץ על שלוש הנקודות ובחר <b>פתח בדפדפן</b> או <b>Open in Safari</b>','שם תופיע ההנחיה להוספה למסך הבית'];
+  el.innerHTML=`<span class="ring"><img src="${IMG_LOGO}" alt="" width="104" height="104"></span><strong>כבש הכבשים</strong><h2>מוסיפים למסך הבית ומתחילים</h2><p class="a2-sub">האפליקציה עובדת רק כשפותחים אותה מהאייקון במסך הבית, במסך מלא.</p><ol>${steps.map(x=>`<li><div>${x}</div></li>`).join('')}</ol><button class="btn" id="a2btn" hidden>התקנה בלחיצה אחת</button><p class="a2-sub" id="a2done" hidden>הותקן. אפשר לסגור את הדפדפן ולפתוח מהאייקון במסך הבית.</p>`;
+  el.classList.add('on');
+  let dp=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('#a2btn').hidden=false;});
+  $('#a2btn').addEventListener('click',()=>{if(dp){dp.prompt();dp=null;}});
+  window.addEventListener('appinstalled',()=>{$('#a2btn').hidden=true;$('#a2done').hidden=false;});
+})();
 (function(){const sp=$('#splash');let seen=false;try{seen=sessionStorage.getItem('kv-splash');sessionStorage.setItem('kv-splash','1');}catch(e){}if(seen){sp.remove();return;}setTimeout(()=>sp.classList.add('out'),1500);setTimeout(()=>sp.remove(),2100);})();
 renderAll();renderRange();renderCalc();
 if(!S.level) $('#ob').classList.add('on'); else{const c=$('#curnode');if(c) c.scrollIntoView({block:'center'});}

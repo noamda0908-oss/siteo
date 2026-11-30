@@ -390,32 +390,40 @@ nav button svg [fill="#fff"]{fill:var(--felt-d)}
 nav button svg [stroke="#fff"]{stroke:var(--felt-d)}
 .end h1{color:var(--felt-d)}
 
-/* portrait table: leather rail, felt, betting line */
-.felt{aspect-ratio:10/13.4;width:100%;max-width:292px;margin:6px auto 14px}
+/* big portrait table: padded charcoal rail, gold line, teal-emerald felt */
+.felt{aspect-ratio:10/14.4;width:100%;max-width:372px;margin:10px auto 22px}
 .felt::before{display:none}
-.tb-rail{position:absolute;inset:7% 11%;border-radius:999px;padding:13px;
-  background:linear-gradient(145deg,#6b4226,#3a2012 45%,#5a371f 70%,#2c170c);
-  box-shadow:0 14px 22px rgba(0,0,0,.32),0 3px 0 #1d0f07,inset 0 2px 3px rgba(255,220,170,.35),inset 0 -3px 5px rgba(0,0,0,.5)}
-.tb-felt{position:relative;width:100%;height:100%;border-radius:999px;display:grid;place-items:center;overflow:hidden;
-  background:radial-gradient(ellipse at 50% 38%,#2aa56a 0%,#178050 45%,#0c5a37 100%);
-  box-shadow:inset 0 0 0 2px #0a3f27,inset 0 6px 14px rgba(0,0,0,.45),inset 0 -4px 10px rgba(0,0,0,.25)}
-.tb-felt::before{content:"";position:absolute;inset:0;opacity:.5;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:3px 3px}
-.tb-felt::after{content:"";position:absolute;inset:13px;border-radius:999px;border:2px solid rgba(255,255,255,.2)}
-.tb-logo{width:38%;border-radius:50%;opacity:.3;filter:saturate(.7)}
-.seat{width:44px;height:44px;margin:-22px 0 0 -22px;background:linear-gradient(160deg,#fff,#e9edf2);border:2px solid #c3cad4;box-shadow:0 4px 6px rgba(0,0,0,.28);z-index:2}
-.seat.me{background:linear-gradient(160deg,#ffd95a,var(--gold));border-color:#c99400;box-shadow:0 4px 6px rgba(0,0,0,.28),0 0 0 3px rgba(245,183,0,.3)}
-.seat.vil{background:linear-gradient(160deg,#ffe3e3,#ffc4c4);border-color:var(--red);box-shadow:0 4px 6px rgba(0,0,0,.28)}
-.seat.hit{border-color:var(--green);box-shadow:0 0 0 3px rgba(18,130,74,.35)}
-.seat.fold{opacity:.5}
-.seat.fold::after,.seat.me::after,.seat.vil::after{background:rgba(255,255,255,.92);padding:0 5px;border-radius:6px;margin-top:2px}
-.dbtn{width:22px;height:22px;margin:-11px 0 0 -11px;background:radial-gradient(circle at 35% 30%,#fff,#dcdcdc);border:1.5px solid #9a9a9a;box-shadow:0 2px 3px rgba(0,0,0,.45);font-size:11.5px;z-index:2}
-.tb-cards{position:absolute;display:flex;gap:1px;transform:translate(-50%,-50%);z-index:1}
-.tb-cards i{width:11px;height:15px;border-radius:2px;background:repeating-linear-gradient(45deg,#c8323c 0 2px,#a3212a 2px 4px);border:1px solid #fff;box-shadow:0 1px 2px rgba(0,0,0,.4)}
-.tb-cards i+i{margin-inline-start:-4px;transform:rotate(8deg)}
+.tb-rail{position:absolute;inset:4.5% 5%;border-radius:999px;padding:15px;
+  background:linear-gradient(150deg,#3a3f45,#191c1f 40%,#2b2f34 68%,#0e1012);
+  box-shadow:0 18px 28px rgba(0,0,0,.38),0 4px 0 #050607,inset 0 2px 3px rgba(255,255,255,.22),inset 0 -4px 7px rgba(0,0,0,.6)}
+.tb-felt{position:relative;width:100%;height:100%;border-radius:999px;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 42%,#21a394 0%,#128074 42%,#0a5650 100%);
+  box-shadow:0 0 0 2.5px #d4a94a,inset 0 8px 18px rgba(0,0,0,.45),inset 0 -5px 12px rgba(0,0,0,.28)}
+.tb-felt::before{content:"";position:absolute;inset:0;opacity:.55;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:3px 3px}
+.tb-felt::after{content:"";position:absolute;inset:9% 11%;border-radius:999px;border:1.5px solid rgba(255,255,255,.16)}
+.tb-logo{width:36%;border-radius:50%;opacity:.26;filter:grayscale(.55) brightness(1.15)}
+.tb-pill{font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.08em;color:rgba(255,255,255,.3);background:rgba(255,255,255,.1);border-radius:99px;padding:2px 14px;direction:ltr}
+.seat{width:50px;height:50px;margin:-25px 0 0 -25px;background:radial-gradient(circle at 35% 28%,#2c353b,#10161a);border:2px solid #aeb6bd;color:#fff;font-size:13px;box-shadow:0 5px 8px rgba(0,0,0,.4);z-index:2}
+.seat.me{background:radial-gradient(circle at 35% 28%,#ffe07a,#e3a900);border-color:#fff3c4;color:#3d2c00;box-shadow:0 5px 8px rgba(0,0,0,.4),0 0 0 4px rgba(245,183,0,.35)}
+.seat.vil{background:radial-gradient(circle at 35% 28%,#5a2327,#2a0f12);border-color:#ff6b72;color:#fff;box-shadow:0 5px 8px rgba(0,0,0,.4),0 0 0 3px rgba(232,50,60,.4)}
+.feltbox{background:radial-gradient(ellipse at 50% 30%,#1c988a,#0d6159);box-shadow:inset 0 0 0 2px #d4a94a,inset 0 0 0 7px #101416,0 5px 0 #050607;padding:22px 12px}
+.feltbox .lbl{color:#cdeee9}
+.seat.hit{border-color:#58cf8b;box-shadow:0 0 0 4px rgba(88,207,139,.4)}
+.seat.fold{opacity:.45}
+.seat.fold::after,.seat.me::after,.seat.vil::after{background:rgba(16,22,26,.88);color:#fff;padding:0 6px;border-radius:7px;margin-top:3px;font-size:10.5px}
+.seat.vil::after{color:#ff9aa0}.seat.me::after{color:#ffd95a}
+.tbody .seat.me::after{color:#ffd95a}
+.dbtn{width:24px;height:24px;margin:-12px 0 0 -12px;background:radial-gradient(circle at 35% 30%,#fff,#d9d9d9);border:1.5px solid #8d8d8d;box-shadow:0 2px 4px rgba(0,0,0,.5);font-size:12px;z-index:2}
+/* card backs carrying the logo */
+.tb-cards{position:absolute;display:flex;transform:translate(-50%,-50%);z-index:1}
+.tb-cards i,.cback{width:25px;height:35px;border-radius:4px;border:1.5px solid #e9cf8a;box-shadow:0 2px 4px rgba(0,0,0,.45),inset 0 0 0 2px #143a25,inset 0 0 0 3px rgba(233,207,138,.55);
+  background:var(--logo) center/70% no-repeat,repeating-linear-gradient(45deg,#1c5236 0 3px,#174a30 3px 6px)}
+.tb-cards i:first-child{transform:rotate(-7deg)}
+.tb-cards i+i{margin-inline-start:-9px;transform:rotate(7deg)}
+.cback{display:inline-block;width:52px;height:72px;border-radius:9px;border-width:2px;box-shadow:0 3px 0 rgba(0,0,0,.25),inset 0 0 0 4px #143a25,inset 0 0 0 5.5px rgba(233,207,138,.55)}
 .tb-stack{position:absolute;display:flex;flex-direction:column-reverse;transform:translate(-50%,-50%);z-index:1}
-.tb-stack i{width:12px;height:5px;border-radius:50%/60%;margin-top:-2.5px;border:1px solid rgba(0,0,0,.35);background:#c8323c}
-.tb-stack i:nth-child(2){background:#1F6FD6}.tb-stack i:nth-child(3){background:#1F2A37}
-.tbody .seat.me::after{color:var(--ink)}
+.tb-stack i{width:15px;height:6px;border-radius:50%/60%;margin-top:-3px;border:1px solid rgba(0,0,0,.4);background:#c8323c}
+.tb-stack i:nth-child(2){background:#f3d37a}.tb-stack i:nth-child(3){background:#1F2A37}.tb-stack i:nth-child(4){background:#c8323c}
 @media (max-width:360px){.pc.sm{width:36px;height:50px}.qq{font-size:21px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -1463,7 +1471,7 @@ function dealPre(names,hero){const n=names.length,pre=n===2?names:names.slice(3)
 function renderPre(){const g=GM,acts=g.facing?['fold','call','raise']:['fold','raise'];
   $('#gspot').innerHTML=`<div class="gsit"><b>לפני הפלופ</b> · אתה ב-${B(g.hero)} · ${g.behind===0?'אתה אחרון לדבר':g.behind===1?'שחקן אחד עוד ידבר אחריך':g.behind+' שחקנים עוד ידברו אחריך'}</div>
     ${tableH({ord:g.names,hero:g.hero,vil:g.raiser||null,folded:g.folded})}
-    ${FB(`<div class="lbl">היד שלך</div>${cardsH(g.hole,'lg')}`)}
+    ${FB(`${g.facing?`<div class="lbl">היד של ${g.raiser}</div><div class="cards"><span class="cback"></span><span class="cback"></span></div><div class="sep"></div>`:''}<div class="lbl">היד שלך</div>${cardsH(g.hole,'lg')}`)}
     <div class="qq" style="font-size:20px">${g.facing?`${B(g.raiser)} פתח ברייז${g.folded.length?', והשאר לפניך זרקו':''}.`:g.folded.length?'כל מי שלפניך זרק.':'אתה הראשון לדבר.'} מה הכי כדאי לעשות?</div>
     <div class="opts ${acts.length===3?'c3':''}" id="gacts">${acts.map(a=>`<button class="opt" data-gact="${a}">${ACT[a]}</button>`).join('')}</div><div id="gres"></div>`;}
 function preAnswer(a){const g=GM,good=a===g.best,e=Math.round(g.eq*100),rp=Math.round(rangePct(g.rk));let why,basis;
@@ -1504,7 +1512,7 @@ function renderSpot(){if(GM.pre) return renderPre();const g=GM,folded=g.names.fi
   const acts=g.bettor?['fold','call','raise']:['check','bet'];
   $('#gspot').innerHTML=`<div class="gsit"><b>${STREETS[g.street][0]}</b> · אתה ב-${B(g.hero)}, ${g.ip?'<span style="color:var(--green)">בעמדה</span> (מדבר אחרון)':'<span style="color:var(--red)">מחוץ לעמדה</span>'} · ${g.m===1?'יריב אחד':g.m+' יריבים'}</div>
     ${tableH({ord:g.names,hero:g.hero,vil:g.vils,folded})}
-    ${FB(`<div class="lbl">השולחן</div>${cardsH(g.board,g.board.length>4?'sm':'')}<div class="sep"></div><div class="lbl">היד שלך</div>${cardsH(g.hole,'',false)}`)}
+    ${FB(`<div class="lbl">${g.m===1?'היד של היריב':'הידיים של היריבים'}</div><div class="cards"><span class="cback"></span><span class="cback"></span></div><div class="sep"></div><div class="lbl">השולחן</div>${cardsH(g.board,g.board.length>4?'sm':'')}<div class="sep"></div><div class="lbl">היד שלך</div>${cardsH(g.hole,'',false)}`)}
     ${g.bettor?potH(g.P,g.B):`<div class="potbox" style="grid-template-columns:1fr"><div><b class="num">${g.P}</b><small>בקופה</small></div></div>`}
     <div class="qq" style="font-size:20px">${sit} מה הכי כדאי לעשות?</div>
     <div class="opts ${acts.length===3?'c3':''}" id="gacts">${acts.map(a=>`<button class="opt" data-gact="${a}">${ACT[a]}</button>`).join('')}</div><div id="gres"></div>`;}
@@ -1580,16 +1588,16 @@ document.addEventListener('click',e=>{
 });
 function tableH({n=6,hero,labels=true,folded=[],hit=-1,vil=null,ord=null}){
   const order=ord||(n===6?ORDER6:ORDER9);n=order.length;const btn=(n-order.indexOf(hero))%n;
-  let h='<div class="felt"><div class="tb-rail"><div class="tb-felt"><img class="tb-logo" src="'+IMG_LOGO+'" alt=""></div></div>';
-  for(let i=0;i<n;i++){const a=(90+i*360/n)*Math.PI/180,cx=Math.cos(a),sy=Math.sin(a),x=50+41*cx,y=50+44.5*sy,p=order[(i-btn+n)%n];
+  let h='<div class="felt"><div class="tb-rail"><div class="tb-felt"><img class="tb-logo" src="'+IMG_LOGO+'" alt=""><span class="tb-pill">NLH</span></div></div>';
+  for(let i=0;i<n;i++){const a=(90+i*360/n)*Math.PI/180,cx=Math.cos(a),sy=Math.sin(a),x=50+43*cx,y=50+46*sy,p=order[(i-btn+n)%n];
     const isV=Array.isArray(vil)?vil.includes(p):p===vil,out=folded.includes(p);
-    if(!out){h+=`<span class="tb-cards" style="left:${50+25*cx}%;top:${50+30*sy}%"><i></i><i></i></span>`;
-      h+=`<span class="tb-stack" style="left:${50+25*cx+(Math.abs(cx)<.3?11:0)}%;top:${50+30*sy+(Math.abs(cx)<.3?0:7)}%"><i></i><i></i><i></i></span>`;}
+    if(!out){h+=`<span class="tb-cards" style="left:${50+27*cx}%;top:${50+33*sy}%"><i></i><i></i></span>`;
+      h+=`<span class="tb-stack" style="left:${50+27*cx+(Math.abs(cx)<.3?13:0)}%;top:${50+33*sy+(Math.abs(cx)<.3?0:7.5)}%"><i></i><i></i><i></i><i></i></span>`;}
     h+=`<div class="seat ${i===0?'me':''} ${isV?'vil':''} ${out?'fold':''} ${hit===i?'hit':''}" style="left:${x}%;top:${y}%">${labels?p:(i===0?'?':'')}</div>`;
-    if(i===btn) h+=`<div class="dbtn" style="left:${50+29*Math.cos(a+.42)}%;top:${50+34*Math.sin(a+.42)}%">D</div>`;}
+    if(i===btn) h+=`<div class="dbtn" style="left:${50+33*Math.cos(a+.36)}%;top:${50+38*Math.sin(a+.36)}%">D</div>`;}
   return h+'</div>';}
 $('#gq').addEventListener('input',e=>renderGloss(e.target.value));
-$('#ob-sheep').innerHTML=sheep('hi');$('#lg').src=IMG_LOGO;$('#lg2').src=IMG_LOGO;$('#lg0').src=IMG_LOGO;
+$('#ob-sheep').innerHTML=sheep('hi');document.documentElement.style.setProperty('--logo','url('+IMG_LOGO+')');$('#lg').src=IMG_LOGO;$('#lg2').src=IMG_LOGO;$('#lg0').src=IMG_LOGO;
 (function(){const sp=$('#splash');let seen=false;try{seen=sessionStorage.getItem('kv-splash');sessionStorage.setItem('kv-splash','1');}catch(e){}if(seen){sp.remove();return;}setTimeout(()=>sp.classList.add('out'),1500);setTimeout(()=>sp.remove(),2100);})();
 renderAll();renderRange();renderGloss();
 if(!S.level) $('#ob').classList.add('on'); else{const c=$('#curnode');if(c) c.scrollIntoView({block:'center'});}

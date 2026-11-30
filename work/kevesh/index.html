@@ -389,6 +389,33 @@ nav button.on svg{color:#f3d37a}
 nav button svg [fill="#fff"]{fill:var(--felt-d)}
 nav button svg [stroke="#fff"]{stroke:var(--felt-d)}
 .end h1{color:var(--felt-d)}
+
+/* portrait table: leather rail, felt, betting line */
+.felt{aspect-ratio:10/13.4;width:100%;max-width:292px;margin:6px auto 14px}
+.felt::before{display:none}
+.tb-rail{position:absolute;inset:7% 11%;border-radius:999px;padding:13px;
+  background:linear-gradient(145deg,#6b4226,#3a2012 45%,#5a371f 70%,#2c170c);
+  box-shadow:0 14px 22px rgba(0,0,0,.32),0 3px 0 #1d0f07,inset 0 2px 3px rgba(255,220,170,.35),inset 0 -3px 5px rgba(0,0,0,.5)}
+.tb-felt{position:relative;width:100%;height:100%;border-radius:999px;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 38%,#2aa56a 0%,#178050 45%,#0c5a37 100%);
+  box-shadow:inset 0 0 0 2px #0a3f27,inset 0 6px 14px rgba(0,0,0,.45),inset 0 -4px 10px rgba(0,0,0,.25)}
+.tb-felt::before{content:"";position:absolute;inset:0;opacity:.5;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:3px 3px}
+.tb-felt::after{content:"";position:absolute;inset:13px;border-radius:999px;border:2px solid rgba(255,255,255,.2)}
+.tb-logo{width:38%;border-radius:50%;opacity:.3;filter:saturate(.7)}
+.seat{width:44px;height:44px;margin:-22px 0 0 -22px;background:linear-gradient(160deg,#fff,#e9edf2);border:2px solid #c3cad4;box-shadow:0 4px 6px rgba(0,0,0,.28);z-index:2}
+.seat.me{background:linear-gradient(160deg,#ffd95a,var(--gold));border-color:#c99400;box-shadow:0 4px 6px rgba(0,0,0,.28),0 0 0 3px rgba(245,183,0,.3)}
+.seat.vil{background:linear-gradient(160deg,#ffe3e3,#ffc4c4);border-color:var(--red);box-shadow:0 4px 6px rgba(0,0,0,.28)}
+.seat.hit{border-color:var(--green);box-shadow:0 0 0 3px rgba(18,130,74,.35)}
+.seat.fold{opacity:.5}
+.seat.fold::after,.seat.me::after,.seat.vil::after{background:rgba(255,255,255,.92);padding:0 5px;border-radius:6px;margin-top:2px}
+.dbtn{width:22px;height:22px;margin:-11px 0 0 -11px;background:radial-gradient(circle at 35% 30%,#fff,#dcdcdc);border:1.5px solid #9a9a9a;box-shadow:0 2px 3px rgba(0,0,0,.45);font-size:11.5px;z-index:2}
+.tb-cards{position:absolute;display:flex;gap:1px;transform:translate(-50%,-50%);z-index:1}
+.tb-cards i{width:11px;height:15px;border-radius:2px;background:repeating-linear-gradient(45deg,#c8323c 0 2px,#a3212a 2px 4px);border:1px solid #fff;box-shadow:0 1px 2px rgba(0,0,0,.4)}
+.tb-cards i+i{margin-inline-start:-4px;transform:rotate(8deg)}
+.tb-stack{position:absolute;display:flex;flex-direction:column-reverse;transform:translate(-50%,-50%);z-index:1}
+.tb-stack i{width:12px;height:5px;border-radius:50%/60%;margin-top:-2.5px;border:1px solid rgba(0,0,0,.35);background:#c8323c}
+.tb-stack i:nth-child(2){background:#1F6FD6}.tb-stack i:nth-child(3){background:#1F2A37}
+.tbody .seat.me::after{color:var(--ink)}
 @media (max-width:360px){.pc.sm{width:36px;height:50px}.qq{font-size:21px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -1551,6 +1578,16 @@ document.addEventListener('click',e=>{
   if(t.id==='qx'||t.id==='qhome') return closeQ();
   if(t.dataset.k) return pickCell(t.dataset.k);
 });
+function tableH({n=6,hero,labels=true,folded=[],hit=-1,vil=null,ord=null}){
+  const order=ord||(n===6?ORDER6:ORDER9);n=order.length;const btn=(n-order.indexOf(hero))%n;
+  let h='<div class="felt"><div class="tb-rail"><div class="tb-felt"><img class="tb-logo" src="'+IMG_LOGO+'" alt=""></div></div>';
+  for(let i=0;i<n;i++){const a=(90+i*360/n)*Math.PI/180,cx=Math.cos(a),sy=Math.sin(a),x=50+41*cx,y=50+44.5*sy,p=order[(i-btn+n)%n];
+    const isV=Array.isArray(vil)?vil.includes(p):p===vil,out=folded.includes(p);
+    if(!out){h+=`<span class="tb-cards" style="left:${50+25*cx}%;top:${50+30*sy}%"><i></i><i></i></span>`;
+      h+=`<span class="tb-stack" style="left:${50+25*cx+(Math.abs(cx)<.3?11:0)}%;top:${50+30*sy+(Math.abs(cx)<.3?0:7)}%"><i></i><i></i><i></i></span>`;}
+    h+=`<div class="seat ${i===0?'me':''} ${isV?'vil':''} ${out?'fold':''} ${hit===i?'hit':''}" style="left:${x}%;top:${y}%">${labels?p:(i===0?'?':'')}</div>`;
+    if(i===btn) h+=`<div class="dbtn" style="left:${50+29*Math.cos(a+.42)}%;top:${50+34*Math.sin(a+.42)}%">D</div>`;}
+  return h+'</div>';}
 $('#gq').addEventListener('input',e=>renderGloss(e.target.value));
 $('#ob-sheep').innerHTML=sheep('hi');$('#lg').src=IMG_LOGO;$('#lg2').src=IMG_LOGO;$('#lg0').src=IMG_LOGO;
 (function(){const sp=$('#splash');let seen=false;try{seen=sessionStorage.getItem('kv-splash');sessionStorage.setItem('kv-splash','1');}catch(e){}if(seen){sp.remove();return;}setTimeout(()=>sp.classList.add('out'),1500);setTimeout(()=>sp.remove(),2100);})();

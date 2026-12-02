@@ -5,26 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zohar World | אקדמיית ביוטי</title>
 <meta name="description" content="קורס לק ג׳ל למתחילות עם זוהר כהן. ארבעה מפגשים, אחד על אחד, עם תעודה וליווי אחרי הקורס.">
-<meta name="theme-color" content="#ff2e93">
+<meta name="theme-color" content="#fbe6ee">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Zohar World | אקדמיית ביוטי">
 <meta property="og:description" content="קורס לק ג׳ל למתחילות, אחד על אחד.">
 <meta property="og:image" content="https://siteo.co.il/work/zohar-world/img/zohar.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff2e93'/%3E%3Cpath d='M10 25c0 2 3 3 6 3s6-1 6-3V14C22 7 18 3 16 3s-6 4-6 11Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e58bb0'/%3E%3Cpath d='M10 25c0 2 3 3 6 3s6-1 6-3V14C22 7 18 3 16 3s-6 4-6 11Z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/Karantina-700-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="css/style.css?v=1">
+<link rel="stylesheet" href="css/style.css?v=2">
 </head>
-<body class="is-loading">
+<body>
 
-<div class="loader" aria-hidden="true">
-  <div class="loader__nail"><i></i></div>
-  <img class="loader__logo" src="img/logo.png" alt="">
-  <b class="loader__n">0</b>
-</div>
-<div class="cursor" aria-hidden="true"></div>
-
-<header class="nav" data-mode="dark">
+<header class="nav">
   <a class="nav__logo" href="#top" aria-label="Zohar World, חזרה לראש העמוד"><img src="img/logo.png" alt="Zohar World" width="1000" height="103"></a>
   <nav class="nav__links" aria-label="ניווט ראשי">
     <a href="#play">נסי בעצמך</a>
@@ -35,55 +28,46 @@
 </header>
 
 <main>
-
-<!-- HERO: open the bottle, dip, paint the screen -->
 <section class="hero" id="top">
-  <div class="hero__stage">
-    <div class="hero__bg"></div>
-    <img class="hero__fallback" src="img/collage.webp" alt="" hidden>
-    <div class="hero__copy">
-      <div class="hero__head"><p class="hero__eyebrow">אקדמיית ביוטי · זוהר כהן</p>
-      <h1 class="hero__title"><span class="ln"><span>אמנות</span></span><span class="ln"><span>הלק ג׳ל</span></span></h1></div>
-      <div class="hero__foot">
-        <p class="hero__lead">קורס לק ג׳ל למתחילות. ארבעה מפגשים, אחד על אחד, ואת יוצאת עם מקצוע.</p>
-        <div class="hero__actions">
-          <a class="btn btn--white" href="#contact">לשריין מקום</a>
-          <a class="btn btn--ink" href="#play">נסי למרוח</a>
-        </div>
+  <canvas class="hero__gl" aria-hidden="true"></canvas>
+  <img class="hero__fallback" src="img/collage.webp" alt="" hidden>
+  <div class="hero__copy">
+    <div class="hero__head">
+      <p class="eyebrow">אקדמיית ביוטי · זוהר כהן</p>
+      <h1 class="hero__title">אמנות <em>הלק ג׳ל</em></h1>
+    </div>
+    <div class="hero__foot">
+      <p class="hero__lead">קורס לק ג׳ל למתחילות. ארבעה מפגשים, אחד על אחד, ואת יוצאת עם מקצוע.</p>
+      <div class="hero__actions">
+        <a class="btn btn--rose" href="#contact">לשריין מקום</a>
+        <a class="btn btn--line" href="#play">נסי למרוח</a>
       </div>
     </div>
-    <div class="hero__caps" aria-hidden="true"><span>פותחים</span><span>טובלים</span><span>מורחים</span></div>
-    <svg class="hero__stroke" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M112 6 L-12 16 L112 34 L-12 52 L112 70 L-12 88 L112 102" pathLength="1"/>
-    </svg>
-    <canvas class="hero__gl" aria-hidden="true"></canvas>
-    <div class="hero__hint" aria-hidden="true"><i></i><span>גללי כדי לפתוח את הבקבוק</span></div>
   </div>
 </section>
 
-<!-- PLAY: paint the nails, cure under the lamp -->
-<section class="play" id="play" data-nav="light">
+<section class="play" id="play">
   <div class="wrap play__grid">
-    <div class="play__text">
+    <div class="play__text" data-r>
       <p class="eyebrow">נסי בעצמך</p>
-      <h2 class="h2 sp" id="playTitle">בחרי צבע ותמרחי</h2>
+      <h2 class="h2" id="playTitle">בחרי צבע ותמרחי</h2>
       <p class="play__sub" id="playSub">גררי את האצבע על הציפורניים. כשסיימת, שלחי למנורה.</p>
       <div class="swatches" role="radiogroup" aria-label="בחירת צבע">
-        <button role="radio" aria-checked="true" style="--c:#FF2E93" aria-label="ורוד פוקסיה"></button>
-        <button role="radio" aria-checked="false" style="--c:#FFB3D4" aria-label="ורוד בייבי"></button>
-        <button role="radio" aria-checked="false" style="--c:#D4002A" aria-label="אדום קלאסי"></button>
-        <button role="radio" aria-checked="false" style="--c:#8C0B4F" aria-label="בורדו"></button>
-        <button role="radio" aria-checked="false" style="--c:#E9C4B4" aria-label="ניוד"></button>
-        <button role="radio" aria-checked="false" style="--c:#16070E" aria-label="שחור"></button>
+        <button role="radio" aria-checked="true" style="--c:#E58BB0" aria-label="ורוד עדין"></button>
+        <button role="radio" aria-checked="false" style="--c:#F6CFDE" aria-label="ורוד בייבי"></button>
+        <button role="radio" aria-checked="false" style="--c:#F2D9CC" aria-label="ניוד"></button>
+        <button role="radio" aria-checked="false" style="--c:#C2578A" aria-label="ורוד עמוק"></button>
+        <button role="radio" aria-checked="false" style="--c:#B5485A" aria-label="אדום רך"></button>
+        <button role="radio" aria-checked="false" style="--c:#FFFFFF" aria-label="לבן חלבי"></button>
       </div>
       <div class="meter" aria-hidden="true"><i></i></div>
       <div class="play__btns">
-        <button class="btn btn--pink" id="lampBtn" type="button" disabled>לייבש במנורה</button>
-        <button class="btn btn--ghost" id="resetBtn" type="button">להתחיל מחדש</button>
-        <a class="btn btn--ink" id="playCta" href="#contact" hidden>רוצה ללמוד את זה באמת</a>
+        <button class="btn btn--rose" id="lampBtn" type="button" disabled>לייבש במנורה</button>
+        <button class="btn btn--line" id="resetBtn" type="button">להתחיל מחדש</button>
+        <a class="btn btn--rose" id="playCta" href="#contact" hidden>רוצה ללמוד את זה באמת</a>
       </div>
     </div>
-    <div class="play__board" id="board">
+    <div class="play__board" id="board" data-r>
       <canvas class="play__cv" aria-label="חמש ציפורניים שאפשר לצבוע בגרירה" role="img"></canvas>
       <div class="lamp" aria-hidden="true"><b>3</b><span>מנורת UV</span></div>
       <div class="play__hint" aria-hidden="true">גררי כאן</div>
@@ -91,142 +75,98 @@
   </div>
 </section>
 
-<div class="band" aria-hidden="true"><div>
-  <span>לק ג׳ל למתחילות</span><span>מניקור רומני</span><span>אחד על אחד</span><span>תעודה רשמית</span><span>ליווי אחרי הקורס</span>
-  <span>לק ג׳ל למתחילות</span><span>מניקור רומני</span><span>אחד על אחד</span><span>תעודה רשמית</span><span>ליווי אחרי הקורס</span>
-</div></div>
-
-<!-- DECK: five reasons, swipe the cards -->
-<section class="deck" id="reasons" data-nav="dark">
-  <div class="wrap deck__grid">
-    <div>
-      <p class="eyebrow">למי זה מתאים</p>
-      <h2 class="h2 sp">חמש סיבות להתחיל</h2>
-      <p class="deck__sub">החליקי את הקלף הצידה כדי לראות את הסיבה הבאה.</p>
-      <div class="deck__ctrl">
-        <button class="round" id="deckNext" type="button" aria-label="הסיבה הבאה"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-        <span class="deck__count"><b id="deckN">01</b> / 05</span>
-      </div>
-    </div>
-    <div class="deck__stack" id="stack">
-      <article class="card" style="--bg:#FF2E93;--fg:#fff"><b>01</b><h3>התחום מושך אותך</h3><p>תמיד הסתכלת על ציפורניים יפות ורצית לדעת איך עושים את זה נכון.</p></article>
-      <article class="card" style="--bg:#FFF4F8;--fg:#16070E"><b>02</b><h3>מחפשת תחביב</h3><p>משהו יצירתי לעשות בידיים, עם תוצאה שרואים מיד.</p></article>
-      <article class="card" style="--bg:#8C0B4F;--fg:#fff"><b>03</b><h3>חולמת על קריירה עצמאית</h3><p>לעבוד בשביל עצמך, לקבוע את השעות ולבנות קהל לקוחות משלך.</p></article>
-      <article class="card" style="--bg:#FFC6DF;--fg:#16070E"><b>04</b><h3>רוצה הכנסה נוספת</h3><p>מקצוע שאפשר לעבוד בו גם לצד לימודים או עבודה אחרת.</p></article>
-      <article class="card" style="--bg:#fff;--fg:#FF2E93"><b>05</b><h3>רוצה לעשות לעצמך</h3><p>לק ג׳ל מדויק בבית, בלי לקבוע תור.</p></article>
-    </div>
+<section class="reasons" id="reasons">
+  <div class="wrap">
+    <p class="eyebrow" data-r>למי זה מתאים</p>
+    <h2 class="h2" data-r>חמש סיבות להתחיל</h2>
+    <ol class="reasons__list">
+      <li data-r><b>01</b><h3>התחום מושך אותך</h3><p>תמיד הסתכלת על ציפורניים יפות ורצית לדעת איך עושים את זה נכון.</p></li>
+      <li data-r><b>02</b><h3>מחפשת תחביב</h3><p>משהו יצירתי לעשות בידיים, עם תוצאה שרואים מיד.</p></li>
+      <li data-r><b>03</b><h3>חולמת על קריירה עצמאית</h3><p>לעבוד בשביל עצמך, לקבוע את השעות ולבנות קהל לקוחות משלך.</p></li>
+      <li data-r><b>04</b><h3>רוצה הכנסה נוספת</h3><p>מקצוע שאפשר לעבוד בו גם לצד לימודים או עבודה אחרת.</p></li>
+      <li data-r><b>05</b><h3>רוצה לעשות לעצמך</h3><p>לק ג׳ל מדויק בבית, בלי לקבוע תור.</p></li>
+    </ol>
   </div>
 </section>
 
-<!-- PERKS: horizontal ride -->
-<section class="perks" id="perks" data-nav="dark">
-  <div class="perks__pin">
-    <div class="perks__track">
-      <header class="perks__head">
-        <p class="eyebrow">למה אצלי</p>
-        <h2 class="h2">שבעה דברים שמקבלים בקורס</h2>
-        <p>ממשיכים לגלול ←</p>
-      </header>
-      <article class="perk"><b>01</b><h3>אחד על אחד</h3><p>רק את ואני בחדר. הקצב נקבע לפי היד שלך.</p></article>
-      <article class="perk"><b>02</b><h3>מניקור רומני</h3><p>השיטה שלמדתי ברומניה, צעד אחרי צעד.</p></article>
-      <article class="perk"><b>03</b><h3>תעודה רשמית</h3><p>מקבלים אותה בסיום הקורס.</p></article>
-      <article class="perk"><b>04</b><h3>ליווי אחרי הקורס</h3><p>אני זמינה לשאלות גם כשכבר יש לך לקוחות.</p></article>
-      <article class="perk"><b>05</b><h3>חוברת לימוד</h3><p>כל החומר מסודר ונשאר אצלך.</p></article>
-      <article class="perk"><b>06</b><h3>כלים שיווקיים</h3><p>פרסום, תמחור וחוויית לקוח. כל מה שממלא יומן.</p></article>
-      <article class="perk"><b>07</b><h3>10% לחוזרות</h3><p>הנחה לתלמידות שחוזרות לקורס נוסף.</p></article>
-    </div>
-    <div class="perks__bar" aria-hidden="true"><i></i></div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section class="about" id="about" data-nav="light">
+<section class="about" id="about">
   <div class="wrap about__grid">
-    <div class="about__media">
+    <div class="about__media" data-r>
       <div class="arch"><img src="img/zohar.jpg" alt="זוהר כהן לובשת כפפות ורודות לפני עבודה" width="900" height="1129" loading="lazy" decoding="async"></div>
-      <svg class="badge" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ" d="M100 100m-76 0a76 76 0 1 1 152 0a76 76 0 1 1-152 0"/></defs><circle cx="100" cy="100" r="98"/><text><textPath href="#circ">אחד על אחד ✦ תעודה רשמית ✦ ליווי אישי ✦ </textPath></text><path class="badge__nail" d="M88 118c0 5 7 7 12 7s12-2 12-7V98c0-14-7-22-12-22s-12 8-12 22Z"/></svg>
-      <span class="sticker" style="--x:6%;--y:12%;--r:-9deg">מניקור רומני</span>
-      <span class="sticker sticker--ink" style="--x:58%;--y:64%;--r:7deg"><bdi>4+</bdi> שנים</span>
-      <span class="sticker sticker--white" style="--x:2%;--y:80%;--r:-4deg">אפשר לגרור אותי</span>
     </div>
     <div class="about__text">
-      <p class="eyebrow">מי מלמדת</p>
-      <h2 class="h2 sp">נעים מאוד, זוהר</h2>
+      <p class="eyebrow" data-r>מי מלמדת</p>
+      <h2 class="h2" data-r>נעים מאוד, זוהר</h2>
       <p data-r>אני בתחום הציפורניים כבר יותר מארבע שנים. את ההכשרה שלי עשיתי בחו״ל, ומשם הבאתי את שיטת המניקור הרומני שאני מלמדת היום.</p>
       <p data-r>השליחות שלי היא לתת לנשים ולנערות מקצוע שמביא עצמאות כלכלית. לכן כל קורס אצלי הוא אחד על אחד, עם כל תשומת הלב עלייך.</p>
       <div class="stats" data-r>
-        <div><b><bdi data-count="4" data-suf="+">4+</bdi></b><small>שנות ניסיון</small></div>
-        <div><b><bdi data-count="4">4</bdi></b><small>מפגשים בקורס</small></div>
+        <div><b><bdi>4+</bdi></b><small>שנות ניסיון</small></div>
+        <div><b><bdi>4</bdi></b><small>מפגשים בקורס</small></div>
         <div><b><bdi>1:1</bdi></b><small>לימוד אישי</small></div>
-        <div><b><bdi data-count="10" data-suf="%">10%</bdi></b><small>לתלמידות חוזרות</small></div>
+        <div><b><bdi>10%</bdi></b><small>לתלמידות חוזרות</small></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- SYLLABUS: the key draws itself -->
-<section class="syl" id="syllabus" data-nav="dark">
-  <div class="syl__pin">
-    <div class="syl__key">
-      <svg viewBox="0 0 200 440" aria-hidden="true">
-        <circle class="k-ring" cx="100" cy="90" r="20"/>
-        <g class="k-all">
-          <path class="k k-p" pathLength="1" d="M100 6c30 40 30 88 0 124-30-36-30-84 0-124Z"/>
-          <path class="k k-p" pathLength="1" d="M104 140c14-46 42-76 74-84-2 42-28 74-74 84Z"/>
-          <path class="k k-p" pathLength="1" d="M96 140C82 94 54 64 22 56c2 42 28 74 74 84Z"/>
-          <path class="k k-p" pathLength="1" d="M106 156c32-28 66-30 92-18-22 30-58 36-92 18Z"/>
-          <path class="k k-p" pathLength="1" d="M94 156C62 128 28 126 2 138c22 30 58 36 92 18Z"/>
-          <path class="k k-s" pathLength="1" d="M93 152V432"/>
-          <path class="k k-s" pathLength="1" d="M107 152V432"/>
-          <path class="k k-t" pathLength="1" d="M92 356H52"/>
-          <path class="k k-t" pathLength="1" d="M92 381H64"/>
-          <path class="k k-t" pathLength="1" d="M92 406H52"/>
-        </g>
-      </svg>
-    </div>
-    <div class="syl__body">
-      <p class="eyebrow">סילבוס</p>
-      <h2 class="h2">המפתח למקצוע</h2>
-      <div class="syl__steps">
-        <article class="sstep is-on">
-          <span class="sstep__k">01 · מפגש תיאוריה</span>
-          <h3>להבין את הציפורן</h3>
-          <p>הבסיס שכל עבודה נקייה נשענת עליו, ובסוף הדגמה ראשונה על ציפורן אחת.</p>
-          <ul><li>מבנה הציפורן</li><li>סטריליזציה</li><li>מחלות נפוצות</li><li>חומרים וכלים</li><li>שלבי העבודה</li><li>צורות פופולריות</li></ul>
-        </article>
-        <article class="sstep">
-          <span class="sstep__k">02 · מפגש מעשי</span>
-          <h3>ידיים על מודל</h3>
-          <p>אני מדגימה על כמה אצבעות, ואת ממשיכה לבד על השאר.</p>
-          <ul><li>עבודה על מודל</li><li>הסרה בטוחה</li><li>קוטיקולה</li><li>שיוף וצורה</li><li>מריחה אחידה</li><li>אנטומיה נכונה</li></ul>
-        </article>
-        <article class="sstep">
-          <span class="sstep__k">03 · פרויקט גמר</span>
-          <h3>עבודה מלאה, לבד</h3>
-          <p>את מבצעת עבודה שלמה מההתחלה ועד הסוף, ואז עוברים על הצד העסקי.</p>
-          <ul><li>פרויקט עצמאי</li><li>פרסום</li><li>תמחור</li><li>חוויית לקוח</li><li>ביטוח ורו״ח</li><li>תעודה</li></ul>
-        </article>
-      </div>
-      <div class="syl__dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i></div>
-    </div>
-  </div>
-</section>
-
-<!-- QUOTE -->
-<section class="quote" data-nav="dark">
+<section class="perks" id="perks">
   <div class="wrap">
-    <svg class="quote__star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0c4 30 16 42 50 50-34 8-46 20-50 50-4-30-16-42-50-50C34 42 46 30 50 0Z"/></svg>
-    <blockquote class="quote__text" id="quote">זוהר היא מורה סופר מקצועית, מעבירה את החומר בצורה ברורה וממוקדת</blockquote>
+    <p class="eyebrow" data-r>למה אצלי</p>
+    <h2 class="h2" data-r>שבעה דברים שמקבלים בקורס</h2>
+    <div class="perks__grid">
+      <article class="perk" data-r><b>01</b><h3>אחד על אחד</h3><p>רק את ואני בחדר. הקצב נקבע לפי היד שלך.</p></article>
+      <article class="perk" data-r><b>02</b><h3>מניקור רומני</h3><p>השיטה שלמדתי ברומניה, צעד אחרי צעד.</p></article>
+      <article class="perk" data-r><b>03</b><h3>תעודה רשמית</h3><p>מקבלים אותה בסיום הקורס.</p></article>
+      <article class="perk" data-r><b>04</b><h3>ליווי אחרי הקורס</h3><p>אני זמינה לשאלות גם כשכבר יש לך לקוחות.</p></article>
+      <article class="perk" data-r><b>05</b><h3>חוברת לימוד</h3><p>כל החומר מסודר ונשאר אצלך.</p></article>
+      <article class="perk" data-r><b>06</b><h3>כלים שיווקיים</h3><p>פרסום, תמחור וחוויית לקוח. כל מה שממלא יומן.</p></article>
+      <article class="perk" data-r><b>07</b><h3>10% לחוזרות</h3><p>הנחה לתלמידות שחוזרות לקורס נוסף.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="syl" id="syllabus">
+  <div class="wrap">
+    <div class="syl__head">
+      <svg class="syl__key" viewBox="0 0 200 170" aria-hidden="true"><path d="M100 6c30 40 30 88 0 124-30-36-30-84 0-124Z"/><path d="M104 140c14-46 42-76 74-84-2 42-28 74-74 84Z"/><path d="M96 140C82 94 54 64 22 56c2 42 28 74 74 84Z"/><path d="M106 156c32-28 66-30 92-18-22 30-58 36-92 18Z"/><path d="M94 156C62 128 28 126 2 138c22 30 58 36 92 18Z"/></svg>
+      <p class="eyebrow" data-r>סילבוס</p>
+      <h2 class="h2" data-r>המפתח למקצוע</h2>
+    </div>
+    <div class="syl__steps">
+      <article class="sstep" data-r>
+        <span class="sstep__k">01 · מפגש תיאוריה</span>
+        <h3>להבין את הציפורן</h3>
+        <p>הבסיס שכל עבודה נקייה נשענת עליו, ובסוף הדגמה ראשונה על ציפורן אחת.</p>
+        <ul><li>מבנה הציפורן</li><li>סטריליזציה</li><li>מחלות נפוצות</li><li>חומרים וכלים</li><li>שלבי העבודה</li><li>צורות פופולריות</li></ul>
+      </article>
+      <article class="sstep" data-r>
+        <span class="sstep__k">02 · מפגש מעשי</span>
+        <h3>ידיים על מודל</h3>
+        <p>אני מדגימה על כמה אצבעות, ואת ממשיכה לבד על השאר.</p>
+        <ul><li>עבודה על מודל</li><li>הסרה בטוחה</li><li>קוטיקולה</li><li>שיוף וצורה</li><li>מריחה אחידה</li><li>אנטומיה נכונה</li></ul>
+      </article>
+      <article class="sstep" data-r>
+        <span class="sstep__k">03 · פרויקט גמר</span>
+        <h3>עבודה מלאה, לבד</h3>
+        <p>את מבצעת עבודה שלמה מההתחלה ועד הסוף, ואז עוברים על הצד העסקי.</p>
+        <ul><li>פרויקט עצמאי</li><li>פרסום</li><li>תמחור</li><li>חוויית לקוח</li><li>ביטוח ורו״ח</li><li>תעודה</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="wrap" data-r>
+    <blockquote class="quote__text">״זוהר היא מורה סופר מקצועית, מעבירה את החומר בצורה ברורה וממוקדת״</blockquote>
     <p class="quote__by"><b>תלמידה בקורס</b> יצאה עם ביטחון ועם לקוחות שממשיכות להחמיא על העבודה.</p>
   </div>
 </section>
 
-<!-- CONTACT -->
-<section class="contact" id="contact" data-nav="light">
+<section class="contact" id="contact">
   <div class="wrap contact__grid">
     <div>
-      <p class="eyebrow">צריכה עוד פרטים?</p>
-      <h2 class="h2 sp">בואי נדבר</h2>
+      <p class="eyebrow" data-r>צריכה עוד פרטים?</p>
+      <h2 class="h2" data-r>בואי נדבר</h2>
       <p data-r>השאירי פרטים ואחזור אלייך עם תאריכים פנויים וכל מה שצריך לדעת לפני שמתחילים.</p>
       <div class="ways" data-r>
         <a href="tel:+972525971139"><small>טלפון</small><bdi dir="ltr">052-5971139</bdi></a>
@@ -244,16 +184,16 @@
         <label><input type="radio" name="why" value="לעצמי"><span>לעצמי</span></label>
       </fieldset>
       <div class="field"><textarea id="f-msg" name="msg" rows="2" placeholder=" "></textarea><label for="f-msg">הודעה (לא חובה)</label></div>
-      <a class="btn btn--pink btn--wide" id="send" href="https://wa.me/972525971139" target="_blank" rel="noopener">שליחה בוואטסאפ</a>
+      <a class="btn btn--rose btn--wide" id="send" href="https://wa.me/972525971139" target="_blank" rel="noopener">שליחה בוואטסאפ</a>
       <small>הפרטים נפתחים כהודעת וואטסאפ מוכנה לזוהר</small>
     </form>
   </div>
 </section>
 </main>
 
-<footer class="foot" data-nav="dark">
-  <div class="foot__word" aria-hidden="true">ZOHAR WORLD</div>
+<footer class="foot">
   <div class="wrap foot__row">
+    <img src="img/logo.png" alt="Zohar World" width="1000" height="103">
     <span>© Zohar World · אקדמיית ביוטי</span>
     <span>אתר קונספט · עיצוב ופיתוח: <a href="https://siteo.co.il" target="_blank" rel="noopener">Siteo</a></span>
   </div>
@@ -261,9 +201,6 @@
 
 <a class="dock" href="#contact">לשריין מקום בקורס</a>
 
-<script src="js/vendor/gsap.min.js"></script>
-<script src="js/vendor/ScrollTrigger.min.js"></script>
-<script src="js/vendor/lenis.min.js"></script>
-<script type="module" src="js/app.js?v=1"></script>
+<script type="module" src="js/app.js?v=2"></script>
 </body>
 </html>

@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e58bb0'/%3E%3Cpath d='M10 25c0 2 3 3 6 3s6-1 6-3V14C22 7 18 3 16 3s-6 4-6 11Z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/Karantina-700-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
 
@@ -70,12 +70,12 @@
       <h2 class="h2" data-r>נעים מאוד, זוהר</h2>
       <p data-r>אני בתחום הציפורניים כבר יותר מארבע שנים. את ההכשרה שלי עשיתי בחו״ל, ומשם הבאתי את שיטת המניקור הרומני שאני מלמדת היום.</p>
       <p data-r>השליחות שלי היא לתת לנשים ולנערות מקצוע שמביא עצמאות כלכלית. לכן כל קורס אצלי הוא אחד על אחד, עם כל תשומת הלב עלייך.</p>
-      <div class="stats" data-r>
-        <div><b><bdi>4+</bdi></b><small>שנות ניסיון</small></div>
-        <div><b><bdi>4</bdi></b><small>מפגשים בקורס</small></div>
-        <div><b><bdi>1:1</bdi></b><small>לימוד אישי</small></div>
-        <div><b><bdi>10%</bdi></b><small>לתלמידות חוזרות</small></div>
-      </div>
+      <dl class="facts" data-r>
+        <div><dt><bdi>4+</bdi></dt><dd>שנות ניסיון</dd></div>
+        <div><dt><bdi>4</bdi></dt><dd>מפגשים בקורס</dd></div>
+        <div><dt><bdi>1:1</bdi></dt><dd>לימוד אישי</dd></div>
+        <div><dt><bdi>10%</bdi></dt><dd>לתלמידות חוזרות</dd></div>
+      </dl>
     </div>
   </div>
 </section>
@@ -84,14 +84,19 @@
   <div class="wrap">
     <p class="eyebrow" data-r>למה אצלי</p>
     <h2 class="h2" data-r>שבעה דברים שמקבלים בקורס</h2>
-    <div class="perks__stack">
-      <article class="perk" style="--i:0"><b>01</b><h3>אחד על אחד</h3><p>רק את ואני בחדר. הקצב נקבע לפי היד שלך.</p></article>
-      <article class="perk" style="--i:1"><b>02</b><h3>מניקור רומני</h3><p>השיטה שלמדתי ברומניה, צעד אחרי צעד.</p></article>
-      <article class="perk" style="--i:2"><b>03</b><h3>תעודה רשמית</h3><p>מקבלים אותה בסיום הקורס.</p></article>
-      <article class="perk" style="--i:3"><b>04</b><h3>ליווי אחרי הקורס</h3><p>אני זמינה לשאלות גם כשכבר יש לך לקוחות.</p></article>
-      <article class="perk" style="--i:4"><b>05</b><h3>חוברת לימוד</h3><p>כל החומר מסודר ונשאר אצלך.</p></article>
-      <article class="perk" style="--i:5"><b>06</b><h3>כלים שיווקיים</h3><p>פרסום, תמחור וחוויית לקוח. כל מה שממלא יומן.</p></article>
-      <article class="perk" style="--i:6"><b>07</b><h3>10% לחוזרות</h3><p>הנחה לתלמידות שחוזרות לקורס נוסף.</p></article>
+    <div class="cert" data-r>
+      <svg class="cert__lotus" viewBox="0 0 200 170" aria-hidden="true"><path d="M100 6c30 40 30 88 0 124-30-36-30-84 0-124Z"/><path d="M104 140c14-46 42-76 74-84-2 42-28 74-74 84Z"/><path d="M96 140C82 94 54 64 22 56c2 42 28 74 74 84Z"/><path d="M106 156c32-28 66-30 92-18-22 30-58 36-92 18Z"/><path d="M94 156C62 128 28 126 2 138c22 30 58 36 92 18Z"/></svg>
+      <p class="cert__top">כלול בקורס</p>
+      <ol class="cert__list">
+        <li><b>01</b><div><h3>אחד על אחד</h3><p>רק את ואני בחדר. הקצב נקבע לפי היד שלך.</p></div></li>
+        <li><b>02</b><div><h3>מניקור רומני</h3><p>השיטה שלמדתי ברומניה, צעד אחרי צעד.</p></div></li>
+        <li><b>03</b><div><h3>תעודה רשמית</h3><p>מקבלים אותה בסיום הקורס.</p></div></li>
+        <li><b>04</b><div><h3>ליווי אחרי הקורס</h3><p>אני זמינה לשאלות גם כשכבר יש לך לקוחות.</p></div></li>
+        <li><b>05</b><div><h3>חוברת לימוד</h3><p>כל החומר מסודר ונשאר אצלך.</p></div></li>
+        <li><b>06</b><div><h3>כלים שיווקיים</h3><p>פרסום, תמחור וחוויית לקוח. כל מה שממלא יומן.</p></div></li>
+        <li><b>07</b><div><h3>10% לחוזרות</h3><p>הנחה לתלמידות שחוזרות לקורס נוסף.</p></div></li>
+      </ol>
+      <p class="cert__sign"><span class="latin">ZOHAR WORLD</span> · אקדמיית ביוטי</p>
     </div>
   </div>
 </section>

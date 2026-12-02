@@ -13,14 +13,14 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e58bb0'/%3E%3Cpath d='M10 25c0 2 3 3 6 3s6-1 6-3V14C22 7 18 3 16 3s-6 4-6 11Z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/Karantina-700-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 
 <header class="nav">
   <a class="nav__logo" href="#top" aria-label="Zohar World, חזרה לראש העמוד"><img src="img/logo.png" alt="Zohar World" width="1000" height="103"></a>
   <nav class="nav__links" aria-label="ניווט ראשי">
-    <a href="#play">נסי בעצמך</a>
+    <a href="#perks">למה אצלי</a>
     <a href="#about">זוהר</a>
     <a href="#syllabus">סילבוס</a>
   </nav>
@@ -40,37 +40,8 @@
       <p class="hero__lead">קורס לק ג׳ל למתחילות. ארבעה מפגשים, אחד על אחד, ואת יוצאת עם מקצוע.</p>
       <div class="hero__actions">
         <a class="btn btn--rose" href="#contact">לשריין מקום</a>
-        <a class="btn btn--line" href="#play">נסי למרוח</a>
+        <a class="btn btn--line" href="#syllabus">מה לומדים</a>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="play" id="play">
-  <div class="wrap play__grid">
-    <div class="play__text" data-r>
-      <p class="eyebrow">נסי בעצמך</p>
-      <h2 class="h2" id="playTitle">בחרי צבע ותמרחי</h2>
-      <p class="play__sub" id="playSub">גררי את האצבע על הציפורניים. כשסיימת, שלחי למנורה.</p>
-      <div class="swatches" role="radiogroup" aria-label="בחירת צבע">
-        <button role="radio" aria-checked="true" style="--c:#E58BB0" aria-label="ורוד עדין"></button>
-        <button role="radio" aria-checked="false" style="--c:#F6CFDE" aria-label="ורוד בייבי"></button>
-        <button role="radio" aria-checked="false" style="--c:#F2D9CC" aria-label="ניוד"></button>
-        <button role="radio" aria-checked="false" style="--c:#C2578A" aria-label="ורוד עמוק"></button>
-        <button role="radio" aria-checked="false" style="--c:#B5485A" aria-label="אדום רך"></button>
-        <button role="radio" aria-checked="false" style="--c:#FFFFFF" aria-label="לבן חלבי"></button>
-      </div>
-      <div class="meter" aria-hidden="true"><i></i></div>
-      <div class="play__btns">
-        <button class="btn btn--rose" id="lampBtn" type="button" disabled>לייבש במנורה</button>
-        <button class="btn btn--line" id="resetBtn" type="button">להתחיל מחדש</button>
-        <a class="btn btn--rose" id="playCta" href="#contact" hidden>רוצה ללמוד את זה באמת</a>
-      </div>
-    </div>
-    <div class="play__board" id="board" data-r>
-      <canvas class="play__cv" aria-label="חמש ציפורניים שאפשר לצבוע בגרירה" role="img"></canvas>
-      <div class="lamp" aria-hidden="true"><b>3</b><span>מנורת UV</span></div>
-      <div class="play__hint" aria-hidden="true">גררי כאן</div>
     </div>
   </div>
 </section>
@@ -79,12 +50,13 @@
   <div class="wrap">
     <p class="eyebrow" data-r>למי זה מתאים</p>
     <h2 class="h2" data-r>חמש סיבות להתחיל</h2>
+    <p class="reasons__hint" aria-hidden="true">החליקי הצידה ←</p>
     <ol class="reasons__list">
-      <li data-r><b>01</b><h3>התחום מושך אותך</h3><p>תמיד הסתכלת על ציפורניים יפות ורצית לדעת איך עושים את זה נכון.</p></li>
-      <li data-r><b>02</b><h3>מחפשת תחביב</h3><p>משהו יצירתי לעשות בידיים, עם תוצאה שרואים מיד.</p></li>
-      <li data-r><b>03</b><h3>חולמת על קריירה עצמאית</h3><p>לעבוד בשביל עצמך, לקבוע את השעות ולבנות קהל לקוחות משלך.</p></li>
-      <li data-r><b>04</b><h3>רוצה הכנסה נוספת</h3><p>מקצוע שאפשר לעבוד בו גם לצד לימודים או עבודה אחרת.</p></li>
-      <li data-r><b>05</b><h3>רוצה לעשות לעצמך</h3><p>לק ג׳ל מדויק בבית, בלי לקבוע תור.</p></li>
+      <li data-r style="--i:0"><b>01</b><h3>התחום מושך אותך</h3><p>תמיד הסתכלת על ציפורניים יפות ורצית לדעת איך עושים את זה נכון.</p></li>
+      <li data-r style="--i:1"><b>02</b><h3>מחפשת תחביב</h3><p>משהו יצירתי לעשות בידיים, עם תוצאה שרואים מיד.</p></li>
+      <li data-r style="--i:2"><b>03</b><h3>חולמת על קריירה עצמאית</h3><p>לעבוד בשביל עצמך, לקבוע את השעות ולבנות קהל לקוחות משלך.</p></li>
+      <li data-r style="--i:3"><b>04</b><h3>רוצה הכנסה נוספת</h3><p>מקצוע שאפשר לעבוד בו גם לצד לימודים או עבודה אחרת.</p></li>
+      <li data-r style="--i:4"><b>05</b><h3>רוצה לעשות לעצמך</h3><p>לק ג׳ל מדויק בבית, בלי לקבוע תור.</p></li>
     </ol>
   </div>
 </section>
@@ -113,14 +85,14 @@
   <div class="wrap">
     <p class="eyebrow" data-r>למה אצלי</p>
     <h2 class="h2" data-r>שבעה דברים שמקבלים בקורס</h2>
-    <div class="perks__grid">
-      <article class="perk" data-r><b>01</b><h3>אחד על אחד</h3><p>רק את ואני בחדר. הקצב נקבע לפי היד שלך.</p></article>
-      <article class="perk" data-r><b>02</b><h3>מניקור רומני</h3><p>השיטה שלמדתי ברומניה, צעד אחרי צעד.</p></article>
-      <article class="perk" data-r><b>03</b><h3>תעודה רשמית</h3><p>מקבלים אותה בסיום הקורס.</p></article>
-      <article class="perk" data-r><b>04</b><h3>ליווי אחרי הקורס</h3><p>אני זמינה לשאלות גם כשכבר יש לך לקוחות.</p></article>
-      <article class="perk" data-r><b>05</b><h3>חוברת לימוד</h3><p>כל החומר מסודר ונשאר אצלך.</p></article>
-      <article class="perk" data-r><b>06</b><h3>כלים שיווקיים</h3><p>פרסום, תמחור וחוויית לקוח. כל מה שממלא יומן.</p></article>
-      <article class="perk" data-r><b>07</b><h3>10% לחוזרות</h3><p>הנחה לתלמידות שחוזרות לקורס נוסף.</p></article>
+    <div class="perks__stack">
+      <article class="perk" style="--i:0"><b>01</b><h3>אחד על אחד</h3><p>רק את ואני בחדר. הקצב נקבע לפי היד שלך.</p></article>
+      <article class="perk" style="--i:1"><b>02</b><h3>מניקור רומני</h3><p>השיטה שלמדתי ברומניה, צעד אחרי צעד.</p></article>
+      <article class="perk" style="--i:2"><b>03</b><h3>תעודה רשמית</h3><p>מקבלים אותה בסיום הקורס.</p></article>
+      <article class="perk" style="--i:3"><b>04</b><h3>ליווי אחרי הקורס</h3><p>אני זמינה לשאלות גם כשכבר יש לך לקוחות.</p></article>
+      <article class="perk" style="--i:4"><b>05</b><h3>חוברת לימוד</h3><p>כל החומר מסודר ונשאר אצלך.</p></article>
+      <article class="perk" style="--i:5"><b>06</b><h3>כלים שיווקיים</h3><p>פרסום, תמחור וחוויית לקוח. כל מה שממלא יומן.</p></article>
+      <article class="perk" style="--i:6"><b>07</b><h3>10% לחוזרות</h3><p>הנחה לתלמידות שחוזרות לקורס נוסף.</p></article>
     </div>
   </div>
 </section>
@@ -201,6 +173,6 @@
 
 <a class="dock" href="#contact">לשריין מקום בקורס</a>
 
-<script type="module" src="js/app.js?v=2"></script>
+<script type="module" src="js/app.js?v=3"></script>
 </body>
 </html>

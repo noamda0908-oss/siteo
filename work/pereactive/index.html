@@ -4,209 +4,165 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PEREACTIVE | בגדי ספורט לגברים מבדים טבעיים בלבד</title>
-<meta name="description" content="Pereactive — מותג ספורט לגברים. כותנה אורגנית, צמר מרינו ופשתן. בלי גרם פוליאסטר.">
+<meta name="description" content="Pereactive. בגדי ספורט לגברים מכותנה אורגנית, צמר מרינו ופשתן. בלי פוליאסטר.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0F2B31">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F2B31'/%3E%3Cpath d='M10 24V8h7a5 5 0 0 1 0 10h-7' fill='none' stroke='%23E8DCC6' stroke-width='3.2'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/heebo-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/big-shoulders-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/hero.webp">
-<link rel="stylesheet" href="css/style.css?v=1">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111'/%3E%3Cpath d='M11 24V8h6.5a4.8 4.8 0 0 1 0 9.6H11' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/assistant-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body class="is-loading">
 
-<div class="pr-loader" aria-hidden="true"><span>PEREACTIVE</span><i></i></div>
+<div class="px-bar" aria-live="off">
+  <p class="is-on">משלוח חינם בהזמנה מעל ₪399</p>
+  <p>100% בדים טבעיים · 0% פוליאסטר</p>
+  <p>קולקציה 01 זמינה עכשיו</p>
+</div>
 
-<header class="pr-nav" id="nav">
-  <a class="pr-logo" href="#top" aria-label="Pereactive">PEREACTIVE</a>
-  <nav class="pr-nav__links" aria-label="ניווט ראשי">
+<header class="px-nav" id="nav">
+  <nav class="px-nav__links" aria-label="ניווט ראשי">
+    <a href="#shop">קולקציה</a>
     <a href="#fabrics">הבדים</a>
-    <a href="#shop">הקולקציה</a>
     <a href="#story">הסיפור</a>
-    <a href="#drop">הדרופ הראשון</a>
   </nav>
-  <div class="pr-nav__act">
-    <button class="pr-cartbtn" id="cartOpen" aria-label="פתיחת הסל">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11H6.2L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-      <b id="cartCount">0</b>
-    </button>
-    <button class="pr-burger" id="burger" aria-label="תפריט" aria-expanded="false"><i></i><i></i></button>
-  </div>
+  <button class="px-burger" id="burger" aria-label="תפריט" aria-expanded="false"><i></i><i></i></button>
+  <a class="px-logo" href="#top" aria-label="Pereactive">PEREACTIVE</a>
+  <button class="px-cartbtn" id="cartOpen" aria-label="פתיחת הסל">סל <span>(<b id="cartCount">0</b>)</span></button>
 </header>
 
-<div class="pr-menu" id="menu" aria-hidden="true">
-  <a href="#fabrics"><span>01</span>הבדים</a>
-  <a href="#shop"><span>02</span>הקולקציה</a>
-  <a href="#story"><span>03</span>הסיפור</a>
-  <a href="#drop"><span>04</span>הדרופ הראשון</a>
+<div class="px-menu" id="menu" aria-hidden="true">
+  <a href="#shop">קולקציה</a>
+  <a href="#fabrics">הבדים</a>
+  <a href="#story">הסיפור</a>
+  <a href="#join">הצטרפות</a>
 </div>
 
 <main id="top">
 
-<!-- ===== HERO ===== -->
-<section class="pr-hero" id="hero">
-  <div class="pr-hero__media"><img src="img/hero.webp" alt="רץ על רכס חולי מול שמיים בצבע טורקיז עמוק" fetchpriority="high" width="1500" height="1875"></div>
-  <div class="pr-hero__shade"></div>
-
-  <div class="pr-wrap pr-hero__in">
-    <p class="pr-eyebrow pr-rise" style="--d:.9s"><i></i>מותג ספורט לגברים · קולקציה 01</p>
-    <h1 class="pr-hero__title pr-lines" data-delay="0.95">ספורט|שנושם.</h1>
-    <p class="pr-hero__lead pr-rise" style="--d:1.35s">כותנה אורגנית, צמר מרינו ופשתן. בגדי אימון שתפורים רק מבד טבעי, בלי גרם אחד של פוליאסטר.</p>
-    <div class="pr-hero__cta pr-rise" style="--d:1.5s">
-      <a class="pr-btn pr-btn--light" href="#shop"><span>לקולקציה</span><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
-      <a class="pr-textlink" href="#fabrics">למה בד טבעי?</a>
-    </div>
-  </div>
-
-  <div class="pr-badge" aria-hidden="true">
-    <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs>
-      <text><textPath href="#circ">100% NATURAL FABRIC · 0% POLYESTER · 100% NATURAL FABRIC · 0% POLYESTER · </textPath></text></svg>
-    <b>0%<small>פוליאסטר</small></b>
-  </div>
-
-  <div class="pr-hero__word" aria-hidden="true"><span id="heroWord">PEREACTIVE</span></div>
-  <div class="pr-hero__scroll" aria-hidden="true"><i></i>גלול</div>
-</section>
-
-<!-- ===== MARQUEE ===== -->
-<div class="pr-marq" aria-hidden="true">
-  <div class="pr-marq__track">
-    <span>כותנה אורגנית</span><em>✳</em><span>צמר מרינו</span><em>✳</em><span>פשתן</span><em>✳</em><span>קנבוס</span><em>✳</em><span class="is-out">0% פוליאסטר</span><em>✳</em>
-    <span>כותנה אורגנית</span><em>✳</em><span>צמר מרינו</span><em>✳</em><span>פשתן</span><em>✳</em><span>קנבוס</span><em>✳</em><span class="is-out">0% פוליאסטר</span><em>✳</em>
-  </div>
-</div>
-
-<!-- ===== MANIFESTO ===== -->
-<section class="pr-mani" id="mani">
-  <div class="pr-wrap">
-    <p class="pr-kicker pr-rise">המניפסט</p>
-    <p class="pr-mani__text" id="maniText">רוב בגדי הספורט עשויים מפלסטיק. אנחנו תופרים רק מבד שבא מהטבע: כותנה, צמר ופשתן. נעים על העור, נושם בריצה, ונראה טוב גם אחרי האימון.</p>
-    <div class="pr-mani__row">
-      <div class="pr-stat pr-rise"><b><span data-count="20">0</span></b><span>שנות ניסיון בטקסטיל ואופנה</span></div>
-      <div class="pr-stat pr-rise" style="--d:.1s"><b><span data-count="100">0</span>%</b><span>סיבים טבעיים בכל פריט</span></div>
-      <div class="pr-stat pr-rise" style="--d:.2s"><b><span data-count="0">0</span>%</b><span>פוליאסטר, ניילון או אקריל</span></div>
-    </div>
+<!-- HERO -->
+<section class="px-hero">
+  <picture class="px-hero__img">
+    <source media="(min-width:860px)" srcset="img/hero.webp">
+    <img src="img/hero-m.webp" alt="גבר בחולצת כותנה בגוון שמנת ושורט שחור בסטודיו בהיר" fetchpriority="high">
+  </picture>
+  <div class="px-hero__txt">
+    <p class="px-label px-fade" style="--d:.5s">COLLECTION 01</p>
+    <h1 class="px-lines" data-delay="0.55">ספורט,|מבד טבעי בלבד.</h1>
+    <p class="px-hero__lead px-fade" style="--d:.95s">כותנה אורגנית, צמר מרינו ופשתן. בלי גרם פוליאסטר.</p>
+    <a class="px-btn px-fade" style="--d:1.05s" href="#shop"><span>לקולקציה</span></a>
   </div>
 </section>
 
-<!-- ===== FABRICS (signature) ===== -->
-<section class="pr-fab" id="fabrics">
-  <div class="pr-fab__sticky">
-    <div class="pr-fab__visual">
-      <div class="pr-fab__imgs" id="fabImgs"></div>
-      <svg class="pr-fab__tee" viewBox="0 0 400 420" aria-hidden="true"><path d="M140 60C160 78 240 78 260 60L330 90L372 170L322 196L300 160L300 380L100 380L100 160L78 196L28 170L70 90Z"/></svg>
-      <div class="pr-fab__num"><b id="fabNum">01</b><span>/ 04</span></div>
-      <div class="pr-fab__en" id="fabEn">ORGANIC COTTON</div>
+<!-- INTRO -->
+<section class="px-intro">
+  <p class="px-intro__txt" id="intro">רוב בגדי הספורט עשויים מפלסטיק. אנחנו תופרים רק מבד שבא מהטבע, כי ככה זה נעים יותר על העור, נושם יותר באימון, ונראה טוב גם אחריו.</p>
+</section>
+
+<!-- SHOP -->
+<section class="px-shop" id="shop">
+  <header class="px-shop__head">
+    <div>
+      <p class="px-label px-fade">COLLECTION 01</p>
+      <h2 class="px-h2 px-lines">הקולקציה</h2>
     </div>
-    <div class="pr-fab__copy">
-      <p class="pr-kicker">הבדים שלנו</p>
-      <div class="pr-fab__panels" id="fabPanels"></div>
-      <div class="pr-fab__dots" id="fabDots"></div>
+    <div class="px-tabs px-fade" id="filters" role="tablist" aria-label="סינון לפי בד">
+      <button class="is-on" data-f="all">הכול</button>
+      <button data-f="cotton">כותנה</button>
+      <button data-f="merino">מרינו</button>
+      <button data-f="linen">פשתן</button>
     </div>
+  </header>
+  <div class="px-grid" id="grid"></div>
+</section>
+
+<!-- FABRICS -->
+<section class="px-fab" id="fabrics">
+  <div class="px-fab__pic px-img">
+    <div class="px-fab__stack" id="fabStack"></div>
+    <span class="px-fab__cap" id="fabCap">ORGANIC COTTON</span>
+  </div>
+  <div class="px-fab__body">
+    <p class="px-label px-fade">FABRICS</p>
+    <h2 class="px-h2 px-lines">שלושה בדים.|אפס פוליאסטר.</h2>
+    <div class="px-acc px-fade" id="acc"></div>
   </div>
 </section>
 
-<!-- ===== SHOP ===== -->
-<section class="pr-shop" id="shop">
-  <div class="pr-wrap">
-    <header class="pr-head">
-      <div>
-        <p class="pr-kicker pr-rise">קולקציה 01</p>
-        <h2 class="pr-h2 pr-lines">שישה פריטים.|כל מה שצריך לאימון.</h2>
-      </div>
-      <div class="pr-filters pr-rise" id="filters" role="tablist" aria-label="סינון לפי בד">
-        <button class="is-on" data-f="all">הכול</button>
-        <button data-f="cotton">כותנה</button>
-        <button data-f="merino">מרינו</button>
-        <button data-f="linen">פשתן</button>
-      </div>
-    </header>
-    <div class="pr-grid" id="grid"></div>
+<!-- DETAIL -->
+<section class="px-detail">
+  <div class="px-detail__pic px-img"><img src="img/detail.webp" alt="תקריב של חולצת מרינו ארוכה בגוון פחם" loading="lazy" width="1000" height="1250"></div>
+  <div class="px-detail__body">
+    <p class="px-label px-fade">THE DIFFERENCE</p>
+    <h2 class="px-h2 px-lines">מרגישים|את ההבדל|על העור.</h2>
+    <p class="px-fade">בד סינתטי נדבק, מחמם ומחזיק ריח. בד טבעי סופג, מאוורר ומתרכך מכביסה לכביסה.</p>
+    <a class="px-link px-fade" href="#shop">לכל הפריטים</a>
   </div>
 </section>
 
-<!-- ===== FEEL (wide photo) ===== -->
-<section class="pr-feel">
-  <div class="pr-feel__media" data-par="0.12"><img src="img/profile.webp" alt="גבר בפרופיל לובש חולצת כותנה בגוון חום אדמה" loading="lazy" width="1400" height="934"></div>
-  <div class="pr-feel__copy">
-    <h2 class="pr-h2 pr-lines">מרגישים|את ההבדל|על העור.</h2>
-    <p class="pr-rise">בד סינתטי נדבק, מחמם ומחזיק ריח. בד טבעי סופג, מאוורר ומתרכך מכביסה לכביסה. זה כל ההבדל בין חולצה שלובשים לאימון לבין חולצה שלא רוצים להוריד.</p>
-  </div>
-</section>
-
-<!-- ===== STORY ===== -->
-<section class="pr-story" id="story">
-  <div class="pr-wrap pr-story__in">
-    <div class="pr-story__pics">
-      <div class="pr-story__pic pr-story__pic--a pr-clip"><img src="img/dune.webp" alt="גבר הולך על דיונות חול מול הרים" loading="lazy" width="1100" height="1650" data-par="0.08"></div>
-      <div class="pr-story__pic pr-story__pic--b pr-clip"><img src="img/cotton.webp" alt="תקריב של פקעת כותנה בשדה" loading="lazy" width="1200" height="800"></div>
-      <div class="pr-story__tag"><b>20</b><span>שנה<br>בטקסטיל</span></div>
+<!-- STORY -->
+<section class="px-story" id="story">
+  <div class="px-story__pic px-img"><img src="img/run.webp" alt="גבר רץ בהודי ירוק זית על רחבת בטון בהירה ליד מבנה לבן" loading="lazy" width="1536" height="1024"></div>
+  <div class="px-story__body">
+    <div>
+      <p class="px-label px-fade">THE STORY</p>
+      <h2 class="px-h2 px-lines">עשרים שנה|בטקסטיל.|מותג אחד.</h2>
     </div>
-    <div class="pr-story__copy">
-      <p class="pr-kicker pr-rise">הסיפור</p>
-      <h2 class="pr-h2 pr-lines">נולד מעשרים|שנה בין|סלילי בד.</h2>
-      <p class="pr-rise">מאחורי Pereactive עומד איש טקסטיל ואופנה שעבר עשרים שנה בין מפעלים, אריגים וגזרות. אחרי אלפי בדים שעברו לו בין הידיים, הוא החליט לבנות מותג ספורט שמתחיל מהחומר.</p>
-      <p class="pr-rise" style="--d:.08s">בלי קיצורי דרך ובלי תערובות. כל פריט נבחר קודם לפי הבד, ורק אחר כך לפי הגזרה.</p>
-      <ol class="pr-steps" id="steps">
-        <li class="pr-rise"><b>01</b><div><h3>סיב</h3><p>בוחרים רק סיבים טבעיים, ומכירים את המקור של כל אחד.</p></div></li>
-        <li class="pr-rise"><b>02</b><div><h3>בד</h3><p>אריגה וסריגה במשקלים שמתאימים לתנועה ולאקלים חם.</p></div></li>
-        <li class="pr-rise"><b>03</b><div><h3>גזרה</h3><p>גזרה ספורטיבית וצעירה, שנראית טוב גם מחוץ לאימון.</p></div></li>
-        <li class="pr-rise"><b>04</b><div><h3>אליך</h3><p>כל הזמנה נארזת ויוצאת ישר מהמחסן הלוגיסטי שלנו.</p></div></li>
-      </ol>
+    <div class="px-story__txt">
+      <p class="px-fade">מאחורי Pereactive עומד איש טקסטיל ואופנה עם עשרים שנות ניסיון בין מפעלים, אריגים וגזרות. המותג נולד מהחלטה אחת: להתחיל מהחומר.</p>
+      <p class="px-fade">כל פריט נבחר קודם לפי הבד, ורק אחר כך לפי הגזרה. בלי תערובות ובלי קיצורי דרך.</p>
+      <dl class="px-nums">
+        <div class="px-fade"><dt><span data-count="20">0</span></dt><dd>שנות ניסיון</dd></div>
+        <div class="px-fade"><dt><span data-count="100">0</span>%</dt><dd>סיבים טבעיים</dd></div>
+        <div class="px-fade"><dt>0%</dt><dd>פוליאסטר</dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
-<!-- ===== DROP / WAITLIST ===== -->
-<section class="pr-drop" id="drop">
-  <div class="pr-drop__media"><img src="img/dusk.webp" alt="דמות הולכת על דיונה בשעת דמדומים" loading="lazy" width="1200" height="1796" data-par="0.1"></div>
-  <div class="pr-wrap pr-drop__in">
-    <p class="pr-kicker pr-kicker--light pr-rise">בקרוב</p>
-    <h2 class="pr-drop__title pr-lines">הדרופ|הראשון|בדרך.</h2>
-    <p class="pr-drop__lead pr-rise">כמות מוגבלת בסבב הראשון. משאירים מייל ומקבלים גישה מוקדמת יום לפני כולם.</p>
-    <form class="pr-form pr-rise" id="dropForm" novalidate>
-      <label class="pr-sr" for="dropEmail">אימייל</label>
-      <input id="dropEmail" type="email" inputmode="email" autocomplete="email" placeholder="האימייל שלך" required>
-      <button class="pr-btn pr-btn--clay" type="submit"><span>תשמרו לי מקום</span></button>
-    </form>
-    <p class="pr-form__msg" id="dropMsg" role="status"></p>
-  </div>
+<!-- SERVICE -->
+<section class="px-serv">
+  <div class="px-fade"><b>בדים טבעיים בלבד</b><span>כותנה, מרינו ופשתן</span></div>
+  <div class="px-fade"><b>נשלח ישר מהמחסן</b><span>אריזה ומשלוח ממרכז לוגיסטי</span></div>
+  <div class="px-fade"><b>החלפה פשוטה</b><span>לא התאים? מחליפים מידה</span></div>
+  <div class="px-fade"><b>תשלום מאובטח</b><span>אשראי, ביט ו-Apple Pay</span></div>
+</section>
+
+<!-- JOIN -->
+<section class="px-join" id="join">
+  <p class="px-label px-fade">NEXT DROP</p>
+  <h2 class="px-h2 px-lines">ראשונים לדעת|על הדרופ הבא.</h2>
+  <form class="px-form px-fade" id="joinForm" novalidate>
+    <label class="px-sr" for="joinEmail">אימייל</label>
+    <input id="joinEmail" type="email" inputmode="email" autocomplete="email" placeholder="האימייל שלך" required>
+    <button type="submit" aria-label="הרשמה"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+  </form>
+  <p class="px-form__msg" id="joinMsg" role="status"></p>
 </section>
 
 </main>
 
-<footer class="pr-foot">
-  <div class="pr-wrap pr-foot__top">
-    <div>
-      <a class="pr-logo pr-logo--big" href="#top">PEREACTIVE</a>
-      <p>בגדי ספורט לגברים. בדים טבעיים בלבד.</p>
-    </div>
-    <nav aria-label="ניווט תחתון">
-      <a href="#fabrics">הבדים</a><a href="#shop">הקולקציה</a><a href="#story">הסיפור</a><a href="#drop">הדרופ הראשון</a>
-    </nav>
-    <nav aria-label="מידע">
-      <a href="#shop">משלוחים והחזרות</a><a href="#shop">מדריך מידות</a><a href="#fabrics">טיפול בבד</a><a href="#drop">צור קשר</a>
-    </nav>
+<footer class="px-foot">
+  <div class="px-foot__top">
+    <a class="px-logo px-logo--foot" href="#top">PEREACTIVE</a>
+    <nav aria-label="ניווט תחתון"><a href="#shop">קולקציה</a><a href="#fabrics">הבדים</a><a href="#story">הסיפור</a></nav>
+    <nav aria-label="מידע"><a href="#shop">משלוחים והחזרות</a><a href="#shop">מדריך מידות</a><a href="#join">צור קשר</a></nav>
   </div>
-  <div class="pr-foot__word" aria-hidden="true">PEREACTIVE</div>
-  <div class="pr-wrap pr-foot__bot"><span>© 2026 Pereactive</span><span>אתר הדגמה · עיצוב ופיתוח <a href="https://siteo.co.il" target="_blank" rel="noopener">Siteo</a></span></div>
+  <div class="px-foot__bot"><span>© 2026 Pereactive</span><span>אתר הדגמה · עיצוב ופיתוח <a href="https://siteo.co.il" target="_blank" rel="noopener">Siteo</a></span></div>
 </footer>
 
-<!-- ===== CART ===== -->
-<div class="pr-scrim" id="scrim"></div>
-<aside class="pr-cart" id="cart" aria-label="סל הקניות" aria-hidden="true">
-  <header><h2>הסל שלך</h2><button id="cartClose" aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
-  <div class="pr-cart__ship"><p id="shipTxt"></p><div><i id="shipBar"></i></div></div>
-  <div class="pr-cart__items" id="cartItems"></div>
+<div class="px-scrim" id="scrim"></div>
+<aside class="px-cart" id="cart" aria-label="סל הקניות" aria-hidden="true">
+  <header><h2>הסל</h2><button id="cartClose">סגירה</button></header>
+  <div class="px-cart__items" id="cartItems"></div>
   <footer>
-    <div class="pr-cart__tot"><span>סה״כ</span><b id="cartTot">₪0</b></div>
-    <button class="pr-btn pr-btn--dark" id="checkout"><span>לתשלום</span></button>
-    <p class="pr-cart__note" id="cartNote">משלוח חינם מעל ₪399</p>
+    <p class="px-cart__ship" id="shipTxt"></p>
+    <div class="px-cart__tot"><span>סה״כ</span><b id="cartTot">₪0</b></div>
+    <button class="px-btn px-btn--full" id="checkout"><span>לתשלום</span></button>
+    <p class="px-cart__note" id="cartNote"></p>
   </footer>
 </aside>
 
-<div class="pr-toast" id="toast" role="status"></div>
-
-<script src="js/app.js?v=1"></script>
+<script src="js/app.js?v=2"></script>
 </body>
 </html>

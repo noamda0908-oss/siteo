@@ -64,10 +64,19 @@ header .btn{min-height:42px;padding:0 20px;font-size:.95rem}
 .layer{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:flex;align-items:flex-end}
 .layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
 .layer::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(13,12,10,.94) 0,rgba(13,12,10,.62) 34%,rgba(13,12,10,.08) 62%,rgba(13,12,10,.3) 100%);pointer-events:none}
-.js .journey{height:calc(5 * 170vh)}
+.js .journey{height:calc(6 * 150vh)}
 .js .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg)}
 .js .layer{position:absolute;inset:0;min-height:0;opacity:0;visibility:hidden}
 .js .layer:first-child{opacity:1;visibility:visible}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.4s}
+.gl #gl{opacity:1}
+.gl .layer{background:none;z-index:2}
+.gl .layer img,.gl .layer::after{display:none}
+.gl .stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(13,12,10,.93) 0,rgba(13,12,10,.6) 30%,rgba(13,12,10,0) 58%,rgba(13,12,10,.28) 100%)}
+.outro{align-items:center}
+.outro .cap{text-align:center;padding-bottom:0}
+.outro .in{max-width:none}
+.outro h2{font:400 clamp(2rem,6.4vw,5.4rem)/1.15 var(--latin);letter-spacing:.08em;direction:ltr;margin-top:18px;text-shadow:0 2px 30px rgba(0,0,0,.7)}
 .ghost{position:absolute;z-index:1;top:15%;inset-inline:0;text-align:center;direction:ltr;font:400 clamp(3.4rem,17vw,15rem)/.9 var(--latin);letter-spacing:.06em;color:rgba(243,237,226,.5);mix-blend-mode:overlay;white-space:nowrap;pointer-events:none;will-change:transform}
 .ghost small{display:block;font-size:.16em;letter-spacing:.9em;margin-top:.9em;padding-inline-start:.9em}
 .svc .ghost{font-size:clamp(2.4rem,12.5vw,12rem);top:17%}
@@ -103,6 +112,7 @@ html[dir="ltr"] .count::after{order:1}
 <main id="top">
 <div class="journey" id="journey">
 <div class="stage">
+<canvas id="gl" aria-hidden="true"></canvas>
 
 <section class="layer hero">
 <img src="hero.jpg" alt="" width="1280" height="960">
@@ -150,6 +160,11 @@ html[dir="ltr"] .count::after{order:1}
 <div class="count">04 / 04</div><h2 data-i18n="24">במרחב שלנו</h2><p class="tag" data-i18n="25">בניינים שלא נשארים מאחור.</p>
 <ul><li data-i18n="26">כניסות, לובי, חזיתות וחצרות</li><li data-i18n="27">תאורה, חיפויים, צמחייה והצללה</li><li data-i18n="28">שדרוג שטחים משותפים ותכנון תחזוקה</li><li data-i18n="29">ייעוץ לפתרונות מים, אנרגיה ומערכות חכמות</li></ul>
 </div></div>
+</section>
+
+<section class="layer outro">
+<img src="hero.jpg" alt="" width="1280" height="960" loading="lazy">
+<div class="cap"><div class="in"><span class="eyebrow">NŌKA PLANET</span><h2>REALITY IS A MATTER<br>OF SPACE;</h2></div></div>
 </section>
 
 </div>
@@ -243,6 +258,9 @@ footer div{unicode-bidi:plaintext}
 </main>
 <footer><svg class="nk" viewBox="0 0 160 70" aria-hidden="true"><g transform="rotate(-3 80 40)"><path class="l" pathLength="1" d="M10 57V29L34 57V29"/><circle class="l" pathLength="1" cx="59" cy="43" r="15"/><path class="l" pathLength="1" d="M83 29V57M104 29L83 45M91 39L105 57"/><path class="l" pathLength="1" d="M113 57L131 29L149 57M120 47H142"/><path class="arc" pathLength="1" d="M44 20Q59 13 74 20"/><path class="dot" d="M59 36 Q60.5 41.5 66 43 Q60.5 44.5 59 50 Q57.5 44.5 52 43 Q57.5 41.5 59 36Z"/></g></svg><div data-i18n="41">NŌKA PLANET · נוקה<br>REALITY IS A MATTER OF SPACE;</div></footer>
 
+<script src="three.min.js"></script>
+<script src="fx.js"></script>
+<script src="scene.js"></script>
 <script>
 (function(){
 var d=document,root=d.documentElement;root.classList.add("js");
@@ -272,17 +290,18 @@ else rev.forEach(function(el){el.classList.add("in")});
 
 /* ---------- the journey: scroll drives the camera ---------- */
 var journey=d.getElementById("journey"),layers=$(".layer",journey).map(function(el){return{el:el,img:el.querySelector("img"),cap:el.querySelector(".cap"),ghost:el.querySelector(".ghost")}}),
-N=layers.length,HOLD=.55,SPAN=N-1+HOLD,prog=d.querySelector(".prog"),cimg=d.querySelector(".contact img"),csec=d.querySelector(".contact"),ticking=false;
+N=layers.length,HOLD=.6,gl=null,glOn=false,SPAN=N-1+HOLD,prog=d.querySelector(".prog"),cimg=d.querySelector(".contact img"),csec=d.querySelector(".contact"),ticking=false;
 function cl(x){return x<0?0:x>1?1:x}
 function sm(x){x=cl(x);return x*x*(3-2*x)}
 function frame(){ticking=false;
 var y=window.scrollY||root.scrollTop,vh=window.innerHeight,max=root.scrollHeight-vh;
 prog.style.setProperty("--sp",max>0?cl(y/max):0);root.classList.toggle("scrolled",y>40);
 var r=journey.getBoundingClientRect(),T=cl(-r.top/(r.height-vh))*SPAN;
-layers.forEach(function(L,i){var u=T-i,a=i===0?1:sm((u+.2)/.2),vis=a>0&&u<1.02;
+if(gl)gl.setT(T);
+layers.forEach(function(L,i){var u=T-i,a=i===0?1:sm((u+.2)/.2),vis=glOn?(u>-.1&&u<.84)||(i===N-1&&u>-.1):a>0&&u<1.02;
 L.el.style.visibility=vis?"visible":"hidden";if(!vis)return;
-L.el.style.opacity=a;L.el.style.zIndex=i+1;
-L.img.style.transform="scale("+(1.03+.3*cl((u+.2)/1.2)).toFixed(4)+")";
+if(glOn){L.el.style.opacity=1}else{L.el.style.opacity=a;L.el.style.zIndex=i+1;
+if(L.img)L.img.style.transform="scale("+(1.03+.3*cl((u+.2)/1.2)).toFixed(4)+")"}
 var cin=i===0?1:sm((u+.06)/.14),cout=(i===N-1)?0:sm((u-.68)/.12);
 L.cap.style.opacity=(cin*(1-cout)).toFixed(3);L.cap.style.transform="translateY("+((1-cin)*36-cout*36).toFixed(1)+"px)";
 L.cap.style.pointerEvents=cin*(1-cout)>.5?"auto":"none";
@@ -291,6 +310,9 @@ if(i>0)L.el.classList.toggle("on",u>-.06&&u<.8||(i===N-1&&u>-.04))});
 var cr=csec.getBoundingClientRect();if(cr.top<vh&&cr.bottom>0)cimg.style.transform="translateY("+(((cr.top+cr.height/2)-vh/2)/vh*-6).toFixed(2)+"%)"}
 function req(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
 window.addEventListener("scroll",req,{passive:true});window.addEventListener("resize",req);frame();
+try{gl=window.NOKA3D?window.NOKA3D(d.getElementById("gl")):null}catch(e){gl=null}
+if(gl){gl.onready=function(){glOn=true;root.classList.add("gl");layers.forEach(function(L){L.el.style.zIndex=""});frame()};frame();
+if("IntersectionObserver" in window)new IntersectionObserver(function(es){es[0].isIntersecting?gl.start():gl.stop()},{rootMargin:"200px"}).observe(journey);else gl.start()}
 
 /* in-page links: "#services" lands on the first service scene */
 function sceneTop(i){var vh=window.innerHeight;return journey.offsetTop+(i/SPAN)*(journey.offsetHeight-vh)+2}

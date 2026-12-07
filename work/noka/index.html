@@ -186,52 +186,71 @@ html[dir="rtl"] .svc .in{border-radius:22px 6px 6px 22px}
 <div class="note" data-r><p data-i18n="30">אפשר להזמין גם שירות נקודתי, ייעוץ, בחירת חומרים או ליווי ותיאום בעלי מקצוע. עבודות המחייבות רישוי או מומחיות יבוצעו באמצעות בעלי מקצוע מוסמכים, לפי הצורך.</p></div>
 
 <style>
-.sheet{background:var(--paper);color:var(--paper-ink);background-image:linear-gradient(rgba(29,26,21,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(29,26,21,.06) 1px,transparent 1px);background-size:40px 40px}
-.sheet .wrap{max-width:1240px;margin:0 auto;padding:clamp(70px,11vh,130px) clamp(20px,5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:center}
-.sheet h2{font-size:clamp(2.4rem,6vw,4.4rem);margin:10px 0 34px}
-.sheet .eyebrow{color:#8a6a35}
-.plan{width:100%;height:auto;display:block}
-.plan *{fill:none;stroke:var(--paper-ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.plan .thin{stroke-width:.8;opacity:.55}
-.plan .br{stroke:#a37a35;stroke-width:1.6}
+.how{background:var(--bg);border-top:1px solid var(--line)}
+.how .pin{max-width:1240px;margin:0 auto;padding:90px clamp(20px,5vw,56px) 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,6vw,90px);align-items:center}
+.js .how{height:300vh}
+.js .how .pin{position:sticky;top:0;height:100vh;height:100svh}
+.how .lead{font:800 clamp(1.1rem,2.2vw,1.4rem) var(--display);color:var(--brass);letter-spacing:0;margin:0 0 22px;display:flex;align-items:center;gap:14px}
+.how .lead::after{content:"";flex:1;height:1px;background:var(--line)}
+.bar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 30px}
+.bar i{height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i::after{content:"";display:block;height:100%;background:var(--brass);transform:scaleX(var(--f,0));transform-origin:var(--from) 50%}
+.phs{position:relative;display:grid;gap:34px}
+.ph h3{font-size:clamp(2.4rem,5.6vw,4.4rem);margin:0 0 14px}
+.ph p{margin:0;font-size:clamp(1.15rem,2vw,1.4rem);font-weight:500;color:#fff;max-width:26ch;line-height:1.5}
+.js .phs{display:block;min-height:clamp(210px,30vh,300px)}
+.js .ph{position:absolute;inset:0 0 auto 0;opacity:0;transform:translateY(34px);transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.js .ph.on{opacity:1;transform:none}
+.js .ph.past{transform:translateY(-34px)}
+.plan{width:100%;height:auto;display:block;max-height:70vh}
+.plan *{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.plan .thin{stroke-width:.8;opacity:.6}
+.plan .br{stroke:var(--brass);stroke-width:1.7}
 .plan .dsh{stroke-dasharray:4 5}
-.js .plan .d{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2s cubic-bezier(.6,0,.2,1) calc(var(--k,0)*.14s + .1s)}
-.js .plan.in .d{stroke-dashoffset:0}
-.js .plan .f{opacity:0;transition:opacity 1.2s 1.6s}
-.js .plan.in .f{opacity:1}
-.js .plan{opacity:1!important;transform:none!important}
-.steps{list-style:none;margin:0;padding:0;border-top:1px solid rgba(29,26,21,.25)}
-.steps li{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;padding:24px 0;border-bottom:1px solid rgba(29,26,21,.25)}
-.steps .n{grid-row:span 2;font:900 2.6rem/1 var(--latin);color:#a37a35;direction:ltr}
-.steps h3{font-size:1.55rem;font-weight:800;align-self:end}
-.steps p{margin:0;font-weight:500;opacity:.85}
-@media(max-width:820px){.sheet .wrap{grid-template-columns:1fr}.plan{max-width:520px;margin:0 auto}}
+.plan .wall{stroke-width:3.2}
+.js .plan .d{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.3s cubic-bezier(.6,0,.2,1) calc(var(--k,0)*.12s)}
+.js .plan g.on .d{stroke-dashoffset:0}
+.js .plan .f{opacity:0;transition:opacity .9s .5s}
+.js .plan g.on .f{opacity:1}
+.js .plan .dsh.d{stroke-dasharray:none;stroke-dashoffset:0;opacity:0;transition:opacity 1s calc(var(--k,0)*.12s)}
+.js .plan g.on .dsh.d{opacity:1;stroke-dasharray:4 5}
+@media(max-width:820px){.how .pin{grid-template-columns:1fr;align-content:center;gap:18px;padding-top:84px}.plan{order:-1;max-height:38vh;max-width:440px;margin:0 auto}.how .lead{margin-bottom:14px}.bar{margin-bottom:20px}}
+@media (prefers-reduced-motion:reduce){.js .how{height:auto}.js .how .pin{position:static;height:auto}.js .phs{display:grid;min-height:0}.js .ph{position:static;opacity:1;transform:none}}
 </style>
-<section class="sheet" id="how">
-<div class="wrap">
+<section class="how" id="how">
+<div class="pin">
 <div>
-<span class="eyebrow" data-r>NŌKA · PROCESS</span>
-<h2 data-r data-i18n="31">איך זה עובד</h2>
-<ol class="steps">
-<li data-r><span class="n">01</span><h3 data-i18n="32">מכירים את המקום</h3><p data-i18n="33">מבינים את הצרכים, השטח והתקציב.</p></li>
-<li data-r style="--d:.12s"><span class="n">02</span><h3 data-i18n="34">מקבלים תכנון</h3><p data-i18n="35">מקבלים כיוון עיצובי ותוכנית פעולה בהתאם לצורך.</p></li>
-<li data-r style="--d:.24s"><span class="n">03</span><h3 data-i18n="36">מתקדמים יחד</h3><p data-i18n="37">בוחרים את הצעד הבא ואת היקף הליווי המתאים.</p></li>
-</ol>
+<h2 class="lead" data-i18n="31">איך זה עובד</h2>
+<div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="phs">
+<div class="ph"><h3 data-i18n="32">מכירים את המקום</h3><p data-i18n="33">מבינים את הצרכים, השטח והתקציב.</p></div>
+<div class="ph"><h3 data-i18n="34">מקבלים תכנון</h3><p data-i18n="35">מקבלים כיוון עיצובי ותוכנית פעולה בהתאם לצורך.</p></div>
+<div class="ph"><h3 data-i18n="36">מתקדמים יחד</h3><p data-i18n="37">בוחרים את הצעד הבא ואת היקף הליווי המתאים.</p></div>
 </div>
-<svg class="plan" data-r viewBox="0 0 420 310" aria-hidden="true">
-<path class="d" pathLength="1" style="--k:0;stroke-width:3" d="M40 60H250V240H40Z"/>
-<path class="d" pathLength="1" style="--k:1;stroke-width:3" d="M150 60V132M150 166V240M40 150H104M136 150H150"/>
-<path class="d thin" pathLength="1" style="--k:2" d="M150 132A34 34 0 0 1 184 166M104 150A32 32 0 0 0 136 182M250 150A30 30 0 0 0 220 120"/>
-<path class="d" pathLength="1" style="--k:3" d="M56 76H120V98H56ZM62 76V70H114V76M80 112H104V128H80ZM168 74H236V92H168ZM186 74V92M218 74V92M56 170H112V226H56ZM56 184H112M168 190H226V226H168ZM176 190V180H218V190"/>
-<path class="d dsh" pathLength="1" style="--k:4" d="M250 92H322V212H250"/>
-<path class="d thin" pathLength="1" style="--k:5" d="M262 92V212M274 92V212M286 92V212M298 92V212M310 92V212"/>
-<path class="d br" pathLength="1" style="--k:5" d="M338 100H392V204H338Z"/>
+</div>
+<svg class="plan" viewBox="0 0 420 310" aria-hidden="true">
+<g class="st">
+<path class="d dsh thin" style="--k:0" d="M12 12H408V298H12Z"/>
+<path class="d thin" pathLength="1" style="--k:1" d="M40 276H250M40 270V282M250 270V282M22 60V240M16 60H28M16 240H28"/>
+<circle class="d thin" pathLength="1" style="--k:2" cx="384" cy="52" r="20"/><circle class="d thin" pathLength="1" style="--k:3" cx="352" cy="252" r="24"/>
+<path class="d br" pathLength="1" style="--k:4" d="M34 54l12 12M46 54l-12 12M244 54l12 12M256 54l-12 12M34 234l12 12M46 234l-12 12M244 234l12 12M256 234l-12 12"/>
+<g class="f"><circle class="thin" cx="388" cy="282" r="12"/><path class="br" d="M388 292V272M388 272l-4 7M388 272l4 7"/></g>
+</g>
+<g class="st">
+<path class="d wall" pathLength="1" style="--k:0" d="M40 60H250V240H40Z"/>
+<path class="d wall" pathLength="1" style="--k:2" d="M150 60V132M150 166V240M40 150H104M136 150H150"/>
+<path class="d thin" pathLength="1" style="--k:4" d="M150 132A34 34 0 0 1 184 166M104 150A32 32 0 0 0 136 182M250 150A30 30 0 0 0 220 120"/>
+<path class="d dsh" style="--k:5" d="M250 92H322V212H250"/>
+<path class="d br" pathLength="1" style="--k:6" d="M338 100H392V204H338Z"/>
+</g>
+<g class="st">
+<path class="d" pathLength="1" style="--k:0" d="M56 76H120V98H56ZM62 76V70H114V76M80 112H104V128H80ZM168 74H236V92H168ZM186 74V92M218 74V92M56 170H112V226H56ZM56 184H112M168 190H226V226H168ZM176 190V180H218V190"/>
+<path class="d thin" pathLength="1" style="--k:2" d="M262 92V212M274 92V212M286 92V212M298 92V212M310 92V212"/>
 <path class="f thin br" d="M346 120q6-5 12 0t12 0 12 0M346 150q6-5 12 0t12 0 12 0M346 180q6-5 12 0t12 0 12 0"/>
-<circle class="d" pathLength="1" style="--k:6" cx="300" cy="262" r="18"/><circle class="d" pathLength="1" style="--k:6" cx="352" cy="252" r="24"/><circle class="d" pathLength="1" style="--k:7" cx="384" cy="52" r="20"/><circle class="d" pathLength="1" style="--k:7" cx="296" cy="50" r="13"/><circle class="d" pathLength="1" style="--k:7" cx="20" cy="276" r="14"/>
-<path class="f thin" d="M300 250v24M288 262h24M352 236v32M336 252h32M384 38v28M370 52h28M296 41v18M287 50h18M20 266v20M10 276h20"/>
-<path class="d dsh br" pathLength="1" style="--k:8" d="M150 240V270C150 292 200 296 250 290S330 300 400 292"/>
-<path class="f thin" d="M40 262H250M40 256V268M250 256V268M24 60V240M18 60H30M18 240H30"/>
-<g class="f"><circle cx="388" cy="282" r="0" /><path class="thin" d="M20 30V8M20 8l-5 9M20 8l5 9"/><circle class="thin" cx="20" cy="22" r="14"/></g>
+<circle class="d" pathLength="1" style="--k:3" cx="300" cy="262" r="18"/><circle class="d" pathLength="1" style="--k:4" cx="296" cy="50" r="13"/><circle class="d" pathLength="1" style="--k:4" cx="24" cy="290" r="0"/>
+<path class="f thin" d="M300 250v24M288 262h24M352 236v32M336 252h32M384 38v28M370 52h28M296 41v18M287 50h18"/>
+<path class="d br" pathLength="1" style="--k:5" d="M150 240V262C150 288 200 294 250 290S330 300 400 292"/>
+</g>
 </svg>
 </div>
 </section>
@@ -295,7 +314,7 @@ else rev.forEach(function(el){el.classList.add("in")});
 
 /* ---------- the journey: scroll drives the camera ---------- */
 var journey=d.getElementById("journey"),layers=$(".layer",journey).map(function(el){return{el:el,img:el.querySelector("img"),cap:el.querySelector(".cap"),ghost:el.querySelector(".ghost")}}),
-N=layers.length,HOLD=.6,gl=null,glOn=false,SPAN=N-1+HOLD,prog=d.querySelector(".prog"),cimg=d.querySelector(".contact img"),csec=d.querySelector(".contact"),ticking=false;
+N=layers.length,HOLD=.6,gl=null,glOn=false,SPAN=N-1+HOLD,prog=d.querySelector(".prog"),cimg=d.querySelector(".contact img"),csec=d.querySelector(".contact"),how=d.getElementById("how"),phs=$(".ph",how),sts=$(".plan .st",how),bars=$(".bar i",how),ticking=false;
 function cl(x){return x<0?0:x>1?1:x}
 function sm(x){x=cl(x);return x*x*(3-2*x)}
 function frame(){ticking=false;
@@ -312,6 +331,10 @@ L.cap.style.opacity=(cin*(1-cout)).toFixed(3);L.cap.style.transform="translateY(
 L.cap.style.pointerEvents=cin*(1-cout)>.5?"auto":"none";
 if(L.ghost){L.ghost.style.opacity=(i===0?1-sm(u/.5):cin*(1-cout)).toFixed(3);L.ghost.style.transform=i===0?"scale("+(1+u*.5).toFixed(3)+")":"translateX("+((u-.3)*-9).toFixed(2)+"%)"}
 if(i>0)L.el.classList.toggle("on",u>-.14&&u<.8||(i===N-1&&u>-.14))});
+var hr=how.getBoundingClientRect(),hp=cl(-hr.top/Math.max(1,hr.height-vh)),seen=hr.top<vh*.55,stg=!seen?-1:hp<.34?0:hp<.67?1:2;
+phs.forEach(function(p,k){p.classList.toggle("on",k===stg||(stg===-1&&k===0&&false));p.classList.toggle("past",k<stg)});
+sts.forEach(function(g,k){g.classList.toggle("on",k<=stg)});
+bars.forEach(function(b,k){b.style.setProperty("--f",!seen?0:cl(hp*3-k+.12).toFixed(3))});
 var cr=csec.getBoundingClientRect();if(cr.top<vh&&cr.bottom>0)cimg.style.transform="translateY("+(((cr.top+cr.height/2)-vh/2)/vh*-6).toFixed(2)+"%)"}
 function req(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
 window.addEventListener("scroll",req,{passive:true});window.addEventListener("resize",req);frame();

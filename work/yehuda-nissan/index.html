@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>יהודה ניסן | שירים, פזמונים וסיפור חיים</title>
+<meta name="description" content="עשרה ספרים של יהודה ניסן במקום אחד: שירים, פזמונים, תמונות והספר מעץ התות לשמונים.">
+<meta name="theme-color" content="#F4F0F3">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="יהודה ניסן | שירים, פזמונים וסיפור חיים">
+<meta property="og:description" content="עשרה ספרים במקום אחד.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%235B1238'/%3E%3Ctext x='16' y='22' font-family='serif' font-size='17' font-weight='700' fill='%23fff' text-anchor='middle'%3E%D7%99%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=David+Libre:wght@400;500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#F4F0F3;      /* לבן שהוכתם קלות בתות */
+  --sheet:#FFFDFB;
+  --ink:#2A1A24;
+  --soft:#6A5863;
+  --berry:#9B2C5A;
+  --ripe:#5B1238;
+  --leaf:#4E6B45;
+  --leaf2:#7C9A62;
+  --brass:#9A7A3C;
+  --line:#DCD2D9;
+  --display:"Frank Ruhl Libre","David Libre",serif;
+  --text:"David Libre","Frank Ruhl Libre",serif;
+  --ui:"Heebo",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--page);color:var(--ink);font-family:var(--text);font-size:20px;line-height:1.7;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--berry);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin-inline:auto;padding-inline:22px}
+
+/* ניווט */
+.top{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top));background:color-mix(in srgb,var(--page) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+.top.is-stuck{border-color:var(--line)}
+.top__name{font-family:var(--display);font-weight:900;font-size:22px;text-decoration:none;white-space:nowrap}
+.top__links{display:flex;gap:2px;font-family:var(--ui);font-size:16px}
+.top__links a{text-decoration:none;padding:9px 11px;border-radius:99px;color:var(--soft);white-space:nowrap;transition:background .2s,color .2s}
+.top__links a[aria-current=page]{background:var(--ripe);color:#fff}
+@media(max-width:400px){.top__name{font-size:19px}.top__links a{padding:8px 9px;font-size:15px}}
+
+/* מעברים בין עמודים */
+.view{display:none;padding-top:64px;min-height:100vh}
+.view.is-on{display:block;animation:viewIn .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes viewIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* שער */
+.hero{position:relative;min-height:calc(100svh - 64px);display:flex;flex-direction:column;justify-content:flex-end;padding:0 22px 44px;overflow:hidden}
+.hero__stain{position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(38% 26% at 24% 62%,rgba(155,44,90,.16),transparent 70%),
+  radial-gradient(22% 16% at 70% 76%,rgba(91,18,56,.11),transparent 70%),
+  radial-gradient(14% 9% at 46% 50%,rgba(155,44,90,.10),transparent 70%)}
+.branch{position:absolute;top:0;inset-inline:0;width:100%;height:min(62svh,560px);overflow:visible}
+.branch__wood{fill:none;stroke:#3A2A2F;stroke-linecap:round}
+.branch__wood.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 2.2s cubic-bezier(.5,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.leaf{transform-box:fill-box;transform-origin:50% 0;opacity:0;animation:leafIn .7s cubic-bezier(.2,1.4,.4,1) forwards,sway 5s ease-in-out infinite alternate}
+@keyframes leafIn{from{opacity:0;scale:.1}to{opacity:1;scale:1}}
+@keyframes sway{from{rotate:-3deg}to{rotate:4deg}}
+.berry{cursor:pointer;transform-box:fill-box;transform-origin:50% 0;opacity:0;animation:leafIn .6s ease-out forwards,sway 4s ease-in-out infinite alternate}
+.berry circle{fill:#A9BA72;animation:ripen 2.6s ease-in forwards}
+@keyframes ripen{0%{fill:#A9BA72}45%{fill:#E26A7F}75%{fill:#B02E57}100%{fill:#5B1238}}
+.berry .shine{fill:#fff;opacity:.35;animation:none}
+.hero__text{position:relative;z-index:2;max-width:640px}
+.hero h1{font-family:var(--display);font-weight:900;font-size:clamp(64px,19vw,150px);line-height:.92;letter-spacing:-.02em}
+.hero h1 span{display:block;overflow:hidden}
+.hero h1 i{display:block;font-style:normal;transform:translateY(105%);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 span:nth-child(2) i{animation-delay:.14s;color:var(--ripe)}
+@keyframes rise{to{transform:none}}
+.hero__lead{margin-top:18px;font-size:clamp(21px,5.4vw,27px);line-height:1.45;max-width:22em;opacity:0;animation:fade .9s 1s forwards}
+@keyframes fade{to{opacity:1}}
+.hero__go{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;opacity:0;animation:fade .9s 1.3s forwards}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:99px;border:2px solid var(--ripe);background:var(--ripe);color:#fff;font-family:var(--ui);font-weight:700;font-size:18px;text-decoration:none;cursor:pointer;transition:transform .15s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn--ghost{background:transparent;color:var(--ripe)}
+.btn--wide{width:100%}
+.hero__hint{display:block;margin-top:16px;font-family:var(--ui);font-size:14.5px;color:var(--soft);opacity:0;animation:fade 1s 4.2s forwards}
+@media(min-width:800px){.hero{padding-inline:6vw;padding-bottom:70px}.branch{height:86svh}.hero{justify-content:center}.hero__text{margin-inline-start:auto;max-width:46vw}}
+
+/* מי אני */
+.sec{padding:74px 0}
+.sec h2{font-family:var(--display);font-weight:900;font-size:clamp(38px,9vw,64px);line-height:1.05;margin-bottom:22px}
+.about{display:grid;gap:30px}
+.about p + p{margin-top:14px}
+.about__pic{position:relative;aspect-ratio:4/5;max-width:340px;border-radius:170px 170px 8px 8px;background:linear-gradient(160deg,#E7DCE3,#CDBBC7);display:grid;place-items:center;overflow:hidden}
+.about__pic b{font-family:var(--display);font-weight:900;font-size:120px;color:rgba(91,18,56,.2)}
+.about__pic small{position:absolute;bottom:16px;font-family:var(--ui);font-size:14px;color:var(--soft)}
+@media(min-width:800px){.about{grid-template-columns:340px 1fr;align-items:center;gap:60px}}
+
+/* קיר התעודות */
+.wall{background:#E9E1E6;padding:70px 0 80px;overflow:hidden}
+.wall h2{font-family:var(--display);font-weight:900;font-size:clamp(34px,8vw,56px);line-height:1.1}
+.wall__note{color:var(--soft);margin-top:8px;max-width:28em}
+.wall__row{display:flex;align-items:flex-start;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:46px 22px 26px;margin-top:10px;scrollbar-width:none}
+.wall__row::-webkit-scrollbar{display:none}
+.frame{flex:none;scroll-snap-align:center;position:relative;border:0;background:#3A2A2F;padding:10px;box-shadow:0 18px 30px -14px rgba(42,26,36,.55);cursor:zoom-in;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.frame::before{content:"";position:absolute;top:-34px;inset-inline-start:50%;width:1px;height:34px;background:#8d7f87}
+.frame:nth-child(odd){transform:rotate(-1.6deg)}
+.frame:nth-child(even){transform:rotate(1.2deg);margin-top:22px}
+.frame:hover,.frame:focus-visible{transform:rotate(0) translateY(-6px)}
+.frame__in{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:var(--sheet);text-align:center;padding:16px;font-family:var(--ui)}
+.frame--cert .frame__in{width:210px;height:150px;border:1px solid var(--brass);outline:1px solid var(--brass);outline-offset:-7px}
+.frame--photo .frame__in{width:170px;height:210px;background:linear-gradient(170deg,#D9CDD5,#B9A8B3)}
+.frame--prize{background:var(--brass)}
+.frame--prize .frame__in{width:180px;height:180px}
+.frame__in strong{font-family:var(--display);font-size:22px;line-height:1.15}
+.frame__in span{font-size:13px;color:var(--soft)}
+.seal{width:34px;height:34px;border-radius:50%;background:var(--berry);box-shadow:0 0 0 3px var(--sheet),0 0 0 4px var(--berry)}
+.lightbox{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(42,26,36,.86);padding:24px}
+.lightbox.is-on{display:grid;animation:fade .25s forwards}
+.lightbox__card{background:var(--sheet);max-width:520px;width:100%;padding:44px 26px;text-align:center;border:1px solid var(--brass);outline:1px solid var(--brass);outline-offset:-10px;animation:pop .35s cubic-bezier(.2,1.2,.4,1)}
+@keyframes pop{from{transform:scale(.8)}}
+.lightbox__card strong{display:block;font-family:var(--display);font-size:32px;margin-bottom:8px}
+.lightbox__card p{color:var(--soft);font-size:18px}
+.lightbox__x{margin-top:22px}
+
+.next{padding:80px 0 96px;text-align:center}
+.next p{font-family:var(--display);font-weight:700;font-size:clamp(28px,7vw,46px);line-height:1.2;max-width:15em;margin:0 auto 26px}
+
+/* מדף */
+.shelfhead{padding:34px 0 6px}
+.shelfhead h1{font-family:var(--display);font-weight:900;font-size:clamp(46px,12vw,92px);line-height:1}
+.shelfhead p{margin-top:12px;max-width:26em;color:var(--soft)}
+.shelf{display:grid;grid-template-columns:repeat(2,1fr);gap:0 18px;padding:26px 0 80px;perspective:1200px}
+@media(min-width:700px){.shelf{grid-template-columns:repeat(3,1fr);gap:0 34px}}
+@media(min-width:1000px){.shelf{grid-template-columns:repeat(5,1fr)}}
+.slot{position:relative;padding:26px 0 16px;border-bottom:10px solid #3A2A2F;display:flex;flex-direction:column}
+.slot::after{content:"";position:absolute;inset:auto -9px -18px -9px;height:8px;background:rgba(42,26,36,.12);filter:blur(5px)}
+.cover{position:relative;display:flex;flex-direction:column;justify-content:space-between;width:100%;aspect-ratio:5/7;padding:16px 14px 14px;border:0;border-radius:3px 7px 7px 3px;background:var(--c);color:var(--t,#fff);text-align:start;cursor:pointer;transform-origin:100% 50%;transform-style:preserve-3d;box-shadow:inset -7px 0 0 rgba(0,0,0,.16),inset -9px 0 0 rgba(255,255,255,.12),0 16px 24px -14px rgba(42,26,36,.7);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.cover:hover{transform:rotateY(-16deg) translateY(-6px)}
+.cover.is-opening{transform:rotateY(-88deg);transition-duration:.45s}
+.cover svg{width:54%;align-self:center;opacity:.92}
+.cover__t{font-family:var(--display);font-weight:900;font-size:clamp(21px,5.6vw,27px);line-height:1.05}
+.cover__s{font-family:var(--ui);font-size:12.5px;line-height:1.3;opacity:.85;margin-top:5px}
+.cover__a{font-family:var(--ui);font-size:13px;opacity:.9}
+.slot__n{font-family:var(--ui);font-size:14px;color:var(--soft);padding-top:10px;order:2}
+.cover--blank{background:repeating-linear-gradient(135deg,#E3D9E0 0 10px,#DACED7 10px 20px);color:var(--soft);box-shadow:inset -7px 0 0 rgba(0,0,0,.06),0 16px 24px -16px rgba(42,26,36,.5)}
+
+/* עמוד ספר */
+.back{display:inline-flex;align-items:center;min-height:46px;margin-top:10px;font-family:var(--ui);font-size:16px;color:var(--soft);text-decoration:none}
+.book{display:grid;gap:30px;padding:14px 0 50px}
+.book__cover{width:min(62vw,260px);margin-inline:auto;animation:bookIn .7s cubic-bezier(.2,.8,.2,1)}
+.book__cover .cover{cursor:default}
+.book__cover .cover:hover{transform:none}
+@keyframes bookIn{from{transform:perspective(900px) rotateY(-70deg);opacity:0}}
+.book h1{font-family:var(--display);font-weight:900;font-size:clamp(40px,10vw,70px);line-height:1.02}
+.book__sub{font-size:22px;color:var(--soft);margin-top:6px}
+.book__facts{margin-top:18px}
+.book__only{margin-top:14px;padding:14px 16px;border-inline-start:4px solid var(--leaf);background:#E6ECDF;font-size:19px}
+@media(min-width:800px){.book{grid-template-columns:280px 1fr;gap:60px;align-items:start}.book__cover{margin:0;width:100%}}
+
+.gate{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:26px 20px;margin-top:26px}
+.gate h2{font-family:var(--display);font-weight:900;font-size:28px;line-height:1.15}
+.gate p{color:var(--soft);font-size:18px;margin-top:6px}
+.field{display:block;margin-top:16px;font-family:var(--ui);font-size:16px;font-weight:500}
+.field input{display:block;width:100%;min-height:54px;margin-top:6px;padding:0 16px;border:1.5px solid #BFB1BA;border-radius:10px;background:#fff;font-size:19px}
+.field input:focus{outline:none;border-color:var(--berry);box-shadow:0 0 0 3px rgba(155,44,90,.18)}
+.field.is-bad input{border-color:#B3261E}
+.field em{display:none;font-style:normal;color:#B3261E;font-size:15px;margin-top:5px}
+.field.is-bad em{display:block}
+.gate .btn{margin-top:20px}
+.digital{margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)}
+.digital p{font-size:17px}
+.digital .btn{margin-top:10px}
+.ok{font-family:var(--ui);font-size:16px;color:var(--leaf);font-weight:500;margin-top:10px}
+
+/* קורא */
+.reader{display:none;padding-bottom:70px}
+.reader.is-on{display:block;animation:viewIn .6s}
+.reader__bar{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:var(--ui);margin-bottom:14px}
+.reader__count{font-size:17px;color:var(--soft)}
+.reader__count b{color:var(--ink);font-size:22px}
+.spread{perspective:1600px}
+.leafpage{display:grid;background:var(--sheet);border-radius:6px;box-shadow:0 30px 50px -30px rgba(42,26,36,.5),0 0 0 1px var(--line);overflow:hidden;transform-origin:100% 50%;backface-visibility:hidden}
+.leafpage.flip-out{animation:flipOut .32s ease-in forwards}
+.leafpage.flip-in{animation:flipIn .42s ease-out}
+.leafpage.back-out{animation:flipOutB .32s ease-in forwards}
+.leafpage.back-in{animation:flipInB .42s ease-out}
+@keyframes flipOut{to{transform:rotateY(-80deg);opacity:0}}
+@keyframes flipIn{from{transform:rotateY(70deg);opacity:0}}
+@keyframes flipOutB{to{transform:rotateY(70deg);opacity:0}}
+@keyframes flipInB{from{transform:rotateY(-80deg);opacity:0}}
+.plate{position:relative;aspect-ratio:4/3;background:#E7DCE3}
+.plate svg{position:absolute;inset:0;width:100%;height:100%}
+.plate small{position:absolute;bottom:8px;inset-inline-start:12px;font-family:var(--ui);font-size:13px;color:rgba(42,26,36,.6)}
+.poem{padding:28px 24px 34px}
+.poem__n{font-family:var(--ui);font-size:15px;color:var(--berry);font-weight:700}
+.poem h3{font-family:var(--display);font-weight:900;font-size:34px;line-height:1.1;margin:4px 0 16px}
+.poem pre{font-family:var(--text);font-size:22px;line-height:1.75;white-space:pre-wrap}
+.poem__ph{margin-top:20px;font-family:var(--ui);font-size:14px;color:var(--soft)}
+.reader__nav{display:flex;gap:10px;margin-top:18px}
+.reader__nav .btn{flex:1}
+.index{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;margin-top:22px}
+.index button{min-height:46px;border:1px solid var(--line);border-radius:8px;background:var(--sheet);font-family:var(--ui);font-size:16px;cursor:pointer}
+.index button[aria-current=true]{background:var(--ripe);color:#fff;border-color:var(--ripe)}
+@media(min-width:800px){.leafpage{grid-template-columns:1fr 1fr}.plate{aspect-ratio:auto;min-height:480px;order:2}.poem{padding:50px 46px}}
+
+/* סיפור חיי */
+.life{position:relative;padding:20px 0 10px}
+.life h2{font-family:var(--display);font-weight:900;font-size:clamp(30px,7vw,44px);line-height:1.1;margin-bottom:6px}
+.vine{position:relative;margin-top:30px;padding-inline-start:54px}
+.vine svg{position:absolute;inset-block:0;inset-inline-start:0;width:44px;height:100%;overflow:visible}
+.vine path.wood{fill:none;stroke:#3A2A2F;stroke-width:5;stroke-linecap:round}
+.vine path.bg{fill:none;stroke:var(--line);stroke-width:5;stroke-linecap:round}
+.stop{position:relative;padding:22px 0 46px;opacity:.28;transform:translateX(-10px);transition:opacity .6s,transform .6s}
+.stop.is-on{opacity:1;transform:none}
+.stop::before{content:"";position:absolute;top:30px;inset-inline-start:-42px;width:20px;height:26px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:#A9BA72;transition:background 1.2s .2s,transform .5s;transform:scale(.5)}
+.stop.is-on::before{background:var(--ripe);transform:scale(1)}
+.stop h3{font-family:var(--display);font-weight:900;font-size:clamp(30px,7.5vw,46px);line-height:1.1}
+.stop p{color:var(--soft);max-width:24em;margin-top:4px}
+
+.foot{background:var(--ink);color:#D9CDD5;padding:34px 0 calc(34px + env(safe-area-inset-bottom));font-family:var(--ui);font-size:15px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.foot a{color:#fff}
+.demo{background:#3A2A2F;color:#E9E1E6;font-family:var(--ui);font-size:14px;text-align:center;padding:9px 16px}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="top__name" href="#/">יהודה ניסן</a>
+  <nav class="top__links" aria-label="ניווט ראשי">
+    <a href="#/" data-nav="home">מי אני</a>
+    <a href="#/books" data-nav="books">הספרים</a>
+    <a href="#/book/tut" data-nav="tut">סיפור חיי</a>
+  </nav>
+</header>
+
+<!-- ===== עמוד פתיחה ===== -->
+<main class="view" id="v-home">
+  <section class="hero">
+    <div class="hero__stain"></div>
+    <svg class="branch" id="branch" viewBox="0 0 400 520" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"></svg>
+    <div class="hero__text">
+      <h1><span><i>יהודה</i></span><span><i>ניסן</i></span></h1>
+      <p class="hero__lead">שירים, פזמונים וסיפור חיים אחד, מעץ התות ועד שמונים.</p>
+      <div class="hero__go">
+        <a class="btn" href="#/books">לעשרת הספרים</a>
+        <a class="btn btn--ghost" href="#who">מי אני</a>
+      </div>
+      <span class="hero__hint">עשרה תותים על הענף, עשרה ספרים. נגיעה בתות פותחת ספר.</span>
+    </div>
+  </section>
+
+  <section class="sec" id="who">
+    <div class="wrap about">
+      <div class="about__pic"><b>י.נ</b><small>כאן תופיע התמונה שלך</small></div>
+      <div>
+        <h2>מי אני</h2>
+        <p>אני כותב שנים רבות. שירים, פזמונים, חוויות, ולבסוף גם את סיפור חיי.</p>
+        <p>באתר הזה ריכזתי את הכול במקום אחד: עשרה ספרים, וכשישים שירים ותמונות בכל אחד מהם. בוחרים ספר, משאירים פרטים, וקוראים.</p>
+        <p style="color:var(--soft);font-size:17px;font-family:var(--ui)">הטקסט כאן זמני. יוחלף במילים שלך.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wall">
+    <div class="wrap">
+      <h2>תעודות, תמונות ופרסי ייעול</h2>
+      <p class="wall__note">הקיר מחכה לחומרים שלך. נגיעה במסגרת מגדילה אותה.</p>
+    </div>
+    <div class="wall__row" id="wall">
+      <button class="frame frame--cert" data-t="תעודת הוקרה" data-d="כאן תוצג התעודה הסרוקה, עם שנה ושם הגוף המעניק."><span class="frame__in"><span class="seal"></span><strong>תעודת הוקרה</strong><span>מקום לתעודה</span></span></button>
+      <button class="frame frame--photo" data-t="תמונה" data-d="כאן תוצג תמונה מהאלבום שלך, עם כיתוב קצר."><span class="frame__in"><span>מקום לתמונה</span></span></button>
+      <button class="frame frame--prize" data-t="פרס ייעול" data-d="כאן יוצג הפרס, עם השנה והסיפור שמאחוריו."><span class="frame__in"><span class="seal" style="background:var(--brass);box-shadow:0 0 0 3px var(--sheet),0 0 0 4px var(--brass)"></span><strong>פרס ייעול</strong><span>מקום לפרס</span></span></button>
+      <button class="frame frame--cert" data-t="תעודה" data-d="כאן תוצג התעודה הסרוקה, עם שנה ושם הגוף המעניק."><span class="frame__in"><span class="seal"></span><strong>תעודה</strong><span>מקום לתעודה</span></span></button>
+      <button class="frame frame--photo" data-t="תמונה" data-d="כאן תוצג תמונה מהאלבום שלך, עם כיתוב קצר."><span class="frame__in"><span>מקום לתמונה</span></span></button>
+      <button class="frame frame--prize" data-t="פרס ייעול" data-d="כאן יוצג הפרס, עם השנה והסיפור שמאחוריו."><span class="frame__in"><span class="seal" style="background:var(--brass);box-shadow:0 0 0 3px var(--sheet),0 0 0 4px var(--brass)"></span><strong>פרס ייעול</strong><span>מקום לפרס</span></span></button>
+      <button class="frame frame--cert" data-t="תעודה" data-d="כאן תוצג התעודה הסרוקה, עם שנה ושם הגוף המעניק."><span class="frame__in"><span class="seal"></span><strong>תעודה</strong><span>מקום לתעודה</span></span></button>
+    </div>
+  </section>
+
+  <section class="next">
+    <div class="wrap">
+      <p>עשרה ספרים מחכים על המדף.</p>
+      <a class="btn" href="#/books">לעמוד הספרים</a>
+    </div>
+  </section>
+</main>
+
+<!-- ===== הספרים ===== -->
+<main class="view" id="v-books">
+  <div class="wrap">
+    <div class="shelfhead">
+      <h1>הספרים</h1>
+      <p>בוחרים ספר, משאירים פרטים, ומקבלים את כל השירים והתמונות שבו.</p>
+    </div>
+    <div class="shelf" id="shelf"></div>
+  </div>
+</main>
+
+<!-- ===== ספר ===== -->
+<main class="view" id="v-book">
+  <div class="wrap">
+    <a class="back" href="#/books">חזרה למדף הספרים</a>
+    <div class="book">
+      <div class="book__cover" id="bkCover"></div>
+      <div>
+        <h1 id="bkTitle"></h1>
+        <p class="book__sub" id="bkSub"></p>
+        <p class="book__facts" id="bkFacts"></p>
+        <p class="book__only" id="bkOnly" hidden>באתר מופיע החלק הראשון של סיפור חיי.</p>
+
+        <form class="gate" id="gate" novalidate>
+          <h2 id="gateT"></h2>
+          <p>ממלאים שם וטלפון, והספר נפתח לקריאה מיד.</p>
+          <label class="field" id="fName">שם מלא
+            <input name="name" autocomplete="name" required>
+            <em>כתבו את שמכם כדי להמשיך.</em>
+          </label>
+          <label class="field" id="fPhone">טלפון
+            <input name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right" required>
+            <em>כתבו מספר טלפון תקין, למשל 050-1234567.</em>
+          </label>
+          <button class="btn btn--wide" type="submit">לפתוח את הספר</button>
+        </form>
+      </div>
+    </div>
+
+    <section class="life" id="life" hidden>
+      <h2>מעץ התות ועד שמונים</h2>
+      <p style="color:var(--soft)">הענף צומח עם הגלילה. כל תות הוא פרק.</p>
+      <div class="vine" id="vine">
+        <svg aria-hidden="true"><path class="bg"/><path class="wood"/></svg>
+        <div class="stop"><h3>עץ התות</h3><p>כאן מתחיל הסיפור. שם הפרק והפתיחה שלו ייכנסו מתוך הספר.</p></div>
+        <div class="stop"><h3>פרק שני</h3><p>הכותרת והתקציר ייכנסו מתוך הספר.</p></div>
+        <div class="stop"><h3>פרק שלישי</h3><p>הכותרת והתקציר ייכנסו מתוך הספר.</p></div>
+        <div class="stop"><h3>פרק רביעי</h3><p>הכותרת והתקציר ייכנסו מתוך הספר.</p></div>
+        <div class="stop"><h3>שמונים</h3><p>סוף החלק הראשון.</p></div>
+      </div>
+    </section>
+
+    <section class="reader" id="reader">
+      <div class="reader__bar">
+        <span class="reader__count"><b id="rdN">1</b> מתוך <span id="rdOf">60</span></span>
+        <span class="reader__count" id="rdHello"></span>
+      </div>
+      <div class="spread">
+        <article class="leafpage" id="page">
+          <div class="plate" id="plate"></div>
+          <div class="poem">
+            <span class="poem__n" id="pmN"></span>
+            <h3 id="pmT"></h3>
+            <pre id="pmX"></pre>
+            <p class="poem__ph">טקסט להמחשה בלבד. כאן יופיע השיר מתוך הספר.</p>
+          </div>
+        </article>
+      </div>
+      <div class="reader__nav">
+        <button class="btn btn--ghost" id="rdPrev" type="button">הקודם</button>
+        <button class="btn" id="rdNext" type="button">הבא</button>
+      </div>
+      <div class="index" id="rdIndex" aria-label="מעבר לשיר לפי מספר"></div>
+
+      <div class="gate digital">
+        <h2>רוצים את הספר הדיגיטלי?</h2>
+        <p>הספר הדיגיטלי נשלח באישור אישי של יהודה.</p>
+        <button class="btn btn--ghost btn--wide" id="askDigital" type="button">לבקש את הספר הדיגיטלי</button>
+        <p class="ok" id="digitalOk" hidden>הבקשה נשלחה ליהודה. אם יאשר, הספר יישלח לטלפון שהשארתם.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <div class="lightbox__card">
+    <strong id="lbT"></strong><p id="lbD"></p>
+    <button class="btn lightbox__x" id="lbX" type="button">לסגור</button>
+  </div>
+</div>
+
+<div class="demo">דמו ראשוני. הטקסטים, התמונות והתעודות יוחלפו בחומרים של יהודה.</div>
+<footer class="foot">
+  <div class="wrap">
+    <span>כל הזכויות על השירים והספרים שמורות ליהודה ניסן</span>
+    <span>אתר קונספט · עיצוב ופיתוח: <a href="https://siteo.co.il" target="_blank" rel="noopener">Siteo</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var NS='http://www.w3.org/2000/svg';
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+var seed=7;function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}
+
+/* ---------- הספרים ---------- */
+var M={
+ tree:'<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M30 56V30M30 40c-6-2-10-7-11-12M30 34c5-2 9-6 10-11"/><circle cx="30" cy="20" r="15"/><circle cx="24" cy="18" r="2" fill="currentColor"/><circle cx="35" cy="14" r="2" fill="currentColor"/><circle cx="34" cy="25" r="2" fill="currentColor"/></svg>',
+ hands:'<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 36c10-12 18-12 24 0s14 12 24 0M6 26c10 12 18 12 24 0s14-12 24 0"/></svg>',
+ horizon:'<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 40h52M16 40a14 14 0 0 1 28 0M30 14v6M12 22l4 4M48 22l-4 4M10 48h40M18 55h24"/></svg>',
+ wheat:'<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M30 56V14M30 22c-5-1-8-5-8-9 5 1 8 4 8 9zm0 0c5-1 8-5 8-9-5 1-8 4-8 9zM30 33c-5-1-8-5-8-9 5 1 8 4 8 9zm0 0c5-1 8-5 8-9-5 1-8 4-8 9zM30 44c-5-1-8-5-8-9 5 1 8 4 8 9zm0 0c5-1 8-5 8-9-5 1-8 4-8 9z"/></svg>',
+ path:'<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M22 56c14-10 16-16 6-24S20 16 34 6"/><path d="M40 56c10-9 12-15 4-22" opacity=".5"/><circle cx="34" cy="6" r="2.5" fill="currentColor"/></svg>',
+ gate:'<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 56V26a20 20 0 0 1 40 0v30M20 56V28a10 10 0 0 1 20 0v28M4 56h52"/></svg>'
+};
+var BOOKS=[
+ {id:'tut',t:'מעץ התות לשמונים',s:'סיפור חיי',c:'#5B1238',m:'tree',prose:true},
+ {id:'yad',t:'יד ביד',s:'שירים, פזמונים וחוויות',c:'#9B2C5A',m:'hands'},
+ {id:'tikva',t:'התקוה באופק',s:'לקט שירים',c:'#2F5D73',m:'horizon'},
+ {id:'shibolim',t:'שיבולי בר',s:'שירים',c:'#B98A2E',m:'wheat',tc:'#2A1A24'},
+ {id:'derech',t:'דרך היצירה',s:'שירים',c:'#4E6B45',m:'path'},
+ {id:'shaar',t:'משוררים בשערייך',s:'אסופת שירים של קבוצת משוררי ירושלים',c:'#3A2A2F',m:'gate'},
+ {id:'b7',blank:1},{id:'b8',blank:1},{id:'b9',blank:1},{id:'b10',blank:1}
+];
+var ORD=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שביעי','שמיני','תשיעי','עשירי'];
+function coverHTML(b,tag){
+  if(b.blank) return '<'+tag+' class="cover cover--blank" disabled><span class="cover__t" style="font-size:19px">מקום לספר ה'+ORD[BOOKS.indexOf(b)]+'</span><span class="cover__a">יתווסף</span></'+tag+'>';
+  return '<'+tag+' class="cover" style="--c:'+b.c+';--t:'+(b.tc||'#fff')+'" data-id="'+b.id+'" aria-label="'+b.t+', לפתיחת הספר"><span><span class="cover__t" style="display:block">'+b.t+'</span><span class="cover__s" style="display:block">'+b.s+'</span></span>'+M[b.m]+'<span class="cover__a">יהודה ניסן</span></'+tag+'>';
+}
+$('#shelf').innerHTML=BOOKS.map(function(b,i){return '<div class="slot">'+coverHTML(b,'button')+'<span class="slot__n">ספר '+(i+1)+'</span></div>'}).join('');
+$('#shelf').addEventListener('click',function(e){
+  var c=e.target.closest('.cover[data-id]'); if(!c) return;
+  c.classList.add('is-opening');
+  setTimeout(function(){location.hash='#/book/'+c.dataset.id; c.classList.remove('is-opening')},380);
+});
+
+/* ---------- הענף בשער ---------- */
+function buildBranch(){
+  var svg=$('#branch'); svg.innerHTML=''; seed=7;
+  svg.setAttribute('preserveAspectRatio',innerWidth>=800?'xMaxYMin meet':'xMaxYMin slice');
+  var d='M410 18 C330 30 300 96 232 112 S120 150 86 214 S40 300 -6 318';
+  var main=el('path',{d:d,'class':'branch__wood draw','stroke-width':7},svg);
+  var L=main.getTotalLength(); main.style.setProperty('--len',L);
+  var twig=el('path',{d:'M250 108 C262 150 300 168 318 214','class':'branch__wood draw','stroke-width':4},svg);
+  twig.style.setProperty('--len',twig.getTotalLength()); twig.style.animationDelay='.7s';
+  var real=BOOKS.filter(function(b){return !b.blank});
+  // עלים
+  for(var i=0;i<15;i++){
+    var p=main.getPointAtLength(L*(.08+i*.062)), up=i%2;
+    var g=el('g',{transform:'translate('+p.x+','+p.y+') rotate('+(up?150+rnd()*50:-30+rnd()*60)+') scale('+(.55+rnd()*.4)+')'},svg);
+    var lf=el('g',{'class':'leaf'},g);
+    lf.style.animationDelay=(.5+i*.11)+'s,'+(-rnd()*5)+'s';
+    el('path',{d:'M0 0 C10 -6 30 -2 33 16 C35 34 18 46 0 58 C-18 46 -35 34 -33 16 C-30 -2 -10 -6 0 0Z',fill:i%3?'#4E6B45':'#7C9A62'},lf);
+    el('path',{d:'M0 2V50M0 18l14-8M0 18l-14-8M0 32l12-7M0 32l-12-7',stroke:'rgba(255,255,255,.28)','stroke-width':1.4,fill:'none'},lf);
+  }
+  // עשרה תותים
+  for(var k=0;k<10;k++){
+    var src=k<8?main:twig, LL=src.getTotalLength();
+    var q=src.getPointAtLength(k<8?L*(.14+k*.105):LL*(.45+(k-8)*.5));
+    var stem=20+rnd()*36;
+    var bg=el('g',{transform:'translate('+q.x+','+q.y+')'},svg);
+    var b=el('g',{'class':'berry',tabindex:0,role:'link','aria-label':k<real.length?real[k].t:'הספרים'},bg);
+    b.dataset.id=k<real.length?real[k].id:'';
+    var dl=1.9+k*.2; b.style.animationDelay=dl+'s,'+(-rnd()*4)+'s';
+    el('path',{d:'M0 0V'+stem,stroke:'#4E6B45','stroke-width':2,fill:'none'},b);
+    el('rect',{x:-22,y:0,width:44,height:stem+44,fill:'transparent'},b);
+    var rows=[[0],[-5,5],[-8,0,8],[-8,0,8],[-6,6],[0]];
+    rows.forEach(function(r,ri){r.forEach(function(x){
+      var c=el('circle',{cx:x+(rnd()-.5)*1.5,cy:stem+5+ri*6.2,r:5},b); c.style.animationDelay=(dl+.3+rnd()*.5)+'s';
+    })});
+    el('circle',{cx:-3,cy:stem+12,r:1.8,'class':'shine'},b);
+  }
+}
+$('#branch').addEventListener('click',function(e){var b=e.target.closest('.berry');if(b)location.hash=b.dataset.id?'#/book/'+b.dataset.id:'#/books'});
+$('#branch').addEventListener('keydown',function(e){if(e.key==='Enter'){var b=e.target.closest('.berry');if(b)location.hash=b.dataset.id?'#/book/'+b.dataset.id:'#/books'}});
+
+/* ---------- קיר ---------- */
+var lb=$('#lightbox'),lastF;
+$('#wall').addEventListener('click',function(e){var f=e.target.closest('.frame');if(!f)return;lastF=f;$('#lbT').textContent=f.dataset.t;$('#lbD').textContent=f.dataset.d;lb.classList.add('is-on');$('#lbX').focus()});
+function closeLb(){lb.classList.remove('is-on');if(lastF)lastF.focus()}
+$('#lbX').addEventListener('click',closeLb);
+lb.addEventListener('click',function(e){if(e.target===lb)closeLb()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb()});
+
+/* ---------- קורא ---------- */
+var SAMPLE=[
+ ['שם השיר','שורה ראשונה של השיר\nשורה שנייה, קצרה ממנה\nושלישית שנושמת לאט\n\nבית שני מתחיל כאן\nוממשיך עוד שורה\nעד הסוף השקט שלו'],
+ ['שם הפזמון','פזמון חוזר, שתי שורות\nשנשארות בראש\n\nבית ראשון של הפזמון\nארבע שורות קצרות\nבקצב אחד\nשקל להמשיך לשיר'],
+ ['שם השיר','שיר קצר.\nשלוש שורות,\nותמונה לצידו.']
+];
+var PROSE=['שם הפרק','כאן תופיע פסקת הפתיחה של הפרק, כפי שהיא כתובה בספר. האותיות גדולות והשורות מרווחות, כדי שיהיה נוח לקרוא גם בטלפון.\n\nפסקה שנייה ממשיכה את הסיפור. בסוף כל פרק עוברים לפרק הבא בלחיצה אחת.'];
+function plate(i,c){
+  var k=i%3, s='<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#EFE7EC"/>';
+  if(k===0) s+='<circle cx="300" cy="90" r="34" fill="'+c+'" opacity=".25"/><path d="M0 220c60-50 110-50 160-10s110 20 240-40v130H0z" fill="'+c+'" opacity=".35"/><path d="M0 250c80-40 150-30 220 0s120 10 180-20v70H0z" fill="'+c+'" opacity=".6"/>';
+  if(k===1) s+='<path d="M200 300V150" stroke="#3A2A2F" stroke-width="10"/><circle cx="200" cy="120" r="90" fill="'+c+'" opacity=".4"/><circle cx="150" cy="150" r="50" fill="'+c+'" opacity=".35"/><circle cx="255" cy="150" r="56" fill="'+c+'" opacity=".35"/>';
+  if(k===2) s+='<rect x="120" y="50" width="160" height="200" rx="80" fill="'+c+'" opacity=".3"/><rect x="150" y="90" width="100" height="160" rx="50" fill="'+c+'" opacity=".5"/><path d="M0 250h400" stroke="#3A2A2F" stroke-width="3"/>';
+  return s+'</svg><small>מקום לתמונה מהספר</small>';
+}
+var cur=null, idx=0, total=60, busy=false;
+function draw(){
+  var p=cur.prose?PROSE:SAMPLE[idx%3];
+  $('#rdN').textContent=idx+1;
+  $('#pmN').textContent=(cur.prose?'פרק ':'שיר ')+(idx+1);
+  $('#pmT').textContent=p[0]; $('#pmX').textContent=p[1];
+  $('#plate').innerHTML=plate(idx,cur.c);
+  $$('#rdIndex button').forEach(function(b,i){b.setAttribute('aria-current',i===idx)});
+  $('#rdPrev').disabled=idx===0; $('#rdPrev').style.opacity=idx===0?.4:1;
+  $('#rdNext').textContent=idx===total-1?'לספר הבא':'הבא';
+}
+function go(n){
+  if(busy||n===idx) return;
+  if(n>=total){location.hash='#/books';return}
+  if(n<0) return;
+  var fwd=n>idx, pg=$('#page'); busy=true;
+  pg.className='leafpage '+(fwd?'flip-out':'back-out');
+  setTimeout(function(){idx=n;draw();pg.className='leafpage '+(fwd?'flip-in':'back-in');busy=false},300);
+}
+$('#rdNext').addEventListener('click',function(){go(idx+1)});
+$('#rdPrev').addEventListener('click',function(){go(idx-1)});
+$('#rdIndex').addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(+b.dataset.i)});
+var sx=null;
+$('#page').addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+$('#page').addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>60)go(idx+(dx>0?1:-1))},{passive:true});
+
+/* ---------- פרטים ---------- */
+function lead(){try{return JSON.parse(localStorage.getItem('yn_lead'))}catch(e){return null}}
+var mem=null;
+function openReader(scroll){
+  var l=lead()||mem;
+  $('#gate').hidden=true; $('#reader').classList.add('is-on');
+  $('#rdHello').textContent=l&&l.name?'קריאה נעימה, '+l.name.split(' ')[0]:'';
+  total=cur.prose?5:60; $('#rdOf').textContent=total;
+  $('#rdIndex').innerHTML=Array.apply(0,Array(total)).map(function(_,i){return '<button type="button" data-i="'+i+'">'+(i+1)+'</button>'}).join('');
+  idx=0; draw();
+  $('#digitalOk').hidden=true; $('#askDigital').hidden=false;
+  if(scroll) $('#reader').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('#gate').addEventListener('submit',function(e){
+  e.preventDefault();
+  var n=this.name.value.trim(), p=this.phone.value.replace(/[^\d+]/g,'');
+  var okN=n.length>1, okP=/^(\+?\d{9,14})$/.test(p);
+  $('#fName').classList.toggle('is-bad',!okN); $('#fPhone').classList.toggle('is-bad',!okP);
+  if(!okN){this.name.focus();return} if(!okP){this.phone.focus();return}
+  mem={name:n,phone:p,book:cur.id}; try{localStorage.setItem('yn_lead',JSON.stringify(mem))}catch(err){}
+  openReader(true);
+});
+$('#askDigital').addEventListener('click',function(){this.hidden=true;$('#digitalOk').hidden=false});
+
+/* ---------- ענף סיפור החיים ---------- */
+var vine=$('#vine'), vW, vLen=0;
+function layVine(){
+  if($('#life').hidden) return;
+  var h=vine.offsetHeight, d='M22 0', y=0, s=1;
+  while(y<h-40){d+=' q'+(12*s)+' 40 0 80'; y+=80; s=-s}
+  $$('path',vine).forEach(function(p){p.setAttribute('d',d)});
+  vW=$('.wood',vine); vLen=vW.getTotalLength(); vW.style.strokeDasharray=vLen; onScroll();
+}
+function onScroll(){
+  $('#top').classList.toggle('is-stuck',scrollY>8);
+  if($('#life').hidden||!vLen) return;
+  var r=vine.getBoundingClientRect(), t=Math.max(0,Math.min(1,(innerHeight*.72-r.top)/r.height));
+  vW.style.strokeDashoffset=vLen*(1-t);
+  $$('.stop',vine).forEach(function(s){var sr=s.getBoundingClientRect();s.classList.toggle('is-on',sr.top<innerHeight*.72)});
+}
+addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',layVine);
+
+/* ---------- ניתוב ---------- */
+function show(id){$$('.view').forEach(function(v){v.classList.toggle('is-on',v.id===id)})}
+function route(){
+  var h=location.hash||'#/', nav='home';
+  if(h==='#who'){ if(!$('#v-home').classList.contains('is-on')){show('v-home');buildBranch()} $('#who').scrollIntoView({behavior:'smooth'}); return }
+  var m=h.match(/^#\/book\/(\w+)/);
+  if(m){
+    var b=BOOKS.filter(function(x){return x.id===m[1]&&!x.blank})[0];
+    if(!b){location.hash='#/books';return}
+    cur=b; nav=b.id==='tut'?'tut':'books';
+    $('#bkCover').innerHTML=coverHTML(b,'div');
+    $('#bkTitle').textContent=b.t; $('#bkSub').textContent=b.s;
+    $('#bkFacts').textContent=b.prose?'סיפור חיים שלם, מעץ התות ועד שמונים.':'כשישים שירים ותמונות, לקריאה נוחה בטלפון ובמחשב.';
+    $('#bkOnly').hidden=!b.prose; $('#life').hidden=!b.prose;
+    $('#gateT').textContent=b.prose?'משאירים פרטים וקוראים את החלק הראשון':'משאירים פרטים ומקבלים את כל השירים והתמונות';
+    $('#reader').classList.remove('is-on'); $('#gate').hidden=false;
+    $('#fName').classList.remove('is-bad'); $('#fPhone').classList.remove('is-bad');
+    show('v-book'); scrollTo(0,0);
+    if(lead()||mem) openReader(false);
+    setTimeout(layVine,60);
+  } else if(h==='#/books'){ nav='books'; show('v-books'); scrollTo(0,0) }
+  else { show('v-home'); scrollTo(0,0); buildBranch() }
+  $$('.top__links a').forEach(function(a){ if(a.dataset.nav===nav)a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current') });
+}
+addEventListener('hashchange',route); route();
+})();
+</script>
+</body>
+</html>

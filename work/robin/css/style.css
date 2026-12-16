@@ -396,6 +396,26 @@ div.svc__link{grid-template-columns:auto 1fr}
 .js [data-reveal]{opacity:0;transform:translateY(34px)}
 .js .line>span{transform:translateY(105%)}
 
+/* Dark hero that carries the full logo */
+.hero{background:#000}
+.hero__logo{width:min(100%,600px);height:auto;margin:0 0 26px -2.5%}
+.hero__title{color:#fff;font-size:clamp(3rem,7.4vw,7.2rem)}
+.hero__lead{color:#d9ddff}
+.hero .kicker{color:#fff}
+.hero .kicker::before{box-shadow:0 0 0 3px #000,0 0 0 4.5px #fff}
+.hero .btn--ghost,.phero .btn--ghost{background:transparent;border-color:#fff;color:#fff}
+.hero .btn--ghost:hover,.phero .btn--ghost:hover{background:#fff;color:var(--blue)}
+.hero__cloud{display:none}
+.home .nav .brand{opacity:0;pointer-events:none;transition:opacity .35s}
+.home .nav.is-solid .brand{opacity:1;pointer-events:auto}
+.phero{background:#000}
+.phero__title{color:#fff}
+.phero__lead{color:#d9ddff}
+.phero .crumbs{color:#aab4ff}
+.phero__art{border-color:rgba(255,255,255,.25)}
+.loader__mark{width:min(84vw,460px)}
+.foot .brand__logo{height:auto;width:min(100%,360px)}
+
 /* ============ Responsive ============ */
 @media (max-width:1080px){
   .nav__links{display:none}
@@ -405,8 +425,9 @@ div.svc__link{grid-template-columns:auto 1fr}
   :root{--nav-h:66px}
   .nav__call span{display:none}
   .nav__call{width:46px;padding:0}
-  .hero{display:block;padding:calc(58px + 66vw) 0 150px}
-  .hero__flag{left:-6vw;right:-26vw;top:58px;width:auto;aspect-ratio:1.9;transform:rotate(-5deg);-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 96%);mask-image:linear-gradient(180deg,#000 62%,transparent 96%)}
+  .hero{display:block;padding:84px 0 150px}
+  .hero__flag{left:auto;right:-40vw;top:38%;width:130vw;aspect-ratio:1.9;transform:rotate(-8deg);opacity:.38;-webkit-mask-image:linear-gradient(90deg,transparent 5%,#000 60%);mask-image:linear-gradient(90deg,transparent 5%,#000 60%)}
+  .hero__logo{width:104%;max-width:none;margin:0 -2% 18px}
   .hero__copy{max-width:none}
   .hero__cloud{display:none}
   .hero__trust ul{display:grid;grid-template-columns:1fr 1fr;padding:12px 0}
@@ -424,7 +445,6 @@ div.svc__link{grid-template-columns:auto 1fr}
   .route__stops{grid-template-columns:1fr;gap:54px}
   .stop::before{left:-50px;top:6px}
   .brand__logo{height:42px}
-  .foot .brand__logo{height:78px}
   .svc__link{grid-template-columns:1fr auto}
   .svc__desc{grid-column:1/-1;grid-row:2;justify-self:start}
   .svc__go{width:46px;height:46px;grid-row:1;grid-column:2}

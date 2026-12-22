@@ -227,11 +227,22 @@ $('sayNext').onclick=()=>{S.i=(S.i+1)%U[S.u].say.length;paintSay()};
 function stopRec(){try{rec&&rec.abort()}catch(e){} rec=null; $('mic').classList.remove('on')}
 $('mic').onclick=()=>{
   if(rec){try{rec.stop()}catch(e){} return}
-  let got=false; const r=rec=new SR(); r.lang='en-US'; r.interimResults=false; r.maxAlternatives=5;
-  r.onresult=e=>{got=true; grade([...e.results[0]].map(a=>a.transcript))};
-  r.onerror=e=>{ if(['not-allowed','service-not-allowed','audio-capture'].includes(e.error)){micDead=true;paintSay()} else if(e.error!=='aborted'){got=true;$('micHint').textContent='לא שמעתי אותך. נסה שוב, קרוב יותר למיקרופון.'} };
-  r.onend=()=>{ if(rec===r)rec=null; $('mic').classList.remove('on'); if(!got&&!micDead)$('micHint').textContent='לא שמעתי אותך. לחץ ונסה שוב.' };
-  try{r.start(); $('mic').classList.add('on'); $('micHint').textContent='מקשיב. אמור את המשפט.'; $('result').hidden=true}
+  // iPhone Safari only delivers words reliably as interim results, so collect them and grade when listening ends
+  let txt='', alts=[], done=false, err='', timer=0;
+  const finish=()=>{ if(done)return; done=true; clearTimeout(timer); try{r.stop()}catch(e){} grade(alts.length?alts:[txt]) };
+  try{speechSynthesis.cancel()}catch(e){} try{tts&&tts.stop()}catch(e){}
+  const r=rec=new SR(); r.lang='en-US'; r.interimResults=true; r.continuous=false; r.maxAlternatives=5;
+  r.onresult=e=>{
+    const rs=e.results; let s=''; for(let i=0;i<rs.length;i++)s+=rs[i][0].transcript+' ';
+    txt=s.trim(); alts=rs.length===1?[...rs[0]].map(a=>a.transcript).filter(Boolean):[txt];
+    if(txt)$('micHint').textContent='שומע: '+txt;
+    if(rs[rs.length-1].isFinal&&txt)finish();
+  };
+  r.onerror=e=>{ err=e.error||''; if(['not-allowed','service-not-allowed','audio-capture'].includes(err)){done=true;micDead=true;paintSay()} };
+  r.onend=()=>{ clearTimeout(timer); if(rec===r)rec=null; $('mic').classList.remove('on');
+    if(done||micDead)return; if(txt){finish();return}
+    $('micHint').textContent='לא שמעתי אותך. לחץ ונסה שוב, קרוב למיקרופון.'+(err&&err!=='aborted'&&err!=='no-speech'?' ('+err+')':'') };
+  try{r.start(); $('mic').classList.add('on'); $('micHint').textContent='מקשיב. אמור את המשפט, ולחץ שוב כשסיימת.'; $('result').hidden=true; timer=setTimeout(()=>{try{r.stop()}catch(e){}},10000)}
   catch(e){rec=null; micDead=true; paintSay()}
 };
 function grade(alts){

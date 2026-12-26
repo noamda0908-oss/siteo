@@ -379,7 +379,7 @@ async function getJson(u) {
 const BAD = /karaoke|קריוקי|instrumental|פלייבק|playback|remix|רמיקס|live|לייב|הופעה|medley|מחרוזת|acoustic|אקוסטי|version|גרסת|גרסה|mix\b|interlude|intro\b|skit|commentary/i;
 function cleanSongs(results, cat, label) {
   const seen = new Set();
-  return (results || []).filter(x => x.kind === "song" && x.previewUrl && x.trackName && !BAD.test(x.trackName) && !BAD.test(x.collectionName || ""))
+  return (results || []).filter(x => x.kind === "song" && x.previewUrl && x.trackName && /\p{L}{2}/u.test(x.trackName) && !BAD.test(x.trackName) && !BAD.test(x.collectionName || ""))
     .filter(x => { const k = norm(x.trackName); if (!k || seen.has(k)) return false; seen.add(k); return true; })
     .slice(0, 18)
     .map(x => ({ id: x.trackId, name: x.trackName.replace(/\s*[\(\[].*?[\)\]]\s*/g, " ").trim() || x.trackName, artist: label, url: x.previewUrl, link: x.trackViewUrl || "", cat }));

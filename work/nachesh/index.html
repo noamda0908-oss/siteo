@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>נחש ת'שיר | מי מזהה את השיר ראשון</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="נחש ת'שיר: שומעים שנייה אחת מהשיר, ומי שמזהה ראשון לוקח את הנקודה. משחק חדרים עם חברים ואימון לבד.">
+<meta name="theme-color" content="#140A2E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23140A2E'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23FFE14A'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23140A2E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* Plan: a night stage. One spinning record is the hero of every screen; yellow is the only loud colour,
+   pink marks a miss, mint marks a hit. Everything sits in one phone-width column. */
+:root{--night:#140A2E;--deep:#0C0620;--card:#21144A;--card2:#2B1B5E;--line:#3D2A7A;--ink:#FFFFFF;--soft:#B9AEE0;
+  --sun:#FFE14A;--pink:#FF4D8D;--mint:#36E6B0;--sky:#5CC8FF;
+  --display:"Secular One","Rubik","Arial Hebrew",Arial,sans-serif;--body:"Rubik","Arial Hebrew",Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--deep);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45}
+body{min-height:100dvh;padding:env(safe-area-inset-top) 18px calc(28px + env(safe-area-inset-bottom));overflow-x:hidden;
+  background:radial-gradient(120% 70% at 50% -10%,#3A1F8F 0%,var(--night) 46%,var(--deep) 100%) fixed}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{max-width:460px;margin:0 auto;position:relative;z-index:1}
+.screen{display:flex;flex-direction:column;gap:18px;padding-top:22px;animation:rise .45s cubic-bezier(.2,.9,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;padding:12px 20px;border-radius:18px;
+  font-weight:700;font-size:19px;transition:transform .12s ease,box-shadow .12s ease,background .2s}
+.btn:active{transform:translateY(3px) scale(.985)}
+.btn.sun{background:var(--sun);color:#1B1030;box-shadow:0 6px 0 #B89A12,0 18px 40px -12px rgba(255,225,74,.55)}
+.btn.sun:active{box-shadow:0 2px 0 #B89A12}
+.btn.ghost{background:var(--card);border:2px solid var(--line)}
+.btn.small{min-height:46px;font-size:16px;border-radius:14px}
+.btn:disabled{opacity:.45;pointer-events:none}
+.label{font-size:14px;font-weight:500;color:var(--soft);margin:0 0 8px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:18px}
+.back{align-self:flex-start;color:var(--soft);font-weight:500;font-size:15px;padding:6px 0}
+.err{color:var(--pink);font-weight:500;font-size:15px;margin:0;min-height:1.4em}
+.ltr{direction:ltr;unicode-bidi:isolate}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5"></canvas>
+<audio id="au" preload="auto" playsinline></audio>
+<div class="wrap">
+
+<!-- ============ HOME ============ -->
+<style>
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding-top:10px}
+.logo{font-family:var(--display);font-size:clamp(54px,17vw,76px);line-height:.95;margin:0;letter-spacing:-1px}
+.logo span{color:var(--sun);display:inline-block;animation:pop .7s .25s both}
+.tag{margin:6px 0 0;color:var(--soft);font-size:18px;text-wrap:balance}
+.vinyl{--s:168px;width:var(--s);height:var(--s);border-radius:50%;position:relative;flex:0 0 auto;
+  background:repeating-radial-gradient(circle at 50% 50%,#0B0618 0 2px,#1D1238 2px 4px);
+  box-shadow:0 0 0 3px #2B1B5E,0 26px 60px -18px #000,inset 0 0 0 1px rgba(255,255,255,.06)}
+.vinyl::before{content:"";position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 20deg,transparent 0 12%,rgba(255,255,255,.14) 16%,transparent 22% 60%,rgba(255,255,255,.1) 66%,transparent 72%)}
+.vinyl::after{content:"";position:absolute;inset:33%;border-radius:50%;background:radial-gradient(circle,var(--deep) 0 13%,var(--sun) 14% 100%);box-shadow:inset 0 0 0 4px rgba(0,0,0,.12)}
+.vinyl.spin,.vinyl.idle{animation:spin 2.2s linear infinite}
+.vinyl.idle{animation-duration:9s}
+.name{width:100%;min-height:56px;border-radius:16px;background:var(--deep);border:2px solid var(--line);padding:0 16px;font-size:19px;font-weight:500}
+.name::placeholder{color:#7C70AE}
+.or{display:flex;align-items:center;gap:12px;color:var(--soft);font-size:14px}
+.or::before,.or::after{content:"";flex:1;height:1.5px;background:var(--line)}
+.join{display:grid;grid-template-columns:1fr auto;gap:10px}
+.code-in{min-height:58px;border-radius:18px;background:var(--deep);border:2px solid var(--line);text-align:center;font-size:28px;font-weight:900;letter-spacing:10px;width:100%;direction:ltr}
+.code-in::placeholder{letter-spacing:2px;font-size:17px;font-weight:500;color:#7C70AE}
+.how{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.how li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:center;color:var(--soft);font-size:15.5px}
+.how b{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--card2);color:var(--sun);font-family:var(--display);font-size:19px}
+</style>
+<section class="screen" id="s-home">
+  <div class="hero">
+    <div class="vinyl idle" aria-hidden="true"></div>
+    <h1 class="logo">נחש <span>ת'שיר</span></h1>
+    <p class="tag">שנייה אחת מהשיר. מי שמזהה ראשון לוקח את הנקודה.</p>
+  </div>
+  <div>
+    <p class="label">איך קוראים לך?</p>
+    <input class="name" id="name" maxlength="14" placeholder="השם שלך" autocomplete="nickname" enterkeyhint="done">
+  </div>
+  <button class="btn sun" id="b-create">פתח חדר ושחק עם חברים</button>
+  <div class="or">או הצטרף לחדר קיים</div>
+  <div class="join">
+    <input class="code-in" id="code" inputmode="numeric" maxlength="4" placeholder="קוד חדר" autocomplete="off">
+    <button class="btn ghost" id="b-join" style="width:auto;padding-inline:26px">הצטרף</button>
+  </div>
+  <p class="err" id="home-err" role="alert"></p>
+  <button class="btn ghost" id="b-solo">אימון לבד · פיתוח שמיעה</button>
+  <ul class="how card">
+    <li><b>1</b><span>כולם שומעים באותו רגע שנייה אחת מתוך שיר.</span></li>
+    <li><b>2</b><span>בוחרים מתוך 4 תשובות. טעות נועלת אותך עד הסיבוב הבא.</span></li>
+    <li><b>3</b><span>הראשון שצדק מקבל נקודה. מי שמגיע ליעד ראשון מנצח.</span></li>
+  </ul>
+</section>
+
+<!-- ============ SETUP (solo + lobby share these controls) ============ -->
+<style>
+.h2{font-family:var(--display);font-size:34px;line-height:1.05;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:10px 16px;border-radius:99px;background:var(--deep);border:2px solid var(--line);font-weight:500;font-size:16px;transition:all .15s}
+.chip[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:#1B1030;font-weight:700}
+.chip:disabled{opacity:1;pointer-events:none}
+.field + .field{margin-top:18px}
+.codebox{text-align:center;padding:22px 18px}
+.codebox small{display:block;color:var(--soft);font-size:14px}
+.bigcode{font-family:var(--display);font-size:74px;line-height:1;letter-spacing:8px;color:var(--sun);direction:ltr;margin:6px 0 14px;text-shadow:0 0 44px rgba(255,225,74,.35)}
+.share{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.plist{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.plist li{display:flex;align-items:center;gap:12px;background:var(--deep);border-radius:14px;padding:10px 14px;font-weight:500;animation:rise .35s both}
+.ava{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-family:var(--display);font-size:17px;color:#1B1030;flex:0 0 auto}
+.plist em{margin-inline-start:auto;font-style:normal;font-size:13px;color:var(--sun)}
+.wait{color:var(--soft);text-align:center;margin:0;font-size:16px}
+.dots::after{content:"";animation:dots 1.4s steps(4,end) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+</style>
+<section class="screen" id="s-solo" hidden>
+  <button class="back" data-home>→ חזרה</button>
+  <h2 class="h2">אימון לבד</h2>
+  <p class="tag" style="margin:0;text-align:start">בלי לחץ ובלי יריבים. שומעים קטע קצר, מזהים, ורואים את הרצף עולה.</p>
+  <div class="card">
+    <div class="field"><p class="label">אילו שירים?</p><div class="chips" data-cats="solo"></div></div>
+    <div class="field"><p class="label">כמה זמן שומעים?</p><div class="chips" data-clip="solo"></div></div>
+  </div>
+  <p class="err" id="solo-err" role="alert"></p>
+  <button class="btn sun" id="b-solo-go">יאללה, מתחילים</button>
+</section>
+
+<section class="screen" id="s-lobby" hidden>
+  <button class="back" data-home>→ יציאה מהחדר</button>
+  <div class="card codebox">
+    <small>קוד החדר</small>
+    <div class="bigcode" id="lobby-code">0000</div>
+    <div class="share">
+      <button class="btn ghost small" id="b-wa">שלח בוואטסאפ</button>
+      <button class="btn ghost small" id="b-copy">העתק קישור</button>
+    </div>
+  </div>
+  <div>
+    <p class="label" id="pcount">שחקנים בחדר</p>
+    <ul class="plist" id="plist"></ul>
+  </div>
+  <div class="card">
+    <div class="field"><p class="label">אילו שירים?</p><div class="chips" data-cats="room"></div></div>
+    <div class="field"><p class="label">עד כמה נקודות משחקים?</p><div class="chips" data-target="room"></div></div>
+    <div class="field"><p class="label">כמה זמן שומעים?</p><div class="chips" data-clip="room"></div></div>
+  </div>
+  <p class="err" id="lobby-err" role="alert"></p>
+  <button class="btn sun" id="b-start">התחל משחק</button>
+  <p class="wait" id="lobby-wait" hidden>מחכים שהמארח יתחיל<span class="dots"></span></p>
+</section>
+
+<!-- ============ LOADING ============ -->
+<section class="screen" id="s-load" hidden style="align-items:center;text-align:center;padding-top:22vh">
+  <div class="vinyl spin" aria-hidden="true" style="--s:120px"></div>
+  <h2 class="h2" style="font-size:28px">טוענים שירים<span class="dots"></span></h2>
+  <p class="wait" id="load-sub">מרכיבים פלייליסט לסיבוב הזה</p>
+</section>
+
+<!-- ============ GAME ============ -->
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top .back{padding:0}
+.rnum{font-weight:700;font-size:15px;color:var(--soft)}
+.board{display:flex;gap:8px;overflow-x:auto;margin:0 -18px;padding:2px 18px 4px;scrollbar-width:none}
+.board::-webkit-scrollbar{display:none}
+.sc{flex:0 0 auto;min-width:92px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:8px 12px;transition:all .25s}
+.sc.me{border-color:var(--sun)}
+.sc.win{background:var(--mint);border-color:var(--mint);color:#06241A;transform:translateY(-3px)}
+.sc b{display:block;font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}
+.sc i{font-style:normal;font-family:var(--display);font-size:26px;line-height:1}
+.sc i small{font-family:var(--body);font-size:13px;opacity:.65}
+.stage{display:grid;place-items:center;position:relative;height:214px}
+.stage .vinyl{--s:150px}
+.ring{position:absolute;width:196px;height:196px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:6;stroke-linecap:round}
+.ring .bg{stroke:rgba(255,255,255,.08)}
+.ring .fg{stroke:var(--sun);stroke-dasharray:578;stroke-dashoffset:578}
+.ring.run .fg{animation:ring var(--d,1s) linear forwards}
+@keyframes ring{from{stroke-dashoffset:578}to{stroke-dashoffset:0}}
+.eq{position:absolute;inset:auto 0 0 0;display:flex;justify-content:center;align-items:flex-end;gap:5px;height:34px;opacity:0;transition:opacity .2s}
+.eq.on{opacity:1}
+.eq span{width:6px;height:100%;border-radius:3px;background:var(--sun);transform-origin:bottom;transform:scaleY(.15)}
+.eq.on span{animation:eq .5s ease-in-out infinite alternate}
+.eq span:nth-child(2n){animation-duration:.36s;background:var(--pink)}
+.eq span:nth-child(3n){animation-duration:.62s;background:var(--sky)}
+.eq span:nth-child(5n){animation-duration:.44s}
+@keyframes eq{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
+.status{text-align:center;min-height:58px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.status b{font-family:var(--display);font-size:25px;line-height:1.15;text-wrap:balance}
+.status span{color:var(--soft);font-size:15px}
+.status.good b{color:var(--mint)} .status.bad b{color:var(--pink)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--sun);direction:ltr}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:1fr;text-align:start;min-height:66px;padding:11px 16px;border-radius:18px;background:var(--card);border:2px solid var(--line);
+  transition:transform .12s,background .2s,border-color .2s,opacity .2s;animation:rise .4s both}
+.opt:nth-child(2){animation-delay:.05s}.opt:nth-child(3){animation-delay:.1s}.opt:nth-child(4){animation-delay:.15s}
+.opt:active{transform:scale(.975)}
+.opt b{font-size:18.5px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.opt span{font-size:14px;color:var(--soft)}
+.opt:disabled{pointer-events:none}
+.opts.locked .opt:not(.ok):not(.bad):not(.mine){opacity:.45}
+.opt.mine{border-color:var(--sun)}
+.opt.ok{background:var(--mint);border-color:var(--mint);color:#06241A;animation:pop .45s both}
+.opt.ok span{color:#0B4A37}
+.opt.bad{background:#4A1230;border-color:var(--pink)}
+.solo-bar{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats div{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:8px 6px;text-align:center}
+.stats i{display:block;font-style:normal;font-family:var(--display);font-size:24px;line-height:1.1}
+.stats span{font-size:12.5px;color:var(--soft)}
+.apple{display:block;text-align:center;color:var(--soft);font-size:13.5px;text-decoration:underline;text-underline-offset:3px}
+.tap{position:absolute;inset:0;display:grid;place-items:center;z-index:2}
+.tap button{background:var(--sun);color:#1B1030;font-weight:900;font-size:20px;border-radius:99px;padding:18px 30px;box-shadow:0 10px 40px rgba(255,225,74,.5);animation:pop .4s both}
+</style>
+<section class="screen" id="s-game" hidden style="gap:14px">
+  <div class="top">
+    <button class="back" data-home>→ יציאה</button>
+    <span class="rnum" id="rnum">סיבוב 1</span>
+  </div>
+  <div class="board" id="board"></div>
+  <div class="stats" id="stats" hidden>
+    <div><i id="st-ok">0/0</i><span>זיהויים</span></div>
+    <div><i id="st-streak">0</i><span>רצף · שיא <b id="st-best">0</b></span></div>
+    <div><i id="st-avg" class="ltr">-</i><span>זמן ממוצע</span></div>
+  </div>
+  <div class="stage">
+    <svg class="ring" id="ring" viewBox="0 0 196 196" aria-hidden="true"><circle class="bg" cx="98" cy="98" r="92"/><circle class="fg" cx="98" cy="98" r="92"/></svg>
+    <div class="vinyl" id="disc" aria-hidden="true"></div>
+    <div class="eq" id="eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="tap" id="tap" hidden><button id="b-tap">הקש להשמעה ▶</button></div>
+  </div>
+  <div class="status" id="status" aria-live="polite"><b>מתכוננים</b><span></span></div>
+  <div class="opts" id="opts"></div>
+  <div class="solo-bar" id="solo-bar" hidden>
+    <button class="btn ghost small" id="b-again">שמע שוב</button>
+    <button class="btn ghost small" id="b-longer">קטע ארוך יותר</button>
+  </div>
+  <button class="btn sun" id="b-next" hidden>השיר הבא</button>
+  <a class="apple" id="apple" target="_blank" rel="noopener" hidden>להאזנה לשיר המלא ב-Apple Music</a>
+</section>
+
+<!-- ============ GAME OVER ============ -->
+<style>
+.crown{font-size:64px;line-height:1;animation:pop .6s both}
+.winner{font-family:var(--display);font-size:clamp(44px,14vw,64px);line-height:1;margin:0;color:var(--sun);overflow-wrap:anywhere}
+.final{display:grid;gap:8px;margin:0;padding:0;list-style:none;width:100%}
+.final li{display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 16px;font-weight:500;animation:rise .4s both}
+.final li:first-child{border-color:var(--sun)}
+.final li b{margin-inline-start:auto;font-family:var(--display);font-size:24px}
+</style>
+<section class="screen" id="s-over" hidden style="align-items:center;text-align:center;padding-top:8vh">
+  <div class="crown" aria-hidden="true">👑</div>
+  <p class="wait" style="margin-bottom:-8px">המנצח</p>
+  <h2 class="winner" id="winner"></h2>
+  <ul class="final" id="final"></ul>
+  <button class="btn sun" id="b-rematch">משחק חוזר</button>
+  <p class="wait" id="over-wait" hidden>מחכים שהמארח יפתח משחק חוזר<span class="dots"></span></p>
+  <button class="btn ghost" data-home>חזרה למסך הראשי</button>
+</section>
+
+</div>
+
+<script src="supabase.js"></script>
+<script>
+"use strict";
+/* ---------- config ---------- */
+const SB_URL = "https://dndqljbibficfscylteq.supabase.co";
+const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRuZHFsamJpYmZpY2ZzY3lsdGVxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI0MTY2NTcsImV4cCI6MjEwNzk5MjY1N30.T7dWUvg5uTdCuzAZDke_2usVXOe8CjxhPaZN8xmSHmo";
+const CATS = {
+  mizrahi:  { label: "מזרחית", country: "il", artists: [["אייל גולן","Eyal Golan"],["עומר אדם","Omer Adam"],["שרית חדד","Sarit Hadad"],["חיים משה","Haim Moshe"],["משה פרץ","Moshe Peretz"],["דודו אהרון","Dudu Aharon"],["ליאור נרקיס","Lior Narkis"],["עדן בן זקן","Eden Ben Zaken"],["זוהר ארגוב","Zohar Argov"],["עדן חסון","Eden Hason"],["איתי לוי","Itay Levi"],["אושר כהן","Osher Cohen"],["פאר טסי","Peer Tasi"],["קובי פרץ","Kobi Peretz"],["שלומי שבת","Shlomi Shabat"],["ישי לוי","Ishay Levi"],["אודיה","Odeya"]] },
+  hits:     { label: "להיטים עכשוויים", country: "il", artists: [["נועה קירל","Noa Kirel"],["נונו","Nunu"],["אגם בוחבוט","Agam Buhbut"],["סטטיק ובן אל תבורי","Static & Ben El"],["אנה זק","Anna Zak"],["עדן גולן","Eden Golan"],["טונה","Tuna"],["רביד פלוטניק","Ravid Plotnik"],["נתן גושן","Nathan Goshen"],["חנן בן ארי","Hanan Ben Ari"],["ישי ריבו","Ishay Ribo"],["עידן רייכל","Idan Raichel"],["יסמין מועלם","Jasmin Moallem"],["בניה ברבי","Benaia Barabi"],["נס וסטילה","Ness & Stilla"],["אליעד","Eliad"]] },
+  classics: { label: "קלאסיקות ישראליות", country: "il", artists: [["שלמה ארצי","Shlomo Artzi"],["אריק איינשטיין","Arik Einstein"],["משינה","Mashina"],["כוורת","Kaveret"],["יהודית רביץ","Yehudit Ravitz"],["ריטה","Rita"],["שלום חנוך","Shalom Hanoch"],["אהוד בנאי","Ehud Banai"],["אביב גפן","Aviv Geffen"],["גידי גוב","Gidi Gov"],["יהודה פוליקר","Yehuda Poliker"],["מתי כספי","Matti Caspi"],["עפרה חזה","Ofra Haza"],["אתניקס","Ethnix"],["טיפקס","Teapacks"],["צביקה פיק","Svika Pick"],["בועז שרעבי","Boaz Sharabi"]] },
+  intl:     { label: "לועזי", country: "us", artists: [["The Weeknd"],["Dua Lipa"],["Ed Sheeran"],["Taylor Swift"],["Bruno Mars"],["Rihanna"],["Coldplay"],["Adele"],["Michael Jackson"],["Queen"],["Eminem"],["Drake"],["Billie Eilish"],["Justin Bieber"],["Maroon 5"],["Beyoncé"],["ABBA"],["Lady Gaga"],["Shakira"],["Imagine Dragons"],["Harry Styles"],["Sia"]] }
+};
+const CAT_KEYS = Object.keys(CATS);
+const TARGETS = [5, 10, 15];
+const CLIPS = [1, 2, 3];
+const HINT_CLIP = 5;          // second chance clip, seconds
+const STAGE_MS = 8000;        // wait before the longer clip
+const AVA = ["#FFE14A","#FF4D8D","#36E6B0","#5CC8FF","#FF9A3D","#C79BFF","#9BE564","#FF7A7A"];
+
+/* ---------- tiny helpers ---------- */
+const $ = id => document.getElementById(id);
+const rnd = n => Math.floor(Math.random() * n);
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const norm = s => String(s).toLowerCase().replace(/\(.*?\)|\[.*?\]/g, "").replace(/[^\p{L}\p{N}]+/gu, "");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const secs = ms => (ms / 1000).toFixed(2);
+
+/* ---------- state ---------- */
+const me = { id: Math.random().toString(36).slice(2, 10), name: store.get("nt_name", "") };
+const S = {
+  mode: null,              // "solo" | "room"
+  code: null, isHost: false, players: [],
+  cfg: { cats: CAT_KEYS.slice(), target: 10, clip: 1 },
+  soloCfg: store.get("nt_solo", { cats: CAT_KEYS.slice(), clip: 1 }),
+  pool: [], poolKey: "", used: new Set(),
+  scores: {}, names: {},
+  r: null,                 // current round (client view)
+  h: null,                 // host bookkeeping for the round
+  n: 0, inGame: false,
+  solo: { ok: 0, total: 0, streak: 0, best: store.get("nt_best", 0), times: [] }
+};
+
+/* ---------- screens ---------- */
+const SCREENS = ["home", "solo", "lobby", "load", "game", "over"];
+function show(name) { SCREENS.forEach(s => { $("s-" + s).hidden = s !== name; }); window.scrollTo(0, 0); }
+
+/* ---------- audio ---------- */
+const au = $("au");
+let clipTimer = null, playToken = 0;
+function unlockAudio() {           // must run inside a tap so later plays are allowed on phones
+  if (unlockAudio.done) return; unlockAudio.done = true;
+  try {
+    au.src = "data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA==";
+    const p = au.play(); if (p) p.then(() => au.pause()).catch(() => {});
+  } catch (e) {}
+}
+function setPlaying(on, sec) {
+  $("disc").classList.toggle("spin", !!on);
+  $("eq").classList.toggle("on", !!on);
+  const ring = $("ring"); ring.classList.remove("run");
+  if (on) { ring.style.setProperty("--d", sec + "s"); void ring.getBoundingClientRect(); ring.classList.add("run"); }
+}
+function stopAudio() { playToken++; clearTimeout(clipTimer); try { au.pause(); } catch (e) {} setPlaying(false); $("tap").hidden = true; }
+function loadClip(url) {
+  return new Promise(res => {
+    stopAudio();
+    let done = false; const fin = () => { if (done) return; done = true; au.removeEventListener("canplay", fin); au.removeEventListener("loadeddata", fin); res(); };
+    au.addEventListener("canplay", fin); au.addEventListener("loadeddata", fin);
+    au.src = url; try { au.load(); } catch (e) {}
+    setTimeout(fin, 2500);
+  });
+}
+function playClip(sec, onStart) {
+  stopAudio(); const tok = playToken;
+  try { au.currentTime = 0; } catch (e) {}
+  let started = false;
+  const begin = () => {
+    if (started || tok !== playToken) return; started = true;
+    au.removeEventListener("playing", begin);
+    setPlaying(true, sec); if (onStart) onStart();
+    clipTimer = setTimeout(() => { if (tok === playToken) { au.pause(); setPlaying(false); } }, sec * 1000);
+  };
+  au.addEventListener("playing", begin);
+  const p = au.play();
+  if (p) p.catch(() => {                // phone blocked the automatic play: ask for one tap
+    if (tok !== playToken) return;
+    au.removeEventListener("playing", begin);
+    $("tap").hidden = false;
+    $("b-tap").onclick = () => { $("tap").hidden = true; playClip(sec, onStart); };
+  });
+}
+
+/* ---------- songs (30-second previews from the iTunes Search API) ---------- */
+function jsonp(url) {
+  return new Promise((res, rej) => {
+    const cb = "ntcb" + Math.random().toString(36).slice(2), s = document.createElement("script");
+    const t = setTimeout(() => { clean(); rej(new Error("timeout")); }, 9000);
+    function clean() { clearTimeout(t); try { delete window[cb]; } catch (e) {} s.remove(); }
+    window[cb] = d => { clean(); res(d); };
+    s.onerror = () => { clean(); rej(new Error("net")); };
+    s.src = url + "&callback=" + cb; document.head.appendChild(s);
+  });
+}
+async function itunes(term, country) {
+  const u = "https://itunes.apple.com/search?term=" + encodeURIComponent(term) + "&country=" + country + "&media=music&entity=song&attribute=artistTerm&limit=30";
+  try { const r = await fetch(u); if (!r.ok) throw new Error("http"); return await r.json(); }
+  catch (e) { return jsonp(u); }
+}
+const BAD = /karaoke|קריוקי|instrumental|פלייבק|playback|remix|רמיקס|live|לייב|הופעה|medley|מחרוזת|acoustic|אקוסטי|version|גרסת|גרסה|mix\b/i;
+async function artistSongs(cat, names) {
+  const label = names[0], key = "nt3:" + cat + ":" + label;
+  const hit = store.get(key, null);
+  if (hit && Date.now() - hit.t < 6048e5 && hit.s.length) return hit.s;
+  let out = [];
+  for (const term of names) {
+    let data; try { data = await itunes(term, CATS[cat].country); } catch (e) { continue; }
+    const seen = new Set();
+    out = (data && data.results || []).filter(x => x.kind === "song" && x.previewUrl && x.trackName && !BAD.test(x.trackName) && !BAD.test(x.collectionName || ""))
+      .filter(x => { const k = norm(x.trackName); if (!k || seen.has(k)) return false; seen.add(k); return true; })
+      .slice(0, 18)
+      .map(x => ({ id: x.trackId, name: x.trackName.replace(/\s*[\(\[].*?[\)\]]\s*/g, " ").trim() || x.trackName, artist: label, url: x.previewUrl, link: x.trackViewUrl || "", cat }));
+    if (out.length >= 5) break;
+  }
+  if (out.length >= 5) store.set(key, { t: Date.now(), s: out });
+  return out.length >= 5 ? out : [];
+}
+async function loadPool(cats) {
+  const key = cats.slice().sort().join(",");
+  if (S.poolKey === key && S.pool.length >= 12) return;
+  const per = cats.length === 1 ? 6 : cats.length === 2 ? 3 : 2;
+  const pool = [];
+  await Promise.all(cats.map(async cat => {
+    const list = shuffle(CATS[cat].artists.slice()); let got = 0, tries = 0;
+    for (const names of list) {
+      if (got >= per || tries >= per + 3) break; tries++;
+      const songs = await artistSongs(cat, names);
+      if (songs.length) { got++; pool.push(...songs); }
+    }
+  }));
+  if (pool.length < 12) throw new Error("pool");
+  S.pool = pool; S.poolKey = key; S.used = new Set();
+}
+function pickRound() {
+  let avail = S.pool.filter(s => !S.used.has(s.id));
+  if (!avail.length) { S.used.clear(); avail = S.pool.slice(); }
+  const song = avail[rnd(avail.length)]; S.used.add(song.id);
+  const d = [], k = norm(song.name);
+  const add = x => { if (x && d.length < 3 && norm(x.name) !== k && !d.some(y => norm(y.name) === norm(x.name))) d.push(x); };
+  add(shuffle(S.pool.filter(s => s.artist === song.artist))[0]);                       // one from the same singer, so the voice alone is not enough
+  shuffle(S.pool.filter(s => s.artist !== song.artist && s.cat === song.cat)).forEach(add);
+  shuffle(S.pool.slice()).forEach(add);
+  const opts = shuffle([song, ...d]);
+  return { url: song.url, link: song.link, opts: opts.map(o => ({ n: o.name, a: o.artist })), correct: opts.indexOf(song) };
+}
+
+/* ---------- settings chips ---------- */
+function chipRow(el, items, isOn, onTap, canEdit) {
+  el.innerHTML = "";
+  items.forEach(it => {
+    const b = document.createElement("button"); b.className = "chip"; b.type = "button"; b.textContent = it.label;
+    b.setAttribute("aria-pressed", isOn(it.v) ? "true" : "false"); b.disabled = !canEdit;
+    b.onclick = () => onTap(it.v); el.appendChild(b);
+  });
+}
+function renderSettings() {
+  const catItems = CAT_KEYS.map(k => ({ v: k, label: CATS[k].label }));
+  const clipItems = CLIPS.map(c => ({ v: c, label: c === 1 ? "שנייה אחת" : c + " שניות" }));
+  const toggle = (arr, v) => { const i = arr.indexOf(v); if (i >= 0) { if (arr.length > 1) arr.splice(i, 1); } else arr.push(v); };
+  chipRow(document.querySelector('[data-cats="solo"]'), catItems, v => S.soloCfg.cats.includes(v), v => { toggle(S.soloCfg.cats, v); store.set("nt_solo", S.soloCfg); renderSettings(); }, true);
+  chipRow(document.querySelector('[data-clip="solo"]'), clipItems, v => S.soloCfg.clip === v, v => { S.soloCfg.clip = v; store.set("nt_solo", S.soloCfg); renderSettings(); }, true);
+  const ed = S.isHost, push = () => { renderSettings(); sendCfg(); };
+  chipRow(document.querySelector('[data-cats="room"]'), catItems, v => S.cfg.cats.includes(v), v => { toggle(S.cfg.cats, v); push(); }, ed);
+  chipRow(document.querySelector('[data-target="room"]'), TARGETS.map(t => ({ v: t, label: t + " נקודות" })), v => S.cfg.target === v, v => { S.cfg.target = v; push(); }, ed);
+  chipRow(document.querySelector('[data-clip="room"]'), clipItems, v => S.cfg.clip === v, v => { S.cfg.clip = v; push(); }, ed);
+}
+
+/* ---------- realtime room ---------- */
+let sb = null, ch = null, hostGone = null;
+function send(p) { if (ch) ch.send({ type: "broadcast", event: "m", payload: p }); }
+function sendCfg() { if (S.isHost && ch) send({ t: "cfg", cfg: S.cfg }); }
+function presenceList() {
+  if (!ch) return [];
+  const st = ch.presenceState(), out = [], seen = new Set();
+  Object.values(st).forEach(arr => arr.forEach(p => { if (p && p.id && !seen.has(p.id)) { seen.add(p.id); out.push(p); } }));
+  return out.sort((a, b) => a.at - b.at);
+}
+function joinChannel(code, isHost) {
+  if (!sb) sb = supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: false, autoRefreshToken: false }, realtime: { params: { eventsPerSecond: 20 } } });
+  ch = sb.channel("nachesh-" + code, { config: { broadcast: { self: true }, presence: { key: me.id } } });
+  ch.on("broadcast", { event: "m" }, e => onMsg(e.payload));
+  ch.on("presence", { event: "sync" }, onPresence);
+  return new Promise((res, rej) => {
+    const to = setTimeout(() => rej(new Error("timeout")), 12000); let ok = false;
+    ch.subscribe(async st => {
+      if (st === "SUBSCRIBED") { if (!ok) { ok = true; clearTimeout(to); } await ch.track({ id: me.id, name: me.name, host: isHost, at: Date.now() }); res(); }
+      else if ((st === "CHANNEL_ERROR" || st === "TIMED_OUT") && !ok) { clearTimeout(to); rej(new Error(st)); }
+    });
+  });
+}
+async function leaveChannel() { const c = ch; ch = null; clearTimeout(hostGone); if (c && sb) { try { await c.untrack(); } catch (e) {} try { await sb.removeChannel(c); } catch (e) {} } }
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+function onPresence() {
+  if (!ch) return;
+  S.players = presenceList();
+  S.players.forEach(p => { S.names[p.id] = p.name; });
+  renderLobby(); if (S.inGame) renderBoard();
+  if (S.isHost) { if (!S.inGame) sendCfg(); hostCheckAllAnswered(); return; }
+  const hasHost = S.players.some(p => p.host);
+  clearTimeout(hostGone);
+  if (!hasHost && S.mode === "room") hostGone = setTimeout(() => { if (S.mode === "room" && !presenceList().some(p => p.host)) goHome("המארח יצא מהחדר, אז המשחק נסגר."); }, 6000);
+}
+function renderLobby() {
+  $("lobby-code").textContent = S.code || "";
+  $("pcount").textContent = "שחקנים בחדר · " + S.players.length;
+  $("plist").innerHTML = S.players.map((p, i) => `<li><span class="ava" style="background:${AVA[i % AVA.length]}">${esc((p.name || "?").slice(0, 1))}</span>${esc(p.name)}${p.id === me.id ? " (אתה)" : ""}${p.host ? "<em>מארח</em>" : ""}</li>`).join("");
+  $("b-start").hidden = !S.isHost; $("lobby-wait").hidden = S.isHost;
+  $("b-start").textContent = S.players.length < 2 ? "התחל משחק (אפשר גם לבד)" : "התחל משחק · " + S.players.length + " שחקנים";
+}
+function roomLink() { return location.origin + location.pathname + "?room=" + S.code; }
+
+/* ---------- messages every player handles ---------- */
+function onMsg(m) {
+  if (!m || S.mode !== "room") return;
+  switch (m.t) {
+    case "cfg": if (!S.isHost) { S.cfg = m.cfg; renderSettings(); } break;
+    case "loading": S.inGame = true; show("load"); break;
+    case "fail": S.inGame = false; show("lobby"); $("lobby-err").textContent = "לא הצלחנו לטעון שירים. נסו שוב בעוד רגע."; break;
+    case "round": clientRound(m); break;
+    case "go": clientGo(m); break;
+    case "result": clientResult(m); break;
+    case "over": clientOver(m); break;
+    case "lobby": S.inGame = false; stopAudio(); stopFx(); S.scores = {}; show("lobby"); renderLobby(); break;
+    case "ready": if (S.isHost) hostReady(m); break;
+    case "ans": if (S.isHost) hostAnswer(m); break;
+  }
+}
+
+/* ---------- host: runs the game ---------- */
+async function hostStart() {
+  $("lobby-err").textContent = "";
+  S.scores = {}; S.n = 0; S.inGame = true;
+  send({ t: "loading" });
+  try { await loadPool(S.cfg.cats); } catch (e) { send({ t: "fail" }); return; }
+  if (S.mode !== "room" || !ch) return;
+  hostNext();
+}
+function hostNext() {
+  if (S.mode !== "room" || !ch) return;
+  const r = pickRound(); S.n++;
+  clearHostTimers();
+  S.h = { n: S.n, correct: r.correct, answers: {}, ready: new Set(), started: false, resolved: false, timers: [] };
+  send({ t: "round", n: S.n, url: r.url, link: r.link, opts: r.opts, correct: r.correct, clip: S.cfg.clip, target: S.cfg.target, scores: S.scores, names: S.names });
+  S.h.timers.push(setTimeout(() => hostGo(), 4000));
+}
+function clearHostTimers() { if (S.h) S.h.timers.forEach(clearTimeout); }
+function hostReady(m) {
+  const h = S.h; if (!h || m.n !== h.n || h.started) return;
+  h.ready.add(m.id);
+  if (S.players.every(p => h.ready.has(p.id))) hostGo();
+}
+function hostGo() {
+  const h = S.h; if (!h || h.started) return; h.started = true;
+  send({ t: "go", n: h.n, stage: 0 });
+  h.timers.push(setTimeout(() => { if (!h.resolved) { send({ t: "go", n: h.n, stage: 1 }); h.timers.push(setTimeout(() => hostResolve(), STAGE_MS + HINT_CLIP * 1000)); } }, STAGE_MS + S.cfg.clip * 1000));
+}
+function hostAnswer(m) {
+  const h = S.h; if (!h || m.n !== h.n || h.resolved || h.answers[m.id]) return;
+  h.answers[m.id] = { c: m.c, ms: m.ms };
+  if (m.c === h.correct) { if (!h.pending) h.pending = setTimeout(() => hostResolve(), 700); h.timers.push(h.pending); }   // short window so a faster player on a slow connection still wins
+  else hostCheckAllAnswered();
+}
+function hostCheckAllAnswered() {
+  const h = S.h; if (!S.isHost || !h || h.resolved || !h.started || h.pending) return;
+  if (S.players.length && S.players.every(p => h.answers[p.id])) hostResolve();
+}
+function hostResolve() {
+  const h = S.h; if (!h || h.resolved) return; h.resolved = true; clearHostTimers();
+  let win = null, best = Infinity;
+  Object.keys(h.answers).forEach(id => { const a = h.answers[id]; if (a.c === h.correct && a.ms < best) { best = a.ms; win = id; } });
+  if (win) S.scores[win] = (S.scores[win] || 0) + 1;
+  send({ t: "result", n: h.n, win, ms: win ? best : 0, correct: h.correct, scores: S.scores, names: S.names });
+  const done = win && S.scores[win] >= S.cfg.target;
+  h.timers = [setTimeout(() => { if (done) { S.inGame = false; send({ t: "over", win, scores: S.scores, names: S.names }); } else hostNext(); }, done ? 3800 : 4600)];
+}
+
+/* ---------- round UI (shared by room and solo) ---------- */
+let raf = 0;
+function setStatus(title, sub, tone) { const s = $("status"); s.className = "status" + (tone ? " " + tone : ""); s.innerHTML = "<b>" + title + "</b><span>" + (sub || "") + "</span>"; }
+function renderOpts(r) {
+  const box = $("opts"); box.className = "opts"; box.innerHTML = "";
+  r.opts.forEach((o, i) => {
+    const b = document.createElement("button"); b.className = "opt"; b.type = "button"; b.disabled = true;
+    b.innerHTML = "<b>" + esc(o.n) + "</b><span>" + esc(o.a) + "</span>";
+    b.onclick = () => choose(i); box.appendChild(b);
+  });
+}
+function enableOpts(on) { [...$("opts").children].forEach(b => { b.disabled = !on; }); }
+function renderBoard() {
+  const ids = new Set(S.players.map(p => p.id)); Object.keys(S.scores).forEach(id => ids.add(id));
+  const rows = [...ids].map(id => ({ id, name: S.names[id] || "שחקן", sc: S.scores[id] || 0 })).sort((a, b) => b.sc - a.sc);
+  $("board").innerHTML = rows.map(p => `<div class="sc${p.id === me.id ? " me" : ""}${S.r && S.r.win === p.id ? " win" : ""}"><b>${esc(p.name)}</b><i>${p.sc}<small> / ${S.cfg.target}</small></i></div>`).join("");
+}
+function tick() {
+  cancelAnimationFrame(raf);
+  const loop = () => { const r = S.r; if (!r || !r.t0 || r.locked || r.done) return; const el = document.querySelector("#status .timer"); if (el) el.textContent = secs(performance.now() - r.t0); raf = requestAnimationFrame(loop); };
+  raf = requestAnimationFrame(loop);
+}
+function reveal(correct, mine) {
+  const kids = [...$("opts").children]; $("opts").classList.add("locked");
+  kids.forEach((b, i) => { b.disabled = true; if (i === correct) b.classList.add("ok"); else if (i === mine) b.classList.add("bad"); });
+}
+function showApple(link) { const a = $("apple"); if (link) { a.href = link; a.hidden = false; } else a.hidden = true; }
+
+/* ---------- room: client side of a round ---------- */
+function clientRound(m) {
+  S.inGame = true; stopFx(); S.cfg.target = m.target; S.cfg.clip = m.clip; S.scores = m.scores || {}; Object.assign(S.names, m.names || {});
+  S.r = { n: m.n, opts: m.opts, correct: m.correct, clip: m.clip, link: m.link, t0: 0, locked: false, done: false, mine: -1, win: null };
+  show("game"); $("stats").hidden = true; $("solo-bar").hidden = true; $("b-next").hidden = true; $("board").hidden = false; showApple("");
+  $("rnum").textContent = "סיבוב " + m.n; renderBoard(); renderOpts(S.r);
+  setStatus("מתכוננים", "עוד רגע שומעים");
+  const n = m.n; loadClip(m.url).then(() => { if (S.r && S.r.n === n) send({ t: "ready", n, id: me.id }); });
+}
+function clientGo(m) {
+  const r = S.r; if (!r || r.n !== m.n || r.done) return;
+  if (m.stage === 0) {
+    enableOpts(true); setStatus("מה השיר?", '<span class="timer">0.00</span>');
+    playClip(r.clip, () => { r.t0 = performance.now(); tick(); });
+    setTimeout(() => { if (S.r === r && !r.t0) { r.t0 = performance.now(); tick(); } }, 3000);
+  } else if (!r.locked) {
+    setStatus("רמז: קטע ארוך יותר", '<span class="timer">' + secs(performance.now() - (r.t0 || performance.now())) + "</span>");
+    const t0 = r.t0; playClip(HINT_CLIP, () => { if (!t0) r.t0 = performance.now(); }); tick();
+  }
+}
+function choose(i) {
+  const r = S.r; if (!r || r.locked || r.done) return;
+  if (S.mode === "solo") return soloChoose(i);
+  r.locked = true; r.mine = i; const ms = Math.round(performance.now() - (r.t0 || performance.now()));
+  enableOpts(false); $("opts").classList.add("locked"); $("opts").children[i].classList.add("mine");
+  send({ t: "ans", n: r.n, id: me.id, c: i, ms });
+  if (i === r.correct) setStatus("נכון!", "זיהית תוך " + secs(ms) + " שניות. בודקים מי היה ראשון", "good");
+  else { $("opts").children[i].classList.add("bad"); setStatus("לא הפעם", "ננעלת עד הסיבוב הבא", "bad"); }
+}
+function clientResult(m) {
+  const r = S.r; if (!r || r.n !== m.n) return;
+  r.done = true; r.win = m.win; S.scores = m.scores || {}; Object.assign(S.names, m.names || {});
+  cancelAnimationFrame(raf); reveal(m.correct, r.mine); renderBoard(); showApple(r.link);
+  const song = r.opts[m.correct];
+  if (m.win) {
+    const mineWin = m.win === me.id;
+    setStatus(mineWin ? "הנקודה שלך!" : esc(S.names[m.win] || "שחקן") + " זיהה ראשון", esc(song.n) + " · " + secs(m.ms) + " שניות", mineWin ? "good" : "");
+    if (mineWin) burst(40);
+  } else setStatus("אף אחד לא זיהה", "זה היה: " + esc(song.n) + " · " + esc(song.a), "bad");
+  playClip(4, null);
+}
+function clientOver(m) {
+  S.inGame = false; stopAudio(); S.scores = m.scores || {}; Object.assign(S.names, m.names || {});
+  $("winner").textContent = S.names[m.win] || "שחקן";
+  const rows = Object.keys(S.names).filter(id => S.players.some(p => p.id === id) || S.scores[id]).map(id => ({ name: S.names[id], sc: S.scores[id] || 0 })).sort((a, b) => b.sc - a.sc);
+  $("final").innerHTML = rows.map((p, i) => `<li style="animation-delay:${i * 0.07}s"><span class="ava" style="background:${AVA[i % AVA.length]}">${i + 1}</span>${esc(p.name)}<b>${p.sc}</b></li>`).join("");
+  $("b-rematch").hidden = !S.isHost; $("over-wait").hidden = S.isHost;
+  show("over"); burst(140);
+}
+
+/* ---------- solo practice ---------- */
+async function soloStart() {
+  $("solo-err").textContent = ""; S.mode = "solo"; S.solo.ok = 0; S.solo.total = 0; S.solo.streak = 0; S.solo.times = []; S.n = 0;
+  show("load");
+  try { await loadPool(S.soloCfg.cats); } catch (e) { if (S.mode !== "solo") return; show("solo"); $("solo-err").textContent = "לא הצלחנו לטעון שירים. בדוק את החיבור ונסה שוב בעוד רגע."; S.mode = null; return; }
+  if (S.mode !== "solo") return;
+  show("game"); $("board").hidden = true; $("stats").hidden = false; soloNext();
+}
+function soloStats() {
+  const s = S.solo; $("st-ok").textContent = s.ok + "/" + s.total; $("st-streak").textContent = s.streak; $("st-best").textContent = s.best;
+  $("st-avg").textContent = s.times.length ? secs(s.times.reduce((a, b) => a + b, 0) / s.times.length) : "-";
+}
+let soloAuto = null;
+function soloNext() {
+  clearTimeout(soloAuto); if (S.mode !== "solo") return;
+  const p = pickRound(); S.n++;
+  const r = S.r = { n: S.n, opts: p.opts, correct: p.correct, clip: S.soloCfg.clip, len: S.soloCfg.clip, link: p.link, t0: 0, locked: false, done: false, mine: -1 };
+  $("rnum").textContent = "שיר " + S.n; $("b-next").hidden = true; $("solo-bar").hidden = false; showApple(""); soloStats(); renderOpts(r);
+  setStatus("מתכוננים", "");
+  loadClip(p.url).then(() => {
+    if (S.r !== r || S.mode !== "solo") return;
+    enableOpts(true); setStatus("מה השיר?", '<span class="timer">0.00</span>');
+    playClip(r.len, () => { if (!r.t0) { r.t0 = performance.now(); tick(); } });
+  });
+}
+function soloChoose(i) {
+  const r = S.r, s = S.solo; r.locked = true; r.done = true; r.mine = i; cancelAnimationFrame(raf);
+  const ms = Math.round(performance.now() - (r.t0 || performance.now())), ok = i === r.correct, song = r.opts[r.correct];
+  s.total++; if (ok) { s.ok++; s.streak++; s.times.push(ms); if (s.streak > s.best) { s.best = s.streak; store.set("nt_best", s.best); } } else s.streak = 0;
+  reveal(r.correct, i); soloStats(); $("solo-bar").hidden = true; $("b-next").hidden = false; showApple(r.link);
+  if (ok) { setStatus(s.streak >= 3 ? "רצף של " + s.streak + "!" : "נכון!", "זיהית תוך " + secs(ms) + " שניות", "good"); burst(s.streak >= 3 ? 60 : 24); }
+  else setStatus("לא הפעם", "זה היה: " + esc(song.n) + " · " + esc(song.a), "bad");
+  playClip(5, null);
+}
+
+/* ---------- confetti ---------- */
+const fx = $("fx"), fctx = fx.getContext("2d"); let parts = [], fxRaf = 0;
+function sizeFx() { const d = Math.min(2, window.devicePixelRatio || 1); fx.width = innerWidth * d; fx.height = innerHeight * d; fctx.setTransform(d, 0, 0, d, 0, 0); }
+function stopFx() { parts = []; cancelAnimationFrame(fxRaf); fxRaf = 0; fctx.clearRect(0, 0, innerWidth, innerHeight); }
+function burst(n) {
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  sizeFx();
+  for (let i = 0; i < n; i++) parts.push({ x: innerWidth / 2 + (Math.random() - .5) * 120, y: innerHeight * .34, vx: (Math.random() - .5) * 13, vy: -Math.random() * 13 - 4, s: 5 + Math.random() * 7, r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: AVA[rnd(AVA.length)], life: 150 + rnd(60) });
+  if (!fxRaf) fxRaf = requestAnimationFrame(stepFx);
+}
+function stepFx() {
+  fctx.clearRect(0, 0, innerWidth, innerHeight);
+  parts = parts.filter(p => p.life-- > 0 && p.y < innerHeight + 30);
+  parts.forEach(p => { p.vy += .32; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; fctx.save(); fctx.translate(p.x, p.y); fctx.rotate(p.r); fctx.globalAlpha = Math.min(1, p.life / 40); fctx.fillStyle = p.c; fctx.fillRect(-p.s / 2, -p.s / 3, p.s, p.s * .66); fctx.restore(); });
+  fxRaf = parts.length ? requestAnimationFrame(stepFx) : 0;
+}
+
+/* ---------- navigation and buttons ---------- */
+function needName() {
+  const v = $("name").value.trim();
+  if (!v) { $("home-err").textContent = "קודם כותבים שם, כדי שידעו מי ניצח."; $("name").focus(); return false; }
+  me.name = v.slice(0, 14); store.set("nt_name", me.name); $("home-err").textContent = ""; return true;
+}
+async function goHome(msg) {
+  clearTimeout(soloAuto); clearHostTimers(); stopAudio(); stopFx(); cancelAnimationFrame(raf);
+  S.mode = null; S.inGame = false; S.isHost = false; S.r = null; S.h = null; S.scores = {}; S.players = []; S.code = null;
+  show("home"); $("home-err").textContent = msg || "";
+  await leaveChannel();
+}
+function busy(btn, on, text) { btn.disabled = on; if (on) { btn.dataset.t = btn.textContent; btn.textContent = text; } else if (btn.dataset.t) btn.textContent = btn.dataset.t; }
+
+$("b-solo").onclick = () => { unlockAudio(); renderSettings(); show("solo"); };
+$("b-solo-go").onclick = () => { unlockAudio(); soloStart(); };
+$("b-next").onclick = () => { unlockAudio(); if (S.mode === "solo") soloNext(); };
+$("b-again").onclick = () => { const r = S.r; if (r && !r.done) playClip(r.len, null); };
+$("b-longer").onclick = () => { const r = S.r; if (r && !r.done) { r.len = Math.min(10, r.len + 2); playClip(r.len, null); } };
+
+$("b-create").onclick = async () => {
+  if (!needName()) return; unlockAudio(); const btn = $("b-create"); busy(btn, true, "פותחים חדר...");
+  try {
+    for (let i = 0; i < 4; i++) {
+      S.code = String(1000 + rnd(9000)); S.mode = "room"; S.isHost = true;
+      await joinChannel(S.code, true); await sleep(700);
+      if (presenceList().some(p => p.host && p.id !== me.id)) { await leaveChannel(); continue; }   // code already taken
+      break;
+    }
+    S.cfg = { cats: CAT_KEYS.slice(), target: 10, clip: 1 }; S.scores = {}; S.inGame = false;
+    renderSettings(); S.players = presenceList(); renderLobby(); show("lobby");
+  } catch (e) { await goHome("לא הצלחנו לפתוח חדר. בדוק את החיבור לאינטרנט ונסה שוב."); }
+  busy(btn, false);
+};
+async function joinRoom(code) {
+  if (!needName()) return; unlockAudio(); const btn = $("b-join");
+  if (!/^\d{4}$/.test(code)) { $("home-err").textContent = "קוד חדר הוא 4 ספרות."; return; }
+  busy(btn, true, "מצטרף...");
+  try {
+    S.code = code; S.mode = "room"; S.isHost = false;
+    await joinChannel(code, false);
+    let found = false; for (let i = 0; i < 12 && !found; i++) { await sleep(300); found = presenceList().some(p => p.host); }
+    if (!found) { await goHome("לא מצאנו חדר פתוח עם הקוד הזה."); busy(btn, false); return; }
+    S.scores = {}; S.inGame = false; renderSettings(); S.players = presenceList(); renderLobby(); show("lobby");
+  } catch (e) { await goHome("לא הצלחנו להתחבר לחדר. נסה שוב."); }
+  busy(btn, false);
+}
+$("b-join").onclick = () => joinRoom($("code").value.trim());
+$("code").addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 4); });
+$("code").addEventListener("keydown", e => { if (e.key === "Enter") $("b-join").click(); });
+$("b-start").onclick = () => { unlockAudio(); if (S.isHost) hostStart(); };
+$("b-rematch").onclick = () => { unlockAudio(); if (S.isHost) { S.scores = {}; send({ t: "lobby" }); } };
+$("b-wa").onclick = () => { const a = document.createElement("a"); a.href = "https://wa.me/?text=" + encodeURIComponent("בוא לשחק נחש ת'שיר! קוד החדר " + S.code + "\n" + roomLink()); a.target = "_blank"; a.rel = "noopener"; a.click(); };
+$("b-copy").onclick = async () => { const b = $("b-copy"); try { await navigator.clipboard.writeText(roomLink()); b.textContent = "הועתק ✓"; } catch (e) { b.textContent = roomLink().replace(/^https?:\/\//, ""); } setTimeout(() => { b.textContent = "העתק קישור"; }, 2200); };
+document.querySelectorAll("[data-home]").forEach(b => { b.onclick = () => goHome(""); });
+document.addEventListener("pointerdown", unlockAudio, { once: true });
+addEventListener("resize", () => { if (parts.length) sizeFx(); });
+addEventListener("pagehide", () => { if (ch) { try { ch.untrack(); } catch (e) {} } });
+
+/* ---------- boot ---------- */
+$("name").value = me.name; renderSettings(); show("home");
+const pre = new URLSearchParams(location.search).get("room");
+if (pre && /^\d{4}$/.test(pre)) { $("code").value = pre; $("home-err").textContent = me.name ? "" : "כתוב שם ולחץ הצטרף כדי להיכנס לחדר " + pre + "."; }
+</script>
+</body>
+</html>

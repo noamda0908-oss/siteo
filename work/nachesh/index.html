@@ -372,24 +372,37 @@ function jsonp(url) {
     s.src = url + "&callback=" + cb; document.head.appendChild(s);
   });
 }
-async function itunes(term, country) {
-  const u = "https://itunes.apple.com/search?term=" + encodeURIComponent(term) + "&country=" + country + "&media=music&entity=song&attribute=artistTerm&limit=30";
+async function getJson(u) {
   try { const r = await fetch(u); if (!r.ok) throw new Error("http"); return await r.json(); }
   catch (e) { return jsonp(u); }
 }
-const BAD = /karaoke|קריוקי|instrumental|פלייבק|playback|remix|רמיקס|live|לייב|הופעה|medley|מחרוזת|acoustic|אקוסטי|version|גרסת|גרסה|mix\b/i;
+const BAD = /karaoke|קריוקי|instrumental|פלייבק|playback|remix|רמיקס|live|לייב|הופעה|medley|מחרוזת|acoustic|אקוסטי|version|גרסת|גרסה|mix\b|interlude|intro\b|skit|commentary/i;
+function cleanSongs(results, cat, label) {
+  const seen = new Set();
+  return (results || []).filter(x => x.kind === "song" && x.previewUrl && x.trackName && !BAD.test(x.trackName) && !BAD.test(x.collectionName || ""))
+    .filter(x => { const k = norm(x.trackName); if (!k || seen.has(k)) return false; seen.add(k); return true; })
+    .slice(0, 18)
+    .map(x => ({ id: x.trackId, name: x.trackName.replace(/\s*[\(\[].*?[\)\]]\s*/g, " ").trim() || x.trackName, artist: label, url: x.previewUrl, link: x.trackViewUrl || "", cat }));
+}
 async function artistSongs(cat, names) {
-  const label = names[0], key = "nt3:" + cat + ":" + label;
+  const label = names[0], key = "nt4:" + cat + ":" + label, country = CATS[cat].country;
   const hit = store.get(key, null);
   if (hit && Date.now() - hit.t < 6048e5 && hit.s.length) return hit.s;
   let out = [];
   for (const term of names) {
-    let data; try { data = await itunes(term, CATS[cat].country); } catch (e) { continue; }
-    const seen = new Set();
-    out = (data && data.results || []).filter(x => x.kind === "song" && x.previewUrl && x.trackName && !BAD.test(x.trackName) && !BAD.test(x.collectionName || ""))
-      .filter(x => { const k = norm(x.trackName); if (!k || seen.has(k)) return false; seen.add(k); return true; })
-      .slice(0, 18)
-      .map(x => ({ id: x.trackId, name: x.trackName.replace(/\s*[\(\[].*?[\)\]]\s*/g, " ").trim() || x.trackName, artist: label, url: x.previewUrl, link: x.trackViewUrl || "", cat }));
+    let data; try { data = await getJson("https://itunes.apple.com/search?term=" + encodeURIComponent(term) + "&country=" + country + "&media=music&entity=song&attribute=artistTerm&limit=30"); } catch (e) { continue; }
+    const res = data && data.results || [];
+    out = cleanSongs(res, cat, label);
+    // the search comes back in no useful order, so ask for the singer's most played songs and prefer those
+    const ids = {}; res.forEach(x => { if (x.artistId) ids[x.artistId] = (ids[x.artistId] || 0) + 1; });
+    const aid = Object.keys(ids).sort((a, b) => ids[b] - ids[a])[0];
+    if (aid && ids[aid] >= 3) {
+      try {
+        const top = await getJson("https://itunes.apple.com/lookup?id=" + aid + "&entity=song&limit=40&country=" + country);
+        const best = cleanSongs(top && top.results, cat, label);
+        if (best.length >= 8) out = best;
+      } catch (e) {}
+    }
     if (out.length >= 5) break;
   }
   if (out.length >= 5) store.set(key, { t: Date.now(), s: out });
@@ -688,13 +701,13 @@ function stepFx() {
 /* ---------- navigation and buttons ---------- */
 function needName() {
   const v = $("name").value.trim();
-  if (!v) { $("home-err").textContent = "קודם כותבים שם, כדי שידעו מי ניצח."; $("name").focus(); return false; }
+  if (!v) { $("home-err").style.color = ""; $("home-err").textContent = "קודם כותבים שם, כדי שידעו מי ניצח."; $("name").focus(); return false; }
   me.name = v.slice(0, 14); store.set("nt_name", me.name); $("home-err").textContent = ""; return true;
 }
 async function goHome(msg) {
   clearTimeout(soloAuto); clearHostTimers(); stopAudio(); stopFx(); cancelAnimationFrame(raf);
   S.mode = null; S.inGame = false; S.isHost = false; S.r = null; S.h = null; S.scores = {}; S.players = []; S.code = null;
-  show("home"); $("home-err").textContent = msg || "";
+  show("home"); $("home-err").style.color = ""; $("home-err").textContent = msg || "";
   await leaveChannel();
 }
 function busy(btn, on, text) { btn.disabled = on; if (on) { btn.dataset.t = btn.textContent; btn.textContent = text; } else if (btn.dataset.t) btn.textContent = btn.dataset.t; }
@@ -721,7 +734,7 @@ $("b-create").onclick = async () => {
 };
 async function joinRoom(code) {
   if (!needName()) return; unlockAudio(); const btn = $("b-join");
-  if (!/^\d{4}$/.test(code)) { $("home-err").textContent = "קוד חדר הוא 4 ספרות."; return; }
+  if (!/^\d{4}$/.test(code)) { $("home-err").style.color = ""; $("home-err").textContent = "קוד חדר הוא 4 ספרות."; return; }
   busy(btn, true, "מצטרף...");
   try {
     S.code = code; S.mode = "room"; S.isHost = false;

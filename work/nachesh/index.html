@@ -197,7 +197,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 .status b{font-family:var(--display);font-size:25px;line-height:1.15;text-wrap:balance}
 .status span{color:var(--soft);font-size:15px}
 .status.good b{color:var(--mint)} .status.bad b{color:var(--pink)}
-.timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--sun);direction:ltr}
+.status .timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:19px;color:var(--sun);direction:ltr}
 .opts{display:grid;gap:10px}
 .opt{display:grid;grid-template-columns:1fr;text-align:start;min-height:66px;padding:11px 16px;border-radius:18px;background:var(--card);border:2px solid var(--line);
   transition:transform .12s,background .2s,border-color .2s,opacity .2s;animation:rise .4s both}
@@ -747,7 +747,11 @@ addEventListener("pagehide", () => { if (ch) { try { ch.untrack(); } catch (e) {
 /* ---------- boot ---------- */
 $("name").value = me.name; renderSettings(); show("home");
 const pre = new URLSearchParams(location.search).get("room");
-if (pre && /^\d{4}$/.test(pre)) { $("code").value = pre; $("home-err").textContent = me.name ? "" : "כתוב שם ולחץ הצטרף כדי להיכנס לחדר " + pre + "."; }
+if (pre && /^\d{4}$/.test(pre)) {
+  $("code").value = pre; $("b-join").classList.replace("ghost", "sun"); $("b-create").classList.replace("sun", "ghost");
+  $("home-err").style.color = "var(--sun)"; $("home-err").textContent = "הוזמנת לחדר " + pre + ". " + (me.name ? "לחץ הצטרף כדי להיכנס." : "כתוב שם ולחץ הצטרף.");
+  $("name").addEventListener("input", () => { $("home-err").style.color = ""; }, { once: true });
+}
 </script>
 </body>
 </html>
